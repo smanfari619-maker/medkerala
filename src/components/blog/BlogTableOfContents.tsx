@@ -19,25 +19,19 @@ export default function BlogTableOfContents({ locale, headings }: BlogTableOfCon
 
   if (!headings || headings.length === 0) return null;
 
-  const handleScrollTo = (id: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    const el = document.getElementById(id);
-    if (el) {
-      const yOffset = -90; // Header offset
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
+  // The native anchor is the whole mechanism: `scroll-padding-block-start` on
+  // <html> clears the fixed header, `scroll-smooth` eases it, and a hand-measured
+  // offset is no longer needed.
 
   return (
     <div
-      className="my-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs overflow-hidden transition-all"
+      className="my-6 rounded-2xl bg-white border border-[#1B4332]/8 shadow-2xs overflow-hidden transition-all"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-4 bg-slate-50/70 hover:bg-slate-100/70 transition-colors text-left rtl:text-right cursor-pointer"
+        className="w-full flex items-center justify-between p-4 bg-slate-50/70 hover:bg-slate-100/70 transition-colors text-start cursor-pointer"
         aria-expanded={isOpen}
       >
         <span className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1B4332] min-w-0">
@@ -59,7 +53,6 @@ export default function BlogTableOfContents({ locale, headings }: BlogTableOfCon
               <li key={h.id}>
                 <a
                   href={`#${h.id}`}
-                  onClick={(e) => handleScrollTo(h.id, e)}
                   className="flex items-start gap-2.5 py-1.5 px-2 rounded-lg text-slate-700 hover:text-[#1B4332] hover:bg-[#1B4332]/5 transition-colors group"
                 >
                   <span className="font-mono text-[11px] text-[#D4A96A] font-bold shrink-0 mt-0.5">

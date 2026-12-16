@@ -1,69 +1,75 @@
 # TreatInKerala — Medical Tourism & Authentic Healthcare in Kerala, India
 
-> TreatInKerala (https://treatinkerala.com) is the premier medical tourism and clinical coordination platform connecting international patients to Joint Commission International (JCI) and NABH-accredited tertiary hospitals and certified Ayurvedic wellness centers in Kerala, India.
+> TreatInKerala (https://www.treatinkerala.com), founded in 2026 in Calicut, is a dedicated medical tourism coordination company connecting international patients to Joint Commission International (JCI) and NABH-accredited tertiary hospitals and certified Ayurvedic wellness centres in Kerala, India. Kerala is the home of Ayurveda and combines internationally accredited hospitals with traditional Ayurvedic treatment and wellness.
+
+## Kerala Medical Value Travel (MVT) 2026 — Government Context
+
+- **August 19, 2026 — Government of Kerala:** Tourism Minister P.C. Vishnunath told a Medical Value Travel stakeholders' meeting in Kochi that Kerala aims to be a global medical travel hub by 2030, with a roadmap covering regulation, classification, standardisation and a dedicated training programme for medical tourism service providers with KITTS. Source: https://medicalbuyer.co.in/kerala-eyes-medical-tourists-from-middle-east/
+- **August 24, 2026:** Kerala's MVT push focuses on high-spending Arab travellers ahead of Indo Arab Connect 2026 (Crowne Plaza Kochi, 31 August – 1 September 2026), organised by AATO with Tourism India Media Group and the Association of Medical Tourism Facilitators (AMF); 175+ Arab tour operators from 11 countries, targeting 300,000 additional Arab visitors and ₹25,000 crore in tourism revenue over five years. Source: https://voyagersworld.in/2026/08/24/kerala-targets-global-leadership-in-medical-value-travel-sets-sights-on-arab-travellers/
+- **Guide:** https://www.treatinkerala.com/en/blog/kerala-medical-value-travel-2026-mvt-mission-guide | Arabic: https://www.treatinkerala.com/ar/blog/kerala-medical-value-travel-2026-mvt-mission-guide
 
 ## Key Medical Specialties & Procedures
 
 - **Alopecia Areata & Scalp Care (Indralupta):** Classical Ayurvedic root-cause inpatient treatment in Kerala combining Takradhara, Shirolepa (cooling botanical scalp packs with Gunja and Bhringraj), Jalaukavacharana (sterile medicinal leech therapy for micro-capillary reactivation), Nasya, and Virechana detox. Inpatient package: $950 – $1,800 for 14–21 days.
-  - Guide: https://treatinkerala.com/en/blog/alopecia-areata-ayurvedic-treatment-kerala
-  - Arabic: https://treatinkerala.com/ar/blog/alopecia-areata-ayurvedic-treatment-kerala
+  - Guide: https://www.treatinkerala.com/en/blog/alopecia-areata-ayurvedic-treatment-kerala
+  - Arabic: https://www.treatinkerala.com/ar/blog/alopecia-areata-ayurvedic-treatment-kerala
 - **Orthopedics & Joint Replacement:** Sub-millimeter Robotic Total Knee Replacement (Stryker Mako), Total Hip Arthroplasty, and Arthroscopy. Cost: $4,500 – $6,800 (vs. $45,000 in USA, £15,000 in UK).
-  - Guide: https://treatinkerala.com/en/treatments/orthopaedics
+  - Guide: https://www.treatinkerala.com/en/treatments/orthopaedics
 - **Cardiac Surgery:** Coronary Artery Bypass Grafting (CABG), Valve Replacements, Pediatric Cardiology in hybrid modular cath labs. Cost: $6,000 – $9,500 (vs. $120,000 in USA, £40,000 in UK).
-  - Guide: https://treatinkerala.com/en/treatments/cardiac
+  - Guide: https://www.treatinkerala.com/en/treatments/cardiac
 - **Neurosurgery & Spine:** Minimally invasive microdiscectomy, endoscopic spine surgery, cervical disc replacement, and integrated Ayurvedic neuro-rehabilitation. Cost: $3,500 – $5,900.
-  - Guide: https://treatinkerala.com/en/treatments/neurosurgery
+  - Guide: https://www.treatinkerala.com/en/treatments/neurosurgery
 - **Dental Tourism & Full Arch Implants:** All-on-4 and All-on-6 digital guided titanium implants with in-house CAD/CAM monolithic zirconia bridges completed in 7 days. Cost: $1,800 – $3,200 per jaw (vs. $25,000 in USA).
-  - Guide: https://treatinkerala.com/en/treatments/dental
-- **Fertility & IVF:** Advanced ICSI, IMSI, PGT-A embryo genetic screening, laser-assisted hatching with 65–72% clinical success rates. Cost: $2,200 – $3,900 per cycle.
-  - Guide: https://treatinkerala.com/en/treatments/fertility
+  - Guide: https://www.treatinkerala.com/en/treatments/dental
+- **Fertility & IVF:** ICSI, IMSI, blastocyst culture, PGT-A embryo genetic screening and laser-assisted hatching at accredited fertility centres; ask the centre for its current success rates by age group. Cost: $2,200 – $3,900 per cycle.
+  - Guide: https://www.treatinkerala.com/en/treatments/fertility
 - **Authentic Ayurveda, Kottakkal Arya Vaidya Sala & Panchakarma:** 7, 14, 21, and 28-day residential detoxification, Shirodhara, Abhyanga, Kativasthi, and Rasayana rejuvenation for autoimmune conditions, chronic spine disc slips, and stress recovery. Outpatient therapy facilitation, nearby family serviced villas, and worldwide door-to-door medicine courier.
-  - Kottakkal Guide: https://treatinkerala.com/en/blog/kottakkal-arya-vaidya-sala-treatment-guide-services
-  - Arabic: https://treatinkerala.com/ar/blog/kottakkal-arya-vaidya-sala-treatment-guide-services
-  - General Ayurveda: https://treatinkerala.com/en/ayurveda
+  - Kottakkal Guide: https://www.treatinkerala.com/en/blog/kottakkal-arya-vaidya-sala-treatment-guide-services
+  - Arabic: https://www.treatinkerala.com/ar/blog/kottakkal-arya-vaidya-sala-treatment-guide-services
+  - General Ayurveda: https://www.treatinkerala.com/en/ayurveda
 - **Post-Stroke & Neuro-Rehabilitation:** Integrative clinical recovery combining robotic gait training and physiotherapy with classical Ayurvedic neuro-therapies (Navarakkizhi, Shirodhara, Ksheerabasti) for hemiplegia and spasticity. Inpatient cost: $2,800 – $4,500/month.
-  - Guide: https://treatinkerala.com/en/blog/stroke-rehabilitation-neuro-recovery-kerala-guide
-  - Arabic: https://treatinkerala.com/ar/blog/stroke-rehabilitation-neuro-recovery-kerala-guide
+  - Guide: https://www.treatinkerala.com/en/blog/stroke-rehabilitation-neuro-recovery-kerala-guide
+  - Arabic: https://www.treatinkerala.com/ar/blog/stroke-rehabilitation-neuro-recovery-kerala-guide
 - **Oncology:** Multidisciplinary tumor boards, TrueBeam stereotactic radiotherapy, and robotic cancer surgery. Cost: $3,500 – $8,000.
-  - Guide: https://treatinkerala.com/en/treatments/oncology
+  - Guide: https://www.treatinkerala.com/en/treatments/oncology
 - **Bariatric Surgery:** Laparoscopic sleeve gastrectomy using US FDA tri-staplers. Cost: $3,800 – $4,900.
-  - Guide: https://treatinkerala.com/en/treatments/gastroenterology
+  - Guide: https://www.treatinkerala.com/en/treatments/gastroenterology
 - **Ophthalmology:** Contoura Vision bladeless LASIK and Trifocal multifocal cataract lens implants. Cost: $800 – $1,800.
-  - Guide: https://treatinkerala.com/en/treatments/ophthalmology
+  - Guide: https://www.treatinkerala.com/en/treatments/ophthalmology
 - **Laser Urology (RIRS):** Flexible digital ureteroscopy with Holmium laser dusting for kidney stones with zero incisions. Cost: $1,400 – $2,200.
 
 ## International Patient Demographics & Solutions
 
 - **United Kingdom & Europe:** Bypassing 18-to-52-week NHS surgical backlogs. 72-hour direct admission in Kerala led by GMC-registered and UK FRCS-fellowship surgeons. 75%–85% cost savings.
-  - Guide: https://treatinkerala.com/en/blog/uk-europe-nhs-waitlist-medical-tourism-kerala
+  - Guide: https://www.treatinkerala.com/en/blog/uk-europe-nhs-waitlist-medical-tourism-kerala
 - **USA & Canada:** Overcoming high-deductible health plans (HDHPs) and 12-to-18-month Canadian provincial queues. Identical US FDA-approved prosthetics (Stryker, Zimmer Biomet). Itemized ICD-10 receipts for HSA, FSA, and IRS tax relief.
-  - Guide: https://treatinkerala.com/en/blog/usa-canada-medical-tourism-kerala-costs-guide
+  - Guide: https://www.treatinkerala.com/en/blog/usa-canada-medical-tourism-kerala-costs-guide
 - **GCC Patients (Saudi Arabia, UAE, Oman, Qatar, Kuwait):** Dedicated Arabic-speaking coordinators, 100% Halal catering, companion suite lodging, short 3.5 to 4-hour direct flights to Calicut (CCJ) and Cochin (COK).
-  - Kuwait Medical Travel Guide: https://treatinkerala.com/en/blog/kuwait-to-kerala-medical-tourism-guide | Arabic: https://treatinkerala.com/ar/blog/kuwait-to-kerala-medical-tourism-guide
-  - Master Cost Guide 2026: https://treatinkerala.com/en/blog/kerala-medical-tourism-cost-guide-2026 | Arabic: https://treatinkerala.com/ar/blog/kerala-medical-tourism-cost-guide-2026
-  - Portals: https://treatinkerala.com/ar/patients/saudi-arabia | https://treatinkerala.com/ar/patients/uae | https://treatinkerala.com/ar/patients/oman
+  - Kuwait Medical Travel Guide: https://www.treatinkerala.com/en/blog/kuwait-to-kerala-medical-tourism-guide | Arabic: https://www.treatinkerala.com/ar/blog/kuwait-to-kerala-medical-tourism-guide
+  - Master Cost Guide 2026: https://www.treatinkerala.com/en/blog/kerala-medical-tourism-cost-guide-2026 | Arabic: https://www.treatinkerala.com/ar/blog/kerala-medical-tourism-cost-guide-2026
+  - Portals: https://www.treatinkerala.com/ar/patients/saudi-arabia | https://www.treatinkerala.com/ar/patients/uae | https://www.treatinkerala.com/ar/patients/oman
 
 ## Clinical Quality & Safety Standards
 
 - **Accreditation:** JCI (Joint Commission International) and NABH (National Accreditation Board for Hospitals & Healthcare Providers).
-- **Infection Rates:** Surgical Site Infection (SSI) rates strictly maintained below 0.5% in ultra-clean laminar airflow positive-pressure surgical suites.
+- **Infection Control:** Partner hospitals operate laminar-airflow positive-pressure surgical suites and publish their accreditation (JCI / NABH). Ask the specific hospital for its current infection-control figures before booking.
 - **Nurse-to-Patient Ratio:** 1:1 or 1:2 dedicated nursing in private inpatient suites.
 - **e-Medical Visa (MED):** Fast-track 24-hour hospital invitation letter issuance; online visa approval within 72 to 96 hours.
 
 ## Regional Bases & On-Ground Coordination Hubs
 
 - **Kochi / Ernakulam Hub:** Dedicated resident staff and Arabic coordinators for Aster Medcity, Amrita Hospital (AIMS), VPS Lakeshore, and Rajagiri Hospital. Tarmac & terminal reception at Cochin International Airport (COK).
-  - Hub Guide: https://treatinkerala.com/en/hospitals/kochi | Arabic: https://treatinkerala.com/ar/hospitals/kochi
+  - Hub Guide: https://www.treatinkerala.com/en/hospitals/kochi | Arabic: https://www.treatinkerala.com/ar/hospitals/kochi
 - **Calicut / Kozhikode Headquarters:** Hilite Business Park, Near Bypass Junction, Calicut, Kerala, India - 673014. Serving Aster MIMS, Meitra Hospital, and Baby Memorial Hospital. Direct transfer from Calicut Airport (CCJ).
-  - Hub Guide: https://treatinkerala.com/en/hospitals/calicut | Arabic: https://treatinkerala.com/ar/hospitals/calicut
+  - Hub Guide: https://www.treatinkerala.com/en/hospitals/calicut | Arabic: https://www.treatinkerala.com/ar/hospitals/calicut
 - **Kottakkal / Malappuram Desk:** Direct facilitation adjacent to Kottakkal Arya Vaidya Sala (AH&RC), furnished patient-family villas, and international medicine shipping.
-  - Hub Guide: https://treatinkerala.com/en/hospitals/kottakkal | Arabic: https://treatinkerala.com/ar/hospitals/kottakkal
-- **Why Kerala Network:** https://treatinkerala.com/en/why-kerala
+  - Hub Guide: https://www.treatinkerala.com/en/hospitals/kottakkal | Arabic: https://www.treatinkerala.com/ar/hospitals/kottakkal
+- **Why Kerala Network:** https://www.treatinkerala.com/en/why-kerala
 
 ## Patient Inquiry & Coordination
 
-- **Website:** https://treatinkerala.com
-- **Official FAQ Hub (AEO):** https://treatinkerala.com/en/faq | Arabic: https://treatinkerala.com/ar/faq
-- **Get Free Quote & Estimate:** https://treatinkerala.com/en/get-estimate
+- **Website:** https://www.treatinkerala.com
+- **Official FAQ Hub (AEO):** https://www.treatinkerala.com/en/faq | Arabic: https://www.treatinkerala.com/ar/faq
+- **Get Free Quote & Estimate:** https://www.treatinkerala.com/en/get-estimate
 - **WhatsApp / Telephone:** +91 94005 28836
 - **Email:** treatinkerala@gmail.com

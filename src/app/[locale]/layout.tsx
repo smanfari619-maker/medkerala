@@ -6,34 +6,28 @@ import { routing } from '@/i18n/routing';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import GlobalWhatsAppTracker from '@/components/common/GlobalWhatsAppTracker';
-import { Inter, Tajawal, Sora } from 'next/font/google';
+import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google';
 import dynamic from 'next/dynamic';
 import '../globals.css';
 
-const WhatsAppFAB = dynamic(() => import('@/components/layout/WhatsAppFAB'));
 const DeferredLiveChatWidget = dynamic(() => import('@/components/chat/DeferredLiveChatWidget'));
 const MobileBottomNav = dynamic(() => import('@/components/layout/MobileBottomNav'));
-import { getMedicalOrganizationSchema, getLocalBusinessSchema, getAggregateRatingSchema } from '@/lib/schemas';
+import { getMedicalOrganizationSchema, getLocalBusinessSchema } from '@/lib/schemas';
+import type { Viewport } from 'next';
 
-const inter = Inter({
+const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-plex-sans',
   weight: ['300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
 });
 
-const sora = Sora({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-display-heading',
-  weight: ['300', '400', '500', '600', '700', '800'],
-});
-
-const tajawal = Tajawal({
+const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
-  weight: ['300', '400', '500', '700', '800', '900'],
   display: 'swap',
-  variable: '--font-tajawal',
+  variable: '--font-plex-arabic',
+  weight: ['300', '400', '500', '600', '700'],
 });
 
 type Props = {
@@ -45,12 +39,23 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+// `viewport-fit: cover` is what makes the safe-area insets non-zero: without it
+// `env(safe-area-inset-*)` resolves to 0 in the mobile dock, the chat composer
+// and the footer, and their controls sit in the home-indicator zone.
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FAF7F2' },
+    { media: '(prefers-color-scheme: dark)', color: '#1B4332' },
+  ],
+};
+
 export async function generateMetadata({ params }: Omit<Props, 'children'>) {
   const { locale } = await params;
   
-  const title = locale === 'ar' 
-    ? 'العلاج في كيرلا والسياحة العلاجية | رعاية صحية عالمية التكلفة | TreatInKerala' 
-    : 'Treatment in Kerala | Kerala Medical Tourism & Surgery | TreatInKerala';
+  const title = locale === 'ar'
+    ? 'العلاج في كيرلا | مستشفيات JCI معتمدة والتكاليف'
+    : 'Treatment in Kerala | JCI Hospitals & Costs | TreatInKerala';
 
   const description = locale === 'ar'
     ? 'تربط علاج في كيرلا (TreatInKerala) المرضى الدوليين بأفضل المستشفيات المعتمدة ومراكز الأيورفيدا في كيرلا. خدمات متكاملة للعلاج في كيرلا: تأشيرات، استقبال، وتنسيق العلاج.'
@@ -84,8 +89,8 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>) {
       images: [
         {
           url: 'https://www.treatinkerala.com/images/caring_doctor_patient_hero.png',
-          width: 800,
-          height: 1000,
+          width: 1024,
+          height: 1024,
           alt: locale === 'ar' ? 'علاج في كيرلا' : 'TreatInKerala',
         },
       ],
@@ -118,16 +123,14 @@ export default async function LocaleLayout({ children, params }: Props) {
   const isRtl = locale === 'ar';
   const medicalSchema = getMedicalOrganizationSchema(locale);
   const localBusinessSchema = getLocalBusinessSchema(locale);
-  const aggregateRatingSchema = getAggregateRatingSchema(locale);
 
   return (
     <html
       lang={locale}
       dir={isRtl ? 'rtl' : 'ltr'}
-      className={`${inter.variable} ${tajawal.variable} ${sora.variable} scroll-smooth`}
+      className={`${plexSans.variable} ${plexArabic.variable} scroll-smooth`}
     >
       <head>
-        <meta name="impact-site-verification" content="d28f0a67-f14f-4afc-9573-31765d537d5f" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalSchema) }}
@@ -136,12 +139,8 @@ export default async function LocaleLayout({ children, params }: Props) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(aggregateRatingSchema) }}
-        />
       </head>
-      <body className="bg-[#FAF7F2] text-[#1A1A2E] font-sans antialiased flex flex-col min-h-screen">
+      <body className="bg-[#FAF7F2] text-[#1B4332] font-sans antialiased flex flex-col min-h-screen">
         <NextIntlClientProvider messages={messages} locale={locale}>
           <GlobalWhatsAppTracker />
           <Header />

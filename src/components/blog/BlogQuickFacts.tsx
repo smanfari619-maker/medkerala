@@ -46,20 +46,18 @@ export default function BlogQuickFacts({ locale, category }: BlogQuickFactsProps
 
   return (
     <div
-      className="my-6 rounded-2xl bg-[#FAF7F2] border border-[#D4A96A]/30 p-4 sm:p-5 shadow-2xs"
+      className="my-6 rounded-2xl bg-[#FAF7F2] border border-[#1B4332]/8 p-4 sm:p-6 shadow-2xs"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[#D4A96A]/20">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-dotted border-[#1B4332]/25">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#1B4332]/10 text-[#1B4332] text-xs shrink-0">
-            ⚡
-          </span>
+          <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-[#8C6D37]" />
           <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1B4332] leading-snug">
             {isRtl ? 'أبرز الحقائق السريرية باختصار' : 'At-a-Glance Highlights'}
           </h3>
         </div>
         {category && (
-          <span className="text-[11px] font-semibold text-[#8C6D37] bg-white px-2.5 py-0.5 rounded-md border border-[#D4A96A]/25 whitespace-nowrap shrink-0">
+          <span className="text-[11px] font-semibold text-[#8C6D37] bg-white px-2.5 py-0.5 rounded-md border border-[#1B4332]/8 whitespace-nowrap shrink-0">
             {category}
           </span>
         )}
@@ -74,7 +72,7 @@ export default function BlogQuickFacts({ locale, category }: BlogQuickFactsProps
               className={`p-3 rounded-xl border transition-all ${
                 f.highlight
                   ? 'bg-white border-[#2D6A4F]/25 shadow-2xs'
-                  : 'bg-white/80 border-slate-200/80'
+                  : 'bg-white/80 border-[#1B4332]/8'
               }`}
             >
               <div className="flex items-center gap-2 mb-1">

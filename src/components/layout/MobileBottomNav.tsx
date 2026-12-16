@@ -60,9 +60,9 @@ export default function MobileBottomNav() {
   return (
     <>
       {/* Floating Glassmorphic Dock */}
-      <div className="fixed bottom-3 sm:bottom-4 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:w-full max-w-md z-50 md:hidden pointer-events-none pb-[env(safe-area-inset-bottom,0px)]">
+      <div className="pointer-events-none fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md pb-[env(safe-area-inset-bottom,0px)] sm:bottom-4 md:hidden">
         <nav
-          className="pointer-events-auto bg-[#FAF7F2]/92 backdrop-blur-2xl border border-white/90 shadow-[0_12px_32px_rgba(27,67,50,0.12),0_2px_8px_rgba(0,0,0,0.04)] ring-1 ring-black/[0.04] rounded-[14px] p-1 flex items-center justify-between gap-0.5 transition-all duration-300"
+          className="pointer-events-auto bg-[#FAF7F2] border border-[#1B4332]/10 ring-1 ring-black/[0.04] rounded-[14px] p-1 flex items-center justify-between gap-0.5 transition-all duration-300"
           dir={isRtl ? 'rtl' : 'ltr'}
           aria-label="Mobile Navigation"
         >
@@ -96,15 +96,11 @@ export default function MobileBottomNav() {
           <button
             type="button"
             onClick={() => setInquiryOpen(true)}
-            className="flex-1 flex flex-col items-center justify-center py-1.5 rounded-[10px] bg-gradient-to-tr from-[#1B4332] via-[#2D6A4F] to-[#1E513B] text-white shadow-[0_2px_8px_rgba(27,67,50,0.25)] ring-1 ring-white/60 transition-all duration-200 tap-active group hover:brightness-105 cursor-pointer relative"
+            className="flex-1 flex flex-col items-center justify-center py-1.5 rounded-[10px] bg-[#1B4332] text-white ring-1 ring-white/60 transition-all duration-200 tap-active group hover:brightness-105 cursor-pointer relative"
             aria-label="Open Quick Medical Inquiry"
           >
             <div className="relative">
               <MessageCircle className="h-4.5 w-4.5 text-[#BAD7B0] group-hover:scale-110 transition-transform duration-200" />
-              <span className="absolute -top-1 -right-1.5 flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-80" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#25D366]" />
-              </span>
             </div>
             <span className="text-[11px] font-bold tracking-tight mt-0.5 leading-tight text-white whitespace-nowrap">
               {isRtl ? 'استشارة' : 'Inquire'}
@@ -149,7 +145,7 @@ export default function MobileBottomNav() {
 
           {/* Bottom Card */}
           <div
-            className="absolute bottom-0 left-0 right-0 bg-[#FAF7F2] rounded-t-[18px] border-t border-[#D4A96A]/30 pb-[calc(3rem+env(safe-area-inset-bottom,16px))] p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto scroll-momentum animate-sheet-up shadow-[0_-12px_40px_rgba(0,0,0,0.18)]"
+            className="absolute bottom-0 left-0 right-0 bg-[#FAF7F2] rounded-t-[18px] border-t border-[#1B4332]/8 max-h-[85dvh] space-y-4 overflow-y-auto p-6 pb-[calc(3rem+env(safe-area-inset-bottom,16px))] sm:p-6 scroll-momentum animate-sheet-up"
           >
             {/* Grabber line */}
             <div className="w-12 h-1 bg-[#D4A96A]/40 rounded-full mx-auto" />
@@ -157,7 +153,7 @@ export default function MobileBottomNav() {
             {/* Header & Quick Language Toggle */}
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center gap-2">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#2D6A4F] animate-pulse" />
+<div className="w-2.5 h-2.5 rounded-full bg-[#2D6A4F]" />
                 <h3 className="text-base font-bold font-display text-[#1B4332]">
                   {isRtl ? 'دليل علاج في كيرلا' : 'TreatInKerala Directory'}
                 </h3>
@@ -165,7 +161,7 @@ export default function MobileBottomNav() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={toggleLocale}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-white border border-[#D4A96A]/30 text-xs font-semibold text-[#1B4332] shadow-2xs tap-active cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-white border border-[#1B4332]/8 text-xs font-semibold text-[#1B4332] shadow-2xs tap-active cursor-pointer"
                 >
                   <Globe className="h-3.5 w-3.5 text-[#D4A96A]" />
                   <span>{isRtl ? 'English' : 'العربية'}</span>
@@ -185,13 +181,13 @@ export default function MobileBottomNav() {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between p-3.5 rounded-[14px] bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white shadow-md tap-active ring-1 ring-white/20"
+              className="flex items-center justify-between p-4.5 rounded-[14px] bg-[#1B4332] text-white  tap-active ring-1 ring-white/20"
             >
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-[10px] bg-[#25D366] text-white flex items-center justify-center shadow-xs">
                   <MessageCircle className="h-5 w-5" />
                 </div>
-                <div className="text-left rtl:text-right">
+                <div className="text-start">
                   <p className="text-xs font-bold">{isRtl ? 'تواصل عبر واتساب مباشرة' : 'Direct WhatsApp Concierge'}</p>
                   <p className="text-[10px] text-[#BAD7B0] font-light">{isRtl ? 'رد فوري واستشارة مجانية' : 'Instant response & free quotes'}</p>
                 </div>
@@ -214,9 +210,9 @@ export default function MobileBottomNav() {
                         setDrawerOpen(false);
                         window.dispatchEvent(new CustomEvent('open-ai-chat'));
                       }}
-                      className="flex items-center gap-2.5 p-3 rounded-[12px] border text-xs font-medium tap-active transition-all bg-emerald-50/50 border-[#2D6A4F]/30 text-[#1B4332] shadow-2xs hover:bg-emerald-50 text-left rtl:text-right cursor-pointer"
+                      className="flex items-center gap-2.5 p-4 rounded-xl border text-xs font-medium tap-active transition-all bg-emerald-50/50 border-[#2D6A4F]/30 text-[#1B4332] shadow-2xs hover:bg-emerald-50 text-start cursor-pointer"
                     >
-                      <span className="p-2 rounded-[8px] shrink-0 bg-[#2D6A4F] text-white">
+                      <span className="p-2 rounded-lg shrink-0 bg-[#2D6A4F] text-white">
                         <Sparkles className="h-4 w-4" />
                       </span>
                       <span className="truncate font-semibold">{item.label}</span>
@@ -229,13 +225,13 @@ export default function MobileBottomNav() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setDrawerOpen(false)}
-                    className={`flex items-center gap-2.5 p-3 rounded-[12px] border text-xs font-medium tap-active transition-all ${
+                    className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-medium tap-active transition-all ${
                       isActive
                         ? 'bg-[#2D6A4F]/10 border-[#2D6A4F]/30 text-[#1B4332] font-semibold'
-                        : 'bg-white border-[#D4A96A]/20 text-[#1A1A2E] hover:bg-slate-50 shadow-2xs'
+                        : 'bg-white border-[#1B4332]/8 text-[#1A1A2E] hover:bg-slate-50 shadow-2xs'
                     }`}
                   >
-                    <span className={`p-2 rounded-[8px] shrink-0 ${isActive ? 'bg-[#2D6A4F] text-white' : 'bg-[#FAF7F2] text-[#2D6A4F] border border-[#D4A96A]/20'}`}>
+                    <span className={`p-2 rounded-lg shrink-0 ${isActive ? 'bg-[#2D6A4F] text-white' : 'bg-[#FAF7F2] text-[#2D6A4F] border border-[#1B4332]/8'}`}>
                       <Icon className="h-4 w-4" />
                     </span>
                     <span className="truncate">{item.label}</span>
@@ -246,7 +242,7 @@ export default function MobileBottomNav() {
 
             {/* Regional Hubs Quick Access */}
             <div className="pt-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#D4A96A] block mb-2 px-1">
+              <span className="eyebrow eyebrow-light mb-2">
                 {isRtl ? 'المراكز الطبية الإقليمية' : 'Regional Medical Hubs'}
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -259,7 +255,7 @@ export default function MobileBottomNav() {
                     key={hub.href}
                     href={hub.href}
                     onClick={() => setDrawerOpen(false)}
-                    className="p-2.5 rounded-[12px] bg-white border border-[#D4A96A]/25 hover:border-primary-green/40 shadow-2xs text-center flex flex-col items-center justify-center transition-all tap-active"
+                    className="p-2.5 rounded-xl bg-white border border-[#1B4332]/8 hover:border-primary-green/40 shadow-2xs text-center flex flex-col items-center justify-center transition-all tap-active"
                   >
                     <span className="text-xs font-bold text-[#1B4332]">{isRtl ? hub.nameAr : hub.nameEn}</span>
                     <span className="text-[9px] text-[#4A5C52] leading-tight mt-0.5">{isRtl ? hub.subAr : hub.subEn}</span>

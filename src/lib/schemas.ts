@@ -1,16 +1,36 @@
+import { SITE_CONFIG } from './config';
+
+const BASE_URL = 'https://www.treatinkerala.com';
+const ORG_ID = `${BASE_URL}/#organization`;
+const LOGO_OBJECT = {
+  '@type': 'ImageObject',
+  'url': `${BASE_URL}/icon.png`,
+  'width': 359,
+  'height': 359,
+};
+
 export function getMedicalOrganizationSchema(locale: string) {
   const isAr = locale === 'ar';
   return {
     '@context': 'https://schema.org',
     '@type': 'MedicalOrganization',
+    '@id': ORG_ID,
     'name': isAr ? 'علاج في كيرلا' : 'TreatInKerala',
-    'url': 'https://treatinkerala.com',
-    'logo': 'https://treatinkerala.com/images/logo.svg',
-    'description': isAr 
-      ? 'تربط تريت إن كيرلا المرضى الدوليين بأفضل مستشفيات كيرلا الحاصلة على اعتمادات JCI و NABH.' 
-      : 'TreatInKerala connects international patients to Kerala\'s premier JCI and NABH accredited hospitals and Ayurveda centres.',
-    'email': 'treatinkerala@gmail.com',
-    'telephone': '+919400528836',
+    'url': BASE_URL,
+    'logo': LOGO_OBJECT,
+    'description': isAr
+      ? 'علاج في كيرلا شركة متخصصة في تنسيق السياحة العلاجية تأسست عام 2026 في كاليكوت، وتربط المرضى الدوليين بمستشفيات كيرلا الحاصلة على اعتمادات JCI و NABH ومراكز الأيورفيدا المعتمدة.'
+      : 'TreatInKerala, founded in 2026 in Calicut, is a dedicated medical tourism coordination company connecting international patients with JCI and NABH accredited hospitals and Ayurveda centres in Kerala, India.',
+    'foundingDate': '2026',
+    'foundingLocation': {
+      '@type': 'Place',
+      'name': 'Calicut, Kerala, India'
+    },
+    'slogan': isAr
+      ? 'تنسيق متخصص للسياحة العلاجية في كيرلا منذ 2026'
+      : 'Dedicated medical tourism coordination in Kerala since 2026',
+    'email': SITE_CONFIG.email,
+    'telephone': SITE_CONFIG.phoneRaw,
     'address': {
       '@type': 'PostalAddress',
       'streetAddress': 'Hilite Business Park, Near Bypass Junction',
@@ -25,9 +45,9 @@ export function getMedicalOrganizationSchema(locale: string) {
     'contactPoint': [
       {
         '@type': 'ContactPoint',
-        'telephone': '+919400528836',
+        'telephone': SITE_CONFIG.phoneRaw,
         'contactType': 'international patient medical coordinator',
-        'email': 'treatinkerala@gmail.com',
+        'email': SITE_CONFIG.email,
         'availableLanguage': ['English', 'Arabic', 'Malayalam'],
         'areaServed': ['AE', 'SA', 'OM', 'KW', 'QA', 'BH', 'GB', 'US']
       }
@@ -94,7 +114,7 @@ export function getBlogPostingSchema(post: {
     '@type': 'BlogPosting',
     'headline': post.title,
     'description': post.excerpt,
-    'url': `https://treatinkerala.com/${post.locale}/blog/${post.slug}`,
+    'url': `https://www.treatinkerala.com/${post.locale}/blog/${post.slug}`,
     'datePublished': post.date,
     'author': {
       '@type': 'Person',
@@ -103,11 +123,9 @@ export function getBlogPostingSchema(post: {
     },
     'publisher': {
       '@type': 'Organization',
+      '@id': ORG_ID,
       'name': 'TreatInKerala',
-      'logo': {
-        '@type': 'ImageObject',
-        'url': 'https://treatinkerala.com/images/logo.svg'
-      }
+      'logo': LOGO_OBJECT
     }
   };
 }
@@ -142,69 +160,21 @@ export function getMedicalProcedureSchema(locale: string, treatment: {
   };
 }) {
   const isAr = locale === 'ar';
-  const minCost = treatment.costTable ? treatment.costTable.keralaMin : 1500;
-  const maxCost = treatment.costTable ? treatment.costTable.keralaMax : 8000;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'MedicalProcedure',
     'name': isAr ? treatment.nameAr : treatment.name,
     'description': isAr ? treatment.overviewAr : treatment.overview,
-    'url': `https://treatinkerala.com/${locale}/treatments/${treatment.slug}`,
-    'procedureType': {
-      '@type': 'MedicalProcedureType',
-      'name': 'TherapeuticProcedure'
-    },
-    'category': 'MedicalTourismProcedure',
-    'status': {
-      '@type': 'MedicalStatus',
-      'name': 'Active'
-    },
+    'url': `${BASE_URL}/${locale}/treatments/${treatment.slug}`,
+    'procedureType': 'https://schema.org/TherapeuticProcedure',
     'relevantSpecialty': {
       '@type': 'MedicalSpecialty',
       'name': isAr ? treatment.specialityAr : treatment.speciality
     },
-    'offers': {
-      '@type': 'AggregateOffer',
-      'priceCurrency': 'USD',
-      'lowPrice': minCost,
-      'highPrice': maxCost,
-      'offerCount': '1',
-      'priceValidUntil': '2027-12-31',
-      'description': isAr 
-        ? `تكلفة شاملة للرعاية الطبية في كيرلا تشمل الاستقبال من المطار والتنسيق الطبي، وتوفير 60-80% مقارنة بالإمارات وأمريكا.`
-        : `All-inclusive medical coordination and procedure in Kerala with 60–80% savings vs UAE, UK, or USA. Includes airport pickup and dedicated liaison.`
-    },
-    'provider': {
-      '@type': 'MedicalOrganization',
-      'name': isAr ? 'مستشفيات كيرلا المعتمدة JCI و NABH' : 'JCI & NABH Accredited Partner Hospitals in Kerala',
-      'url': 'https://treatinkerala.com'
-    },
-    'audience': {
-      '@type': 'Audience',
-      'geographicArea': [
-        { '@type': 'Country', 'name': 'United Arab Emirates' },
-        { '@type': 'Country', 'name': 'Saudi Arabia' },
-        { '@type': 'Country', 'name': 'Oman' },
-        { '@type': 'Country', 'name': 'Qatar' },
-        { '@type': 'Country', 'name': 'Kuwait' },
-        { '@type': 'Country', 'name': 'Nigeria' },
-        { '@type': 'Country', 'name': 'United Kingdom' }
-      ]
-    },
-    'speakable': {
-      '@type': 'SpeakableSpecification',
-      'cssSelector': ['h1', '.treatment-overview', '.cost-summary']
-    },
-    'reviewedBy': {
-      '@type': 'Person',
-      'name': 'Dr. Rajesh K. Varma',
-      'jobTitle': 'Senior Consultant & Clinical Advisory Lead',
-      'honorificPrefix': 'Dr.',
-      'worksFor': {
-        '@type': 'MedicalOrganization',
-        'name': 'TreatInKerala Clinical Advisory Board'
-      }
+    'guideline': {
+      '@type': 'MedicalGuideline',
+      'evidenceOrigin': 'JCI & NABH Accredited Partner Hospitals in Kerala'
     }
   };
 }
@@ -215,38 +185,37 @@ export function getMedicalWebPageSchema(locale: string, pageData: {
   slug: string;
   datePublished?: string;
   dateModified?: string;
+  speakableSelectors?: string[];
 }) {
   const isAr = locale === 'ar';
+  const normalizedSlug = pageData.slug.replace(/^\/+/, '');
+  const url = normalizedSlug ? `${BASE_URL}/${locale}/${normalizedSlug}` : `${BASE_URL}/${locale}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'MedicalWebPage',
     'name': pageData.title,
     'description': pageData.description,
-    'url': `https://treatinkerala.com/${locale}/${pageData.slug}`,
+    'url': url,
     'inLanguage': isAr ? 'ar' : 'en',
     'datePublished': pageData.datePublished || '2026-01-15',
-    'dateModified': pageData.dateModified || '2026-07-20',
-    'lastReviewed': '2026-07-15',
+    'dateModified': pageData.dateModified || '2026-12-15',
     'author': {
       '@type': 'Person',
       'name': 'Muhsina TP',
       'jobTitle': isAr ? 'كبير المنسقين الطبيين' : 'Chief Medical Coordinator',
       'worksFor': {
-        '@type': 'MedicalOrganization',
-        'name': 'TreatInKerala'
+        '@id': ORG_ID
       }
     },
-    'reviewedBy': {
-      '@type': 'Person',
-      'name': 'Dr. M. Nair (Senior Medical Consultant)',
-      'jobTitle': 'Senior Consultant & Clinical Advisor'
-    },
     'publisher': {
-      '@type': 'MedicalOrganization',
-      'name': 'TreatInKerala',
-      'url': 'https://treatinkerala.com',
-      'logo': 'https://treatinkerala.com/images/logo.svg'
-    }
+      '@id': ORG_ID
+    },
+    ...(pageData.speakableSelectors ? {
+      'speakable': {
+        '@type': 'SpeakableSpecification',
+        'cssSelector': pageData.speakableSelectors
+      }
+    } : {})
   };
 }
 
@@ -255,11 +224,13 @@ export function getLocalBusinessSchema(locale: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
+    '@id': `${BASE_URL}/#localbusiness`,
+    'parentOrganization': { '@id': ORG_ID },
     'name': isAr ? 'علاج في كيرلا' : 'TreatInKerala',
-    'image': 'https://treatinkerala.com/images/logo.svg',
-    'url': 'https://treatinkerala.com',
-    'telephone': '+919400528836',
-    'email': 'treatinkerala@gmail.com',
+    'image': `${BASE_URL}/icon.png`,
+    'url': BASE_URL,
+    'telephone': SITE_CONFIG.phoneRaw,
+    'email': SITE_CONFIG.email,
     'address': {
       '@type': 'PostalAddress',
       'streetAddress': 'Hilite Business Park, Near Bypass Junction',
@@ -309,18 +280,17 @@ export function getHowToSchema(title: string, steps: { name: string; text: strin
   };
 }
 
-export function getAggregateRatingSchema(locale: string) {
-  const isAr = locale === 'ar';
+export function getItemListSchema(name: string, items: { name: string; url: string }[]) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'AggregateRating',
-    'itemReviewed': {
-      '@type': 'MedicalOrganization',
-      'name': isAr ? 'علاج في كيرلا' : 'TreatInKerala',
-      'url': 'https://treatinkerala.com'
-    },
-    'ratingValue': '4.9',
-    'bestRating': '5',
-    'ratingCount': '85'
+    '@type': 'ItemList',
+    'name': name,
+    'numberOfItems': items.length,
+    'itemListElement': items.map((item, idx) => ({
+      '@type': 'ListItem',
+      'position': idx + 1,
+      'name': item.name,
+      'url': item.url
+    }))
   };
 }

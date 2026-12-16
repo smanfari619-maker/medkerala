@@ -3,6 +3,7 @@ import { BLOG_POSTS } from '@/lib/data';
 import { Metadata } from 'next';
 import { getBreadcrumbSchema } from '@/lib/schemas';
 import BlogListClient from '@/components/blog/BlogListClient';
+import { buildPageMetadata } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -11,19 +12,14 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const isAr = locale === 'ar';
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/blog',
     title: isAr ? 'المدونة الطبية ودليل التعافي | علاج في كيرلا' : 'Medical Blog & Recovery Guides | TreatInKerala',
-    description: isAr 
-      ? 'مقالات طبية متخصصة، وأدلة المكملات الغذائية بعد الجراحة، ومقارنات التكاليف والتعافي في كيرلا.' 
+    description: isAr
+      ? 'مقالات طبية متخصصة، وأدلة المكملات الغذائية بعد الجراحة، ومقارنات التكاليف والتعافي في كيرلا.'
       : 'Explore healthcare guides, post-surgery recovery supplements, medical tourism cost comparisons, and wellness articles written by our medical coordinators in Kerala.',
-    alternates: {
-      canonical: isAr ? '/ar/blog' : '/en/blog',
-      languages: {
-        en: '/en/blog',
-        ar: '/ar/blog',
-      },
-    },
-  };
+  });
 }
 
 export default async function BlogPage({ params }: Props) {
@@ -31,8 +27,8 @@ export default async function BlogPage({ params }: Props) {
   const isRtl = locale === 'ar';
 
   const breadcrumbSchema = getBreadcrumbSchema([
-    { name: isRtl ? 'الرئيسية' : 'Home', url: `https://treatinkerala.com/${locale}` },
-    { name: isRtl ? 'المدونة' : 'Blog', url: `https://treatinkerala.com/${locale}/blog` }
+    { name: isRtl ? 'الرئيسية' : 'Home', url: `https://www.treatinkerala.com/${locale}` },
+    { name: isRtl ? 'المدونة' : 'Blog', url: `https://www.treatinkerala.com/${locale}/blog` }
   ]);
 
   // Keep the client-side guide finder lean: full article markdown belongs only
@@ -42,19 +38,19 @@ export default async function BlogPage({ params }: Props) {
   }));
 
   return (
-    <div className="min-h-screen bg-[#FAF8F3] pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-40">
+    <div className="min-h-screen bg-[#FAF7F2] page-top pb-16 lg:pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-site">
         <div className="mb-9 flex flex-col gap-5 sm:mb-11 lg:mb-14 lg:flex-row lg:items-end lg:justify-between lg:gap-12" dir={isRtl ? 'rtl' : 'ltr'}>
           <div className="max-w-3xl">
-            <div className="mb-4 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#527560]">
+            <div className="eyebrow mb-4">
               <span className="h-px w-6 bg-[#B98745]" aria-hidden="true" />
               <span>{locale === 'ar' ? 'مكتبة المرضى' : 'The patient library'}</span>
             </div>
-            <h1 className="font-display text-[2.25rem] font-semibold leading-[1.12] tracking-[-0.045em] text-[#17251d] sm:text-5xl lg:text-[3.65rem]">
+            <h1 className="type-hero">
               {locale === 'ar' ? 'دليل السياحة العلاجية والتعافي في كيرلا' : 'Clear guidance for your care journey'}
             </h1>
           </div>

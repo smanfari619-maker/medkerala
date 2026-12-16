@@ -24,7 +24,6 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
   const [isTyping, setIsTyping] = useState(false);
   const [showLeadForm, setShowLeadForm] = useState(false);
   const [leadSubmitted, setLeadSubmitted] = useState(false);
-  const [unreadCount, setUnreadCount] = useState(1);
 
   // Attachment State
   const [selectedAttachment, setSelectedAttachment] = useState<ChatAttachment | null>(null);
@@ -78,7 +77,6 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
   useEffect(() => {
     const handleOpenChat = () => {
       setIsOpen((prev) => !prev);
-      setUnreadCount(0);
     };
     window.addEventListener('open-ai-chat', handleOpenChat);
 
@@ -95,6 +93,11 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
     return () => window.removeEventListener('open-ai-chat', handleOpenChat);
   }, [isRtl]);
 
+  // Tell the floating action cluster whether the chat window is open
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('ai-chat-state', { detail: { open: isOpen } }));
+  }, [isOpen]);
+
   // Scroll to bottom when messages update
   useEffect(() => {
     if (isOpen) {
@@ -104,9 +107,6 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
-    if (!isOpen) {
-      setUnreadCount(0);
-    }
   };
 
   const handleSendMessage = async (textToSend?: string) => {
@@ -215,16 +215,16 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
 
   const quickPrompts = isRtl
     ? [
-        '🌿 برامج الأيورفيدا والتنقية',
-        '🏥 جراحة العظام واستبدال المفاصل',
-        '💰 طلب تقدير التكلفة',
-        '🩺 استشارة طبية مجانية',
+        'برامج الأيورفيدا والتنقية',
+        'جراحة العظام واستبدال المفاصل',
+        'طلب تقدير التكلفة',
+        'استشارة طبية مجانية',
       ]
     : [
-        '🌿 Ayurveda & Panchakarma',
-        '🏥 Joint & Orthopedic Surgery',
-        '💰 Get Free Cost Estimate',
-        '🩺 Free Medical Consultation',
+        'Ayurveda & Panchakarma',
+        'Joint & Orthopedic Surgery',
+        'Get a cost estimate',
+        'Free medical consultation',
       ];
 
   return (
@@ -237,37 +237,10 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
         />
       )}
 
-      <div className={`fixed bottom-[4.25rem] md:bottom-5 ${isRtl ? 'left-0 sm:left-5' : 'right-0 sm:right-5'} z-[70] font-sans flex flex-col items-end rtl:items-start w-full sm:w-auto pointer-events-none`}>
-        {/* Compact Floating Chat Launcher Button — desktop only (mobile uses bottom nav) */}
-        {!isOpen && (
-          <button
-            onClick={toggleChat}
-            aria-label="Live Chat with Maya"
-            className="hidden md:flex pointer-events-auto relative group items-center gap-2.5 bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white px-3.5 py-2.5 rounded-full shadow-2xl hover:scale-105 transition-all duration-300 border border-[#D4A96A]/40"
-          >
-            {/* Online status indicator */}
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#25D366]"></span>
-            </span>
-
-            <MessageSquare className="w-4 h-4 text-[#BAD7B0] shrink-0" />
-
-            <span className="text-xs font-semibold tracking-tight text-white whitespace-nowrap">
-              {isRtl ? 'تحدث مع مايا' : 'Chat with Maya'}
-            </span>
-
-            {unreadCount > 0 && (
-              <span className="bg-[#D4A96A] text-[#1B4332] text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none">
-                1
-              </span>
-            )}
-          </button>
-        )}
-
+      <div className="pointer-events-none fixed bottom-[4.25rem] end-0 z-[70] flex w-full flex-col items-end font-sans sm:bottom-5 sm:end-5 sm:w-auto">
         {/* Live Chat Window / Mobile Bottom Sheet */}
         {isOpen && (
-          <div className="pointer-events-auto fixed inset-x-0 bottom-0 md:static w-full md:w-[400px] h-[85vh] md:h-[520px] max-h-[85vh] bg-[#FAF7F2] rounded-t-[2.25rem] md:rounded-2xl shadow-2xl border-t md:border border-[#D4A96A]/30 flex flex-col overflow-hidden transition-all duration-300 animate-sheet-up md:animate-in">
+          <div className="pointer-events-auto fixed inset-x-0 bottom-0 md:static h-[85dvh] max-h-[85dvh] w-full md:h-[520px] md:max-h-[min(520px,calc(100dvh-2.5rem))] md:w-[400px] bg-[#FAF7F2] rounded-t-[2.25rem] md:rounded-2xl  border-t md:border border-[#1B4332]/8 flex flex-col overflow-hidden transition-all duration-300 animate-sheet-up md:animate-in">
             {/* Grabber line for mobile */}
             <div className="w-12 h-1 bg-[#D4A96A]/40 rounded-full mx-auto my-2 md:hidden shrink-0" />
 
@@ -281,7 +254,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
             />
 
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#1B4332] text-white p-4 flex items-center justify-between shadow-md border-b border-[#D4A96A]/30">
+            <div className="bg-[#1B4332] text-white p-4 flex items-center justify-between  border-b border-[#1B4332]/8">
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <div className="w-11 h-11 rounded-full bg-[#D4A96A] p-0.5 flex items-center justify-center shadow">
@@ -289,13 +262,13 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
                       M
                     </div>
                   </div>
-                  <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#25D366] border-2 border-[#1B4332] rounded-full"></span>
+                  <span className="absolute bottom-0 end-0 h-3.5 w-3.5 bg-[#25D366] border-2 border-[#1B4332] rounded-full"></span>
                 </div>
 
                 <div>
                 <div className="flex items-center gap-1.5">
                   <h3 className="font-semibold text-base leading-tight text-white">Maya</h3>
-                  <span className="bg-[#D4A96A]/20 text-[#BAD7B0] text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-[#D4A96A]/30">
+                  <span className="bg-[#D4A96A]/20 text-[#BAD7B0] text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-[#1B4332]/8">
                     TreatInKerala
                   </span>
                 </div>
@@ -316,8 +289,8 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
           </div>
 
             {/* Guarantee Banner */}
-          <div className="bg-[#1B4332]/5 border-b border-[#D4A96A]/20 px-4 py-2 text-[11px] text-[#4A5C52] flex items-center justify-between">
-            <span className="flex items-center gap-1 font-medium truncate">
+          <div className="bg-[#1B4332]/5 border-b border-[#1B4332]/8 px-4 py-2 text-[11px] text-[#4A5C52] flex items-center justify-between">
+            <span className="flex min-w-0 items-center gap-1 font-medium">
               <Sparkles className="w-3 h-3 text-[#D4A96A] shrink-0" />
               <span className="truncate">{isRtl ? 'تنسيق مجاني 100% بدون عمولات' : '100% Free Facilitation & Direct Rates'}</span>
             </span>
@@ -328,7 +301,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
                 onClick={() => setShowLeadForm(true)}
                 className="text-[10px] bg-[#D4A96A] hover:bg-[#c49859] text-[#1B4332] font-bold px-2 py-0.5 rounded-full transition shadow-xs shrink-0 whitespace-nowrap"
               >
-                {isRtl ? '📩 طلب تسعيرة' : '📩 Get Quote'}
+                {isRtl ? 'طلب تسعيرة' : 'Get a quote'}
               </button>
             )}
           </div>
@@ -341,16 +314,16 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
                 className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl p-3.5 shadow-sm leading-relaxed ${
+                  className={`max-w-[85%] rounded-2xl p-3.5  leading-relaxed ${
                     msg.role === 'user'
                       ? 'bg-[#1B4332] text-white rounded-br-none'
-                      : 'bg-white text-[#1A1A2E] border border-[#E2E8F0] rounded-bl-none shadow-sm'
+                      : 'bg-white text-[#1A1A2E] border border-[#E2E8F0] rounded-bl-none '
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.content}</p>
                   <span
                     className={`text-[10px] block mt-1 ${
-                      msg.role === 'user' ? 'text-[#BAD7B0] text-right' : 'text-gray-400 text-left'
+                      msg.role === 'user' ? 'text-[#BAD7B0] text-end' : 'text-gray-400 text-start'
                     }`}
                   >
                     {msg.timestamp}
@@ -361,12 +334,10 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
 
             {/* Typing Indicator */}
             {isTyping && (
-              <div className="flex items-center gap-2 bg-white text-gray-500 border border-[#E2E8F0] p-3 rounded-2xl rounded-bl-none max-w-[120px] shadow-sm">
+              <div className="flex items-center gap-2 bg-white text-gray-500 border border-[#E2E8F0] p-4 rounded-2xl rounded-bl-none max-w-[120px] ">
                 <span className="text-xs font-medium text-[#2D6A4F]">Maya typing</span>
                 <div className="flex gap-1">
-                  <span className="w-1.5 h-1.5 bg-[#2D6A4F] rounded-full animate-bounce"></span>
-                  <span className="w-1.5 h-1.5 bg-[#2D6A4F] rounded-full animate-bounce [animation-delay:0.2s]"></span>
-                  <span className="w-1.5 h-1.5 bg-[#2D6A4F] rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                  <span className="text-xs">…</span>
                 </div>
               </div>
             )}
@@ -382,7 +353,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
                     <button
                       key={idx}
                       onClick={() => handleSendMessage(prompt)}
-                      className="text-xs bg-white hover:bg-[#1B4332] hover:text-white text-[#1B4332] border border-[#1B4332]/20 px-3 py-1.5 rounded-full transition shadow-sm font-medium"
+                      className="text-xs bg-white hover:bg-[#1B4332] hover:text-white text-[#1B4332] border border-[#1B4332]/8 px-3 py-1.5 rounded-full transition  font-medium"
                     >
                       {prompt}
                     </button>
@@ -393,7 +364,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
 
             {/* Lead Capture Form Card */}
             {showLeadForm && !leadSubmitted && (
-              <div className="bg-white border-2 border-[#D4A96A] rounded-xl p-4 shadow-lg my-3 animate-in fade-in relative">
+              <div className="bg-white border-2 border-[#1B4332]/8 rounded-xl p-4  my-3 animate-in fade-in relative">
                 <div className="flex items-center justify-between text-[#1B4332] font-semibold mb-2">
                   <div className="flex items-center gap-2">
                     <Mail className="w-4 h-4 text-[#D4A96A]" />
@@ -443,7 +414,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
                   <div className="pt-1">
                     {selectedAttachment ? (
                       <div className="flex items-center justify-between bg-[#E8F0EC] border border-[#2D6A4F]/30 px-3 py-1.5 rounded-lg text-xs text-[#1B4332]">
-                        <span className="flex items-center gap-1.5 truncate">
+                        <span className="flex min-w-0 items-center gap-1.5">
                           <FileText className="w-3.5 h-3.5 text-[#2D6A4F] shrink-0" />
                           <span className="truncate max-w-[180px] font-medium">{selectedAttachment.filename}</span>
                         </span>
@@ -459,7 +430,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="w-full border border-dashed border-[#1B4332]/30 hover:border-[#1B4332] bg-[#FAF7F2] hover:bg-white text-[#1B4332] py-2 px-3 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1.5"
+                        className="w-full border border-dashed border-[#1B4332]/8 hover:border-[#1B4332] bg-[#FAF7F2] hover:bg-white text-[#1B4332] py-2 px-3 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1.5"
                       >
                         <Paperclip className="w-3.5 h-3.5 text-[#D4A96A]" />
                         <span>{isRtl ? 'إرفاق تقرير طبي أو أشعة (اختياري)' : 'Attach Medical Report / Prescriptions'}</span>
@@ -489,7 +460,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
           </div>
 
           {/* Input Footer */}
-          <div className="p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,12px))] md:pb-3 bg-white border-t border-[#E2E8F0] flex flex-col gap-1.5 shrink-0">
+          <div className="p-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,12px))] md:pb-3 bg-white border-t border-[#E2E8F0] flex flex-col gap-1.5 shrink-0">
             {selectedAttachment && (
               <div className="flex items-center justify-between bg-[#E8F0EC] px-3 py-1 rounded-full text-[11px] text-[#1B4332]">
                 <span className="flex items-center gap-1 truncate">
@@ -516,7 +487,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-                className="flex-1 px-4 py-2.5 text-base md:text-xs border border-gray-200 rounded-full focus:outline-none focus:ring-1 focus:ring-[#1B4332] bg-[#FAF7F2]"
+                className="flex-1 px-4 py-2.5 text-base md:text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#1B4332] bg-[#FAF7F2]"
               />
               <button
                 onClick={() => handleSendMessage()}

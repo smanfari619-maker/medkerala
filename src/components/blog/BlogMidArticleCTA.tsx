@@ -21,23 +21,21 @@ export default function BlogMidArticleCTA({ locale, postTitle, category }: BlogM
 
   return (
     <div
-      className="my-10 rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-[#1B4332] via-[#24543F] to-[#163628] text-white shadow-lg border border-[#D4A96A]/30 relative overflow-hidden"
+      className="my-10 rounded-2xl p-6 sm:p-8 bg-[#1B4332] text-white  border border-[#1B4332]/8 relative overflow-hidden"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* Subtle ambient blur */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#D4A96A]/10 blur-2xl"
       />
 
       <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2.5 max-w-xl">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#D4A96A]/20 border border-[#D4A96A]/40 text-[#FAF7F2] text-xs font-bold tracking-wide">
-            <span>🩻</span>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#D4A96A]/20 border border-[#1B4332]/8 text-[#FAF7F2] text-xs font-bold tracking-wide">
             <span>{isRtl ? 'استشارة وتقييم تقارير مجاناً' : 'Free 24-Hour Scan & Report Review'}</span>
           </div>
 
-          <h3 className="text-xl sm:text-2xl font-display font-normal text-white leading-tight">
+          <h3 className="type-h3 text-white">
             {isRtl ? (
               <>
                 هل لديك تقارير طبية أو أشعة رنين؟ <br />
@@ -79,7 +77,7 @@ export default function BlogMidArticleCTA({ locale, postTitle, category }: BlogM
             href={`https://wa.me/${SITE_CONFIG.whatsappRaw}?text=${encodeURIComponent(waText)}`}
             topic={`Blog Mid-Article CTA: ${category}`}
             buttonText="Blog In-Article WhatsApp Button"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-md transition-all cursor-pointer text-center"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-[#1B4332] hover:bg-[#2D6A4F] text-white  transition-all cursor-pointer text-center"
           >
             <MessageCircle className="h-4.5 w-4.5" />
             <span>{isRtl ? 'إرسال التقارير عبر واتساب' : 'Send Reports on WhatsApp'}</span>

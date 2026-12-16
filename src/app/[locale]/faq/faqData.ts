@@ -16,11 +16,11 @@ export interface FAQCategory {
 
 export const FAQ_CATEGORIES: FAQCategory[] = [
   { id: 'all', titleEn: 'All Questions', titleAr: 'جميع الأسئلة', iconName: 'HelpCircle' },
-  { id: 'costs', titleEn: '💰 Costs & Pricing', titleAr: '💰 التكاليف والأسعار', iconName: 'DollarSign' },
-  { id: 'hospitals', titleEn: '🏥 Hospitals & Quality', titleAr: '🏥 المستشفيات والجودة', iconName: 'Award' },
-  { id: 'ayurveda', titleEn: '🌿 Kottakkal & Ayurveda', titleAr: '🌿 كوتاكال والأيورفيدا', iconName: 'Leaf' },
-  { id: 'visas', titleEn: '✈️ Visas & Flights', titleAr: '✈️ التأشيرة والسفر', iconName: 'Plane' },
-  { id: 'stay', titleEn: '🌙 Arabic & Halal Stays', titleAr: '🌙 الرعاية العربية والسكن', iconName: 'Home' },
+  { id: 'costs', titleEn: 'Costs & Pricing', titleAr: 'التكاليف والأسعار', iconName: 'DollarSign' },
+  { id: 'hospitals', titleEn: 'Hospitals & Quality', titleAr: 'المستشفيات والجودة', iconName: 'Award' },
+  { id: 'ayurveda', titleEn: 'Kottakkal & Ayurveda', titleAr: 'كوتاكال والأيورفيدا', iconName: 'Leaf' },
+  { id: 'visas', titleEn: 'Visas & Flights', titleAr: 'التأشيرة والسفر', iconName: 'Plane' },
+  { id: 'stay', titleEn: 'Arabic & Halal Stays', titleAr: 'الرعاية العربية والسكن', iconName: 'Home' },
 ];
 
 export const FAQ_ITEMS: FAQItem[] = [

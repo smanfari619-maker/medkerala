@@ -1,0 +1,227 @@
+{
+  "/images/allopathy_treatment_hero.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/ayurveda_abhyanga.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/ayurveda_kizhi.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/ayurveda_njavarakizhi.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/ayurveda_panchakarma.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/ayurveda_rasayana.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/ayurveda_shirodhara.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/ayurveda_treatment_hero.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/blog_ayurveda_panchakarma_2027.png": {
+    "width": 1376,
+    "height": 768,
+    "widths": [
+      688,
+      1032,
+      1376
+    ]
+  },
+  "/images/blog_integrative_oncology_ayurveda_2027.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/blog_international_patient_roadmap_2027.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/blog_medical_cost_benchmark_2027.png": {
+    "width": 1376,
+    "height": 768,
+    "widths": [
+      688,
+      1032,
+      1376
+    ]
+  },
+  "/images/blog_robotic_orthopaedics_2027.png": {
+    "width": 1376,
+    "height": 768,
+    "widths": [
+      688,
+      1032,
+      1376
+    ]
+  },
+  "/images/caring_doctor_patient_hero.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/kerala_hero_bg.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/kerala_wellness_resort_hero.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/medical_tourism_countries.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/patient_journey_logistics.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/tours_circuit.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/tours_houseboat.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/tours_kochi.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/tours_munnar.png": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      512,
+      768,
+      1024
+    ]
+  },
+  "/images/tours_thekkady.png": {
+    "width": 1200,
+    "height": 896,
+    "widths": [
+      600,
+      904,
+      1200
+    ]
+  },
+  "/images/tours_varkala.png": {
+    "width": 1200,
+    "height": 896,
+    "widths": [
+      600,
+      904,
+      1200
+    ]
+  },
+  "/images/tours_wayanad.png": {
+    "width": 1200,
+    "height": 896,
+    "widths": [
+      600,
+      904,
+      1200
+    ]
+  }
+}

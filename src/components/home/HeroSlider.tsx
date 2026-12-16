@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+import PremiumImage from '@/components/ui/PremiumImage';
 
 export interface Slide {
   src: string;
@@ -38,7 +38,7 @@ export default function HeroSlider({ slides, isRtl }: HeroSliderProps) {
               active ? 'opacity-100 z-10' : 'opacity-0 z-0'
             }`}
           >
-            <Image
+            <PremiumImage
               src={slide.src}
               alt={isRtl ? slide.altAr : slide.altEn}
               fill
@@ -54,24 +54,8 @@ export default function HeroSlider({ slides, isRtl }: HeroSliderProps) {
         );
       })}
 
-      {/* Dynamic Slide Context Badge */}
-      <div 
-        key={`tag-${current}`}
-        className={`absolute top-3.5 z-20 animate-fade-in ${isRtl ? 'right-3.5' : 'left-3.5'}`}
-      >
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/60 backdrop-blur-md border border-white/25 text-white shadow-sm">
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-          </span>
-          <span className="text-[11px] sm:text-xs font-semibold tracking-wide">
-            {isRtl ? slides[current]?.tagAr : slides[current]?.tagEn}
-          </span>
-        </div>
-      </div>
-
       {/* Slide Indicators - positioned at bottom-end corner to avoid card collision */}
-      <div className={`absolute bottom-3.5 ${isRtl ? 'left-4' : 'right-4'} z-20 flex items-center gap-1.5 bg-black/45 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/20`}>
+      <div className={`absolute bottom-4 ${isRtl ? 'left-4' : 'right-4'} z-20 flex items-center gap-1.5`}>
         {slides.map((_, idx) => (
           <button
             key={idx}

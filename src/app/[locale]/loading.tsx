@@ -1,8 +1,8 @@
 export default function LocalePageLoading() {
   return (
-    <div className="min-h-[65vh] bg-[#FAF7F2] px-4 py-12 sm:px-6 lg:px-8" aria-busy="true" role="status">
+    <div className="min-h-[65dvh] bg-[#FAF7F2] py-12" aria-busy="true" role="status">
       <span className="sr-only">Loading page…</span>
-      <div className="mx-auto max-w-7xl animate-pulse">
+      <div className="container-site animate-pulse">
         <div className="h-3 w-32 rounded bg-[#dfe6df]" />
         <div className="mt-5 h-10 max-w-2xl rounded-lg bg-[#e8e9e2] sm:h-14" />
         <div className="mt-4 h-4 max-w-xl rounded bg-[#e8e9e2]" />

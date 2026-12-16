@@ -1,5 +1,5 @@
 import React from 'react';
-import Image from 'next/image';
+import PremiumImage from '@/components/ui/PremiumImage';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
@@ -13,6 +13,7 @@ import BlogTableOfContents from '@/components/blog/BlogTableOfContents';
 import BlogMidArticleCTA from '@/components/blog/BlogMidArticleCTA';
 import WhatsAppButton from '@/components/common/WhatsAppButton';
 import { SITE_CONFIG } from '@/lib/config';
+import { seoTitle, buildPageMetadata } from '@/lib/seo';
 
 // ── Extract H2 headings for Table of Contents ──────────────────
 function extractHeadings(content: string): { id: string; text: string }[] {
@@ -28,6 +29,36 @@ function extractHeadings(content: string): { id: string; text: string }[] {
     }
   }
   return headings;
+}
+
+// ── Convert display dates ("October 12, 2026") to ISO-8601 ──────
+// schema.org expects datePublished in ISO-8601; month names are parsed
+// manually so the result never shifts by a day across time zones.
+const DISPLAY_MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+function toIsoDate(displayDate: string): string {
+  const match = displayDate.match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/);
+  if (!match) return displayDate;
+  const monthIndex = DISPLAY_MONTHS.indexOf(match[1]);
+  if (monthIndex === -1) return displayDate;
+  const month = String(monthIndex + 1).padStart(2, '0');
+  const day = match[2].padStart(2, '0');
+  return `${match[3]}-${month}-${day}`;
+}
+
+// Actual pixel sizes of the article images in /public/images, so the OG tags
+// declare the real dimensions instead of a guessed 1200×630.
+const WIDE_ARTICLE_IMAGES = new Set([
+  '/images/blog_ayurveda_panchakarma_2027.png',
+  '/images/blog_medical_cost_benchmark_2027.png',
+  '/images/blog_robotic_orthopaedics_2027.png',
+]);
+
+function ogImageSize(imagePath: string): { width: number; height: number } {
+  return WIDE_ARTICLE_IMAGES.has(imagePath) ? { width: 1376, height: 768 } : { width: 1024, height: 1024 };
 }
 
 // ── Inline rich-text renderer ────────────────────────────────
@@ -68,7 +99,13 @@ function RichContent({
       (_, label, href) => {
         const isExternal = href.startsWith('http');
         const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-        return `<a href="${href}" class="font-semibold text-[#2D6A4F] underline underline-offset-2 hover:text-[#1B4332] transition-colors"${attrs}>${label}</a>`;
+        // Internal links in the article markdown carry no locale prefix; add the
+        // current locale so Arabic readers stay in Arabic and nothing bounces 307.
+        const localizedHref =
+          !isExternal && href.startsWith('/') && !/^\/(en|ar)(\/|$)/.test(href)
+            ? `/${locale}${href}`
+            : href;
+        return `<a href="${localizedHref}" class="font-semibold text-[#2D6A4F] underline underline-offset-2 hover:text-[#1B4332] transition-colors"${attrs}>${label}</a>`;
       }
     );
   };
@@ -93,9 +130,9 @@ function RichContent({
   const flushOrdered = (key: string) => {
     if (orderedBuffer.length === 0) return;
     elements.push(
-      <ol key={key} className="space-y-2.5 my-4 list-decimal list-inside text-slate-700 text-base leading-relaxed pl-1">
+      <ol key={key} className="space-y-2.5 my-4 list-decimal list-inside text-slate-700 text-base leading-relaxed ps-1">
         {orderedBuffer.map((item, i) => (
-          <li key={i} className="pl-1 text-slate-700 leading-relaxed">
+          <li key={i} className="ps-1 text-slate-700 leading-relaxed">
             <span dangerouslySetInnerHTML={{ __html: parseBold(item) }} />
           </li>
         ))}
@@ -128,20 +165,20 @@ function RichContent({
     const rows = rowLines.map(parseRow);
 
     elements.push(
-      <div key={key} className="overflow-x-auto my-6 rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-        <table className="min-w-full divide-y divide-slate-200 text-sm sm:text-base">
+      <div key={key} className="overflow-x-auto my-6 rounded-2xl border border-[#1B4332]/8  bg-white">
+        <table className="min-w-full divide-y divide-dotted divide-[#1B4332]/25 text-sm sm:text-base">
           <thead className="bg-[#FAF7F2] text-[#1B4332]">
             <tr>
               {headers.map((h, i) => (
                 <th
                   key={i}
-                  className="px-4 py-3.5 text-start font-bold text-xs sm:text-sm uppercase tracking-wider font-sans border-b border-slate-200"
+                  className="px-4 py-3.5 text-start font-bold text-xs sm:text-sm uppercase tracking-wider font-sans border-b border-dotted border-[#1B4332]/25"
                   dangerouslySetInnerHTML={{ __html: parseBold(h) }}
                 />
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-dotted divide-[#1B4332]/25">
             {rows.map((row, rIdx) => (
               <tr key={rIdx} className={rIdx % 2 === 0 ? 'bg-white hover:bg-emerald-50/20 transition-colors' : 'bg-slate-50/60 hover:bg-emerald-50/30 transition-colors'}>
                 {row.map((cell, cIdx) => (
@@ -194,7 +231,7 @@ function RichContent({
         <h2
           key={idx}
           id={`section-${h2Count}`}
-          className="scroll-mt-24 text-2xl font-bold text-[#1B4332] mt-10 mb-4 pb-2 border-b border-slate-100 font-sans"
+          className="type-title mt-10 mb-4 border-b border-dotted border-[#1B4332]/25 pb-2"
         >
           {trimmed.slice(3)}
         </h2>
@@ -202,7 +239,7 @@ function RichContent({
     } else if (trimmed.startsWith('### ')) {
       flushAll(`all-${idx}`);
       elements.push(
-        <h3 key={idx} className="text-lg font-bold text-[#2D6A4F] mt-6 mb-2 font-sans">
+        <h3 className="type-h4 mt-6 mb-2">
           {trimmed.slice(4)}
         </h3>
       );
@@ -256,23 +293,46 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = locale === 'ar' ? post.titleAr : post.title;
   const description = locale === 'ar' ? post.excerptAr : post.excerpt;
 
-  return {
-    title: `${title} | TreatInKerala Blog`,
-    description,
-    openGraph: {
-      images: post.image ? [{ url: `https://treatinkerala.com${post.image}`, width: 1200, height: 630 }] : undefined,
+  // Add the brand suffix only when it fits inside Google's ~60 character limit,
+  // otherwise trim the headline itself at a natural break. A few headlines have
+  // no natural break, so they carry a hand-written meta title instead.
+  const titleOverrides: Record<string, { en: string; ar: string }> = {
+    'top-kerala-ayurvedic-herbs-supplements-guide': {
+      en: 'Top 5 Kerala Ayurvedic Herbs for Stress & Joints',
+      ar: 'أهم 5 أعشاب أيورفيدية في كيرلا للمفاصل والتوتر',
     },
-    twitter: {
-      images: post.image ? [`https://treatinkerala.com${post.image}`] : undefined,
+    'panchakarma-ayurveda-guide': {
+      en: 'Panchakarma in Kerala: Complete Patient Guide',
+      ar: 'بانشاكارما في كيرلا: دليل المريض الكامل',
     },
-    alternates: {
-      canonical: locale === 'ar' ? `/ar/blog/${slug}` : `/en/blog/${slug}`,
-      languages: {
-        en: `/en/blog/${slug}`,
-        ar: `/ar/blog/${slug}`,
-      },
+    'international-patient-travel-visa-roadmap-kerala-2027': {
+      en: 'Kerala Medical Visa & Travel Checklist 2027',
+      ar: 'تأشيرة العلاج في كيرلا ودليل السفر 2027',
     },
   };
+  const override = titleOverrides[slug];
+  const brandSuffix = locale === 'ar' ? ' | علاج في كيرلا' : ' | TreatInKerala';
+  const withBrand = `${title}${brandSuffix}`;
+  const metaTitle = override
+    ? (locale === 'ar' ? override.ar : override.en)
+    : withBrand.length <= 60 ? withBrand : seoTitle(title);
+  const isoDate = toIsoDate(post.date);
+
+  return buildPageMetadata({
+    locale,
+    path: `/blog/${slug}`,
+    title: metaTitle,
+    description,
+    exactTitle: true,
+    type: 'article',
+    publishedTime: isoDate,
+    modifiedTime: isoDate,
+    section: locale === 'ar' ? post.categoryAr : post.category,
+    authors: ['Muhsina TP'],
+    images: post.image
+      ? [{ url: `https://www.treatinkerala.com${post.image}`, ...ogImageSize(post.image), alt: title }]
+      : undefined,
+  });
 }
 
 export function generateStaticParams() {
@@ -350,6 +410,7 @@ export default async function BlogPostPage({ params }: Props) {
     ],
   };
   const internalLinks = INTERNAL_LINK_MAP[slug] ?? [];
+  const isoDate = toIsoDate(post.date);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -357,22 +418,19 @@ export default async function BlogPostPage({ params }: Props) {
     headline: title,
     description: isRtl ? post.excerptAr : post.excerpt,
     articleSection: category,
-    datePublished: post.date,
+    datePublished: isoDate,
+    dateModified: isoDate,
+    ...(post.image ? { image: [`https://www.treatinkerala.com${post.image}`] } : {}),
     inLanguage: locale,
     author: {
       '@type': 'Person',
       name: 'Muhsina TP',
       jobTitle: isRtl ? 'كبير المنسقين الطبيين' : 'Chief Medical Coordinator',
-      url: 'https://treatinkerala.com',
+      url: 'https://www.treatinkerala.com',
       worksFor: {
         '@type': 'MedicalOrganization',
         name: 'TreatInKerala',
       },
-    },
-    reviewedBy: {
-      '@type': 'Person',
-      name: isAyurveda ? 'Dr. S. Warrier (Chief Ayurvedic Vaidya)' : 'Dr. M. Nair (Senior Consultant Surgeon)',
-      jobTitle: isAyurveda ? (isRtl ? 'كبير أطباء الأيورفيدا' : 'Chief Ayurvedic Medical Officer') : (isRtl ? 'كبير استشاريي الجراحة' : 'Senior Consultant Surgeon & Clinical Director'),
     },
     medicalAudience: {
       '@type': 'MedicalAudience',
@@ -380,13 +438,19 @@ export default async function BlogPostPage({ params }: Props) {
     },
     publisher: {
       '@type': 'MedicalOrganization',
+      '@id': 'https://www.treatinkerala.com/#organization',
       name: 'TreatInKerala',
-      url: 'https://treatinkerala.com',
-      logo: 'https://treatinkerala.com/images/logo.svg',
+      url: 'https://www.treatinkerala.com',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.treatinkerala.com/icon.png',
+        width: 359,
+        height: 359,
+      },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://treatinkerala.com/${locale}/blog/${slug}`,
+      '@id': `https://www.treatinkerala.com/${locale}/blog/${slug}`,
     },
     speakable: {
       '@type': 'SpeakableSpecification',
@@ -409,9 +473,9 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   const breadcrumbSchema = getBreadcrumbSchema([
-    { name: isRtl ? 'الرئيسية' : 'Home', url: `https://treatinkerala.com/${locale}` },
-    { name: isRtl ? 'المدونة' : 'Blog', url: `https://treatinkerala.com/${locale}/blog` },
-    { name: title, url: `https://treatinkerala.com/${locale}/blog/${slug}` }
+    { name: isRtl ? 'الرئيسية' : 'Home', url: `https://www.treatinkerala.com/${locale}` },
+    { name: isRtl ? 'المدونة' : 'Blog', url: `https://www.treatinkerala.com/${locale}/blog` },
+    { name: title, url: `https://www.treatinkerala.com/${locale}/blog/${slug}` }
   ]);
 
   let howToSchema: Record<string, unknown> | null = null;
@@ -789,225 +853,217 @@ export default async function BlogPostPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
-      <div className="pt-36 pb-16 lg:pt-44 lg:pb-24 bg-[#FAF7F2] min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="page-top pb-16 lg:pb-24 bg-[#FAF7F2] min-h-screen">
+      <div className="container-site">
+        <div className="mx-auto max-w-3xl">
         
-        {/* Back Link */}
-        <div className="mb-8">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-slate-600 hover:text-[#1B4332] font-semibold text-sm min-h-[44px] transition-colors"
-          >
-            {isRtl ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
-            <span>{locale === 'ar' ? 'العودة للمدونة' : 'Back to Blog'}</span>
-          </Link>
-        </div>
+          {/* Back Link */}
+          <div className="mb-8">
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-[#1B4332] font-semibold text-sm min-h-[44px] transition-colors"
+            >
+              {isRtl ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
+              <span>{locale === 'ar' ? 'العودة للمدونة' : 'Back to Blog'}</span>
+            </Link>
+          </div>
 
-        {/* Article Header */}
-        <article className="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200/90 shadow-2xs space-y-6">
-          <div className="space-y-4">
-            <span className="inline-block bg-[#FAF7F2] border border-[#1B4332]/15 text-[#1B4332] px-3.5 py-1 rounded-md text-xs font-semibold">
-              {category}
-            </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold font-display text-text-dark leading-tight tracking-tight">
-              {title}
-            </h1>
+          {/* Article Header */}
+          <article className="space-y-6">
+            <div className="space-y-4">
+              <span className="eyebrow block">{category}</span>
+              <h1 className="type-hero">
+                {title}
+              </h1>
             
-            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500 border-b border-slate-100 pb-6 pt-2">
-              <span className="flex items-center gap-1.5 text-text-dark">
-                <User className="h-4 w-4 text-[#1B4332]" />
-                <span>{locale === 'ar' ? 'بواسطة محسنة تي بي' : 'By Muhsina TP'}</span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-[#D4A96A]" />
-                <span>{post.date}</span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[#D4A96A]" />
-                <span>{post.readTime}</span>
-              </span>
+              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500 border-b border-dotted border-[#1B4332]/25 pb-6 pt-2">
+                <span className="flex items-center gap-1.5 text-[#1B4332]">
+                  <User className="h-4 w-4 text-[#1B4332]" />
+                  <span>{locale === 'ar' ? 'بواسطة محسنة تي بي' : 'By Muhsina TP'}</span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5 text-[#D4A96A]" />
+                  <span>{post.date}</span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 text-[#D4A96A]" />
+                  <span>{post.readTime}</span>
+                </span>
+              </div>
+
+              {post.image && (
+                <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden my-6 border border-[#1B4332]/8 bg-slate-50">
+                  <PremiumImage
+                    src={post.image}
+                    alt={isRtl ? post.titleAr : post.title}
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 100vw, 900px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+
+              {/* Editorial & safety standards */}
+              <MedicalReviewerBadge locale={locale} />
             </div>
 
-            {post.image && (
-              <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden my-6 border border-slate-100 bg-slate-50">
-                <Image
-                  src={post.image}
-                  alt={isRtl ? post.titleAr : post.title}
-                  fill
-                  preload
-                  sizes="(max-width: 768px) 100vw, 900px"
-                  className="object-cover"
-                />
+            {aeoSummary && (
+              <div className="bg-[#F0FDF4] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#1B4332] rounded-2xl p-6 shadow-2xs my-6 flex flex-col gap-2.5">
+                <div className="flex items-center gap-2 text-[#1B4332] font-bold text-sm">
+                  <Zap className="h-4.5 w-4.5 fill-[#1B4332] text-[#1B4332]" />
+                  <span>{locale === 'ar' ? 'ملخص سريع (إجابة الذكاء الاصطناعي المباشرة)' : 'AI Quick Answer'}</span>
+                </div>
+                <p className="text-slate-800 text-base sm:text-lg leading-relaxed font-medium">
+                  {aeoSummary}
+                </p>
               </div>
             )}
 
-            {/* E-E-A-T Medical Reviewer Byline */}
-            <MedicalReviewerBadge
-              locale={locale}
-              reviewedDate={post.date}
-              doctorName={isAyurveda ? 'Dr. S. Warrier' : 'Dr. Rajesh K. Varma'}
-              doctorTitleEn={isAyurveda ? 'Chief Ayurvedic Vaidya & Clinical Director' : 'Senior Consultant Surgeon & Clinical Director'}
-              doctorTitleAr={isAyurveda ? 'كبير أطباء الأيورفيدا والمدير الطبي' : 'كبير استشاريي الجراحة والمدير الإكلينيكي'}
-              credentialsEn={isAyurveda ? 'BAMS, MD (Ayurveda), Senior Vaidya (AVS Kottakkal Lineage)' : 'MBBS, MS (Orthopaedics), MCh, Ex-AIIMS Senior Fellow'}
-              credentialsAr={isAyurveda ? 'بكالوريوس وماجستير طب الأيورفيدا، استشاري معتمد' : 'بكالوريوس طب وجراحة، ماجستير جراحة، زمالة الكلية الملكية'}
-            />
-          </div>
+            {/* At-a-Glance Clinical & Travel Highlights */}
+            <BlogQuickFacts locale={locale} category={category} />
 
-          {aeoSummary && (
-            <div className="bg-[#F0FDF4] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#1B4332] rounded-2xl p-6 shadow-2xs my-6 flex flex-col gap-2.5">
-              <div className="flex items-center gap-2 text-[#1B4332] font-bold text-sm">
-                <Zap className="h-4.5 w-4.5 fill-[#1B4332] text-[#1B4332]" />
-                <span>{locale === 'ar' ? 'ملخص سريع (إجابة الذكاء الاصطناعي المباشرة)' : 'AI Quick Answer'}</span>
+            {/* Table of Contents with Instant Section Jumping */}
+            <BlogTableOfContents locale={locale} headings={headings} />
+
+            {/* Long-form content */}
+            <div className="border-b border-dotted border-[#1B4332]/25 pb-10">
+              <RichContent
+                content={content}
+                locale={locale}
+                postTitle={title}
+                category={category}
+              />
+
+              <div className="bg-amber-50/70 border border-amber-200/60 p-6 rounded-2xl text-xs sm:text-sm text-amber-900 mt-10 leading-relaxed">
+                {locale === 'ar'
+                  ? 'ملاحظة: المعلومات الواردة في هذه المقالة هي لأغراض إرشادية وتثقيفية فقط، ولا تحل محل الاستشارة الطبية المباشرة من الطبيب المعالج.'
+                  : 'Note: The medical statistics and estimates presented are for educational purposes. Personal treatment costs are generated based on your diagnostic reports.'}
               </div>
-              <p className="text-slate-800 text-base sm:text-lg leading-relaxed font-medium">
-                {aeoSummary}
-              </p>
-            </div>
-          )}
 
-          {/* At-a-Glance Clinical & Travel Highlights */}
-          <BlogQuickFacts locale={locale} category={category} />
-
-          {/* Table of Contents with Instant Section Jumping */}
-          <BlogTableOfContents locale={locale} headings={headings} />
-
-          {/* Long-form content */}
-          <div className="border-b border-slate-100 pb-10">
-            <RichContent
-              content={content}
-              locale={locale}
-              postTitle={title}
-              category={category}
-            />
-
-            <div className="bg-amber-50/70 border border-amber-200/60 p-5 rounded-2xl text-xs sm:text-sm text-amber-900 mt-10 leading-relaxed">
-              {locale === 'ar'
-                ? 'ملاحظة: المعلومات الواردة في هذه المقالة هي لأغراض إرشادية وتثقيفية فقط، ولا تحل محل الاستشارة الطبية المباشرة من الطبيب المعالج.'
-                : 'Note: The medical statistics and estimates presented are for educational purposes. Personal treatment costs are generated based on your diagnostic reports.'}
+              {post.faqs && post.faqs.length > 0 && (
+                <div className="mt-12 pt-8 border-t border-dotted border-[#1B4332]/25 space-y-6">
+                  <h3 className="type-h3 flex items-center gap-2">
+                    <HelpCircle className="h-5 w-5 text-[#1B4332] shrink-0" />
+                    <span>{locale === 'ar' ? 'الأسئلة الشائعة والأجوبة الطبية المباشرة' : 'Frequently Asked Questions (Clinical Answers)'}</span>
+                  </h3>
+                  <div className="space-y-4">
+                    {post.faqs.map((faq, fIdx) => (
+                      <div key={fIdx} className="bg-slate-50 p-6 rounded-2xl border border-[#1B4332]/8 space-y-2.5">
+                        <h4 className="text-base sm:text-lg font-bold text-[#1B4332] leading-snug">
+                          {isRtl ? faq.qAr : faq.q}
+                        </h4>
+                        <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                          {isRtl ? faq.aAr : faq.a}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
-            {post.faqs && post.faqs.length > 0 && (
-              <div className="mt-12 pt-8 border-t border-slate-100 space-y-6">
-                <h3 className="text-xl sm:text-2xl font-bold font-display text-text-dark flex items-center gap-2">
-                  <HelpCircle className="h-5 w-5 text-[#1B4332] shrink-0" />
-                  <span>{locale === 'ar' ? 'الأسئلة الشائعة والأجوبة الطبية المباشرة' : 'Frequently Asked Questions (Clinical Answers)'}</span>
+            {/* Internal Link Cards — Treatments / Hospitals / Country Hubs */}
+            {internalLinks.length > 0 && (
+              <div className="mt-10 pt-8 border-t border-dotted border-[#1B4332]/25">
+                <h3 className="type-h4 flex items-center gap-2 mb-5">
+                  <ExternalLink className="h-5 w-5 text-[#1B4332] shrink-0" />
+                  <span>{isRtl ? 'صفحات ذات صلة — العلاجات والمستشفيات والخدمات' : 'Related Treatments, Hospitals & Services'}</span>
                 </h3>
-                <div className="space-y-4">
-                  {post.faqs.map((faq, fIdx) => (
-                    <div key={fIdx} className="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 space-y-2.5">
-                      <h4 className="text-base sm:text-lg font-bold text-[#1B4332] leading-snug">
-                        {isRtl ? faq.qAr : faq.q}
-                      </h4>
-                      <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                        {isRtl ? faq.aAr : faq.a}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {internalLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href as Parameters<typeof Link>[0]['href']}
+                      className="group block bg-slate-50 border border-[#1B4332]/8 rounded-2xl p-6 hover:border-[#1B4332]/8 hover:bg-white hover:shadow-2xs transition-all duration-200"
+                    >
+                      <p className="font-bold text-[#1B4332] text-sm group-hover:text-[#2D6A4F] transition-colors leading-snug">
+                        {isRtl ? link.labelAr : link.labelEn}
                       </p>
-                    </div>
+                      <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                        {isRtl ? link.descAr : link.descEn}
+                      </p>
+                    </Link>
                   ))}
                 </div>
               </div>
             )}
-          </div>
 
-          {/* Internal Link Cards — Treatments / Hospitals / Country Hubs */}
-          {internalLinks.length > 0 && (
-            <div className="mt-10 pt-8 border-t border-slate-100">
-              <h3 className="text-lg sm:text-xl font-bold font-display text-text-dark flex items-center gap-2 mb-5">
-                <ExternalLink className="h-5 w-5 text-[#1B4332] shrink-0" />
-                <span>{isRtl ? 'صفحات ذات صلة — العلاجات والمستشفيات والخدمات' : 'Related Treatments, Hospitals & Services'}</span>
+            {/* Inline CTA (Dual Choice: WhatsApp or Detailed Estimate Form) */}
+            <div className="bg-[#FAF7F2] rounded-2xl p-6 sm:p-8 border border-[#1B4332]/8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xs">
+              <div className="space-y-1.5 text-center sm:text-start">
+                <h4 className="font-bold text-lg text-[#1B4332]">
+                  {locale === 'ar' ? 'هل ترغب في الحصول على استشارة مخصصة؟' : 'Need details for your condition?'}
+                </h4>
+                <p className="text-sm text-text-muted leading-relaxed max-w-sm">
+                  {locale === 'ar'
+                    ? 'أرسل لنا تقاريرك الطبية وسنعد لك تقرير الأسعار المناسب لحالتك مجاناً وبدون التزام.'
+                    : 'Share your records with our panel doctors and receive a free estimate within 48 hours.'}
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
+                <WhatsAppButton
+                  href={`https://wa.me/${SITE_CONFIG.whatsappRaw}?text=${encodeURIComponent(
+                    isRtl
+                      ? `مرحباً علاج في كيرلا، أود الاستفسار بخصوص مقال: "${title}"`
+                      : `Hello TreatInKerala, I would like to inquire regarding: "${title}"`
+                  )}`}
+                  topic={`Blog Bottom CTA: ${post.slug}`}
+                  buttonText="Blog Bottom WhatsApp Button"
+                  className="btn-primary text-sm sm:text-base px-5 py-2.5 whitespace-nowrap shadow-xs inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer w-full sm:w-auto text-center"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{isRtl ? 'استشر عبر واتساب' : 'Chat on WhatsApp'}</span>
+                </WhatsAppButton>
+                <Link
+                  href="/get-estimate"
+                  className="btn-secondary text-sm sm:text-base px-5 py-2.5 whitespace-nowrap shadow-xs inline-flex items-center justify-center shrink-0 cursor-pointer w-full sm:w-auto text-center"
+                >
+                  {tCommon('getEstimate')}
+                </Link>
+              </div>
+            </div>
+          </article>
+
+          {/* Related Posts Section */}
+          {relatedPosts.length > 0 && (
+            <div className="mt-16 space-y-6">
+              <h3 className="type-h3 pb-2 border-b border-dotted border-[#1B4332]/25 flex items-center gap-2">
+                <BookOpen className="h-5 w-5 text-[#1B4332]" />
+                <span>{locale === 'ar' ? 'مقالات ذات صلة' : 'You May Also Find These Useful'}</span>
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {internalLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href as Parameters<typeof Link>[0]['href']}
-                    className="group block bg-slate-50 border border-slate-200/80 rounded-2xl p-5 hover:border-[#1B4332]/40 hover:bg-white hover:shadow-2xs transition-all duration-200"
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {relatedPosts.map((rPost) => (
+                  <div
+                    key={rPost.slug}
+                    className="bg-white p-6 rounded-2xl border border-[#1B4332]/8 shadow-2xs hover:border-[#1B4332]/8 transition-all duration-200 flex flex-col justify-between"
                   >
-                    <p className="font-bold text-[#1B4332] text-sm group-hover:text-[#2D6A4F] transition-colors leading-snug">
-                      {isRtl ? link.labelAr : link.labelEn}
-                    </p>
-                    <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                      {isRtl ? link.descAr : link.descEn}
-                    </p>
-                  </Link>
+                    <div className="space-y-2">
+                      <span className="text-xs text-[#1B4332] font-semibold">
+                        {isRtl ? rPost.categoryAr : rPost.category}
+                      </span>
+                      <h4 className="font-bold text-[#1B4332] text-base hover:text-[#1B4332] transition-colors leading-snug">
+                        <Link href={`/blog/${rPost.slug}`}>
+                          {isRtl ? rPost.titleAr : rPost.title}
+                        </Link>
+                      </h4>
+                    </div>
+                    <div className="pt-4 mt-4 border-t border-dotted border-[#1B4332]/25 flex items-center justify-between text-xs text-text-muted">
+                      <span>{rPost.date}</span>
+                      <Link
+                        href={`/blog/${rPost.slug}`}
+                        className="text-[#1B4332] hover:text-[#2D6A4F] font-bold min-h-[44px] flex items-center"
+                      >
+                        {locale === 'ar' ? 'تفاصيل' : 'Details'}
+                      </Link>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
           )}
-
-          {/* Inline CTA (Dual Choice: WhatsApp or Detailed Estimate Form) */}
-          <div className="bg-[#FAF7F2] rounded-2xl p-6 sm:p-8 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xs">
-            <div className="space-y-1.5 text-center sm:text-left rtl:sm:text-right">
-              <h4 className="font-bold text-lg text-text-dark">
-                {locale === 'ar' ? 'هل ترغب في الحصول على استشارة مخصصة؟' : 'Need details for your condition?'}
-              </h4>
-              <p className="text-sm text-text-muted leading-relaxed max-w-sm">
-                {locale === 'ar'
-                  ? 'أرسل لنا تقاريرك الطبية وسنعد لك تقرير الأسعار المناسب لحالتك مجاناً وبدون التزام.'
-                  : 'Share your records with our panel doctors and receive a free estimate within 48 hours.'}
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
-              <WhatsAppButton
-                href={`https://wa.me/${SITE_CONFIG.whatsappRaw}?text=${encodeURIComponent(
-                  isRtl
-                    ? `مرحباً علاج في كيرلا، أود الاستفسار بخصوص مقال: "${title}"`
-                    : `Hello TreatInKerala, I would like to inquire regarding: "${title}"`
-                )}`}
-                topic={`Blog Bottom CTA: ${post.slug}`}
-                buttonText="Blog Bottom WhatsApp Button"
-                className="btn-primary text-sm sm:text-base px-5 py-2.5 whitespace-nowrap shadow-xs hover:shadow-sm inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer w-full sm:w-auto text-center"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>{isRtl ? 'استشر عبر واتساب' : 'Chat on WhatsApp'}</span>
-              </WhatsAppButton>
-              <Link
-                href="/get-estimate"
-                className="btn-secondary text-sm sm:text-base px-5 py-2.5 whitespace-nowrap shadow-xs hover:shadow-sm inline-flex items-center justify-center shrink-0 cursor-pointer w-full sm:w-auto text-center"
-              >
-                {tCommon('getEstimate')}
-              </Link>
-            </div>
-          </div>
-        </article>
-
-        {/* Related Posts Section */}
-        {relatedPosts.length > 0 && (
-          <div className="mt-16 space-y-6">
-            <h3 className="text-xl sm:text-2xl font-bold font-display text-text-dark pb-2 border-b border-slate-200 flex items-center gap-2">
-              <BookOpen className="h-5 w-5 text-[#1B4332]" />
-              <span>{locale === 'ar' ? 'مقالات ذات صلة' : 'You May Also Find These Useful'}</span>
-            </h3>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {relatedPosts.map((rPost) => (
-                <div
-                  key={rPost.slug}
-                  className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div className="space-y-2">
-                    <span className="text-xs text-[#1B4332] font-semibold">
-                      {isRtl ? rPost.categoryAr : rPost.category}
-                    </span>
-                    <h4 className="font-bold text-text-dark text-base hover:text-[#1B4332] transition-colors leading-snug">
-                      <Link href={`/blog/${rPost.slug}`}>
-                        {isRtl ? rPost.titleAr : rPost.title}
-                      </Link>
-                    </h4>
-                  </div>
-                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-text-muted">
-                    <span>{rPost.date}</span>
-                    <Link
-                      href={`/blog/${rPost.slug}`}
-                      className="text-[#1B4332] hover:text-[#2D6A4F] font-bold min-h-[44px] flex items-center"
-                    >
-                      {locale === 'ar' ? 'تفاصيل' : 'Details'}
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        </div>
       </div>
     </div>
     </>

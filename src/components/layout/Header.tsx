@@ -1,243 +1,522 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
-import { Link, usePathname } from '@/i18n/routing';
-import {
-  FileText, ChevronDown, HelpCircle,
-  ShieldAlert, Building2, Package, MessageCircle, BookOpen, Info,
-} from 'lucide-react';
-import LocaleSwitcher from './LocaleSwitcher';
+import { Link, usePathname, useRouter } from '@/i18n/routing';
+import { Search, X, ArrowRight, MessageCircle, MessageSquare, Globe, ChevronDown } from 'lucide-react';
+import { TREATMENTS, BLOG_POSTS } from '@/lib/data';
 import { SITE_CONFIG } from '@/lib/config';
-import { trackWhatsAppClick } from '@/lib/whatsappTracking';
 
+// Transparent header over the homepage film; solid cream once scrolled.
+// Wide screens get three grouped dropdowns, narrow screens the MENU overlay
+// with the same groups as accordions.
 export default function Header() {
   const t = useTranslations('Nav');
-  const tCommon = useTranslations('Common');
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
   const isRtl = locale === 'ar';
 
-
   const [scrolled, setScrolled] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const moreRef = useRef<HTMLDivElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [openNav, setOpenNav] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+
+  const isHome = pathname === '/';
+  const onVideo = isHome && !scrolled;
+
+  const activeLink = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Escape closes the overlays, and the page behind them does not scroll.
   useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
-        setMoreOpen(false);
+    const isOpen = menuOpen || searchOpen;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setSearchOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, []);
+    if (isOpen) {
+      document.addEventListener('keydown', onKey);
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen, searchOpen]);
 
-  // Only 3 core primary links — keeps the bar clean
-  const primaryNav = [
-    { href: '/treatments', label: t('treatments') },
-    { href: '/ayurveda', label: t('ayurveda') },
-    { href: '/contact', label: t('contact') },
-  ];
+  // The top dropdown closes on Escape or a click elsewhere.
+  useEffect(() => {
+    if (!openNav) return;
+    const onDown = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenNav(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenNav(null);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [openNav]);
 
-  // Everything else lives under "More"
-  const secondaryNav = [
-    { href: '/about',       label: t('about'),      icon: Info },
-    { href: '/packages',    label: t('packages'),   icon: Package },
-    { href: '/hospitals',   label: t('hospitals'),  icon: Building2 },
-    { href: '/services',    label: t('services'),   icon: FileText },
-    { href: '/why-kerala',  label: t('whyKerala'),  icon: ShieldAlert },
-    { href: '/blog',        label: t('blog'),       icon: BookOpen },
-    { href: '/faq',         label: t('faq'),        icon: HelpCircle },
-  ];
+  useEffect(() => {
+    if (searchOpen) searchRef.current?.focus();
+  }, [searchOpen]);
 
-  const tabletNav = [
-    { href: '/treatments', label: t('treatments') },
-    { href: '/ayurveda', label: t('ayurveda') },
-    { href: '/packages', label: t('packages') },
-    { href: '/hospitals', label: t('hospitals') },
-    { href: '/services', label: t('services') },
-    { href: '/why-kerala', label: t('whyKerala') },
-    { href: '/blog', label: t('blog') },
-    { href: '/faq', label: t('faq') },
-    { href: '/about', label: t('about') },
-    { href: '/contact', label: t('contact') },
-  ];
-
-
-
-  const activeLink = (path: string) => {
-    if (path === '/' && pathname === '/') return true;
-    if (path !== '/' && pathname.startsWith(path)) return true;
-    return false;
+  const closeOverlays = () => {
+    setMenuOpen(false);
+    setSearchOpen(false);
   };
 
-  const isMoreActive = secondaryNav.some((item) => activeLink(item.href));
+  const navGroups = [
+    {
+      key: 'care',
+      labelEn: 'Care',
+      labelAr: 'الرعاية',
+      links: [
+        { href: '/treatments', label: t('treatments') },
+        { href: '/ayurveda', label: t('ayurveda') },
+        { href: '/hospitals', label: t('hospitals') },
+        { href: '/services', label: t('services') },
+      ],
+    },
+    {
+      key: 'plan',
+      labelEn: 'Plan',
+      labelAr: 'التخطيط',
+      links: [
+        { href: '/packages', label: t('packages') },
+        { href: '/why-kerala', label: t('whyKerala') },
+        { href: '/patient-stories', label: t('stories') },
+      ],
+    },
+    {
+      key: 'read',
+      labelEn: 'Read',
+      labelAr: 'اقرأ',
+      links: [
+        { href: '/blog', label: t('blog') },
+        { href: '/faq', label: t('faq') },
+        { href: '/about', label: t('about') },
+        { href: '/contact', label: t('contact') },
+      ],
+    },
+  ];
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+
+    const treatments = TREATMENTS.filter((x) =>
+      [x.name, x.nameAr, x.speciality, x.specialityAr, x.tagline, x.taglineAr]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
+    ).map((x) => ({
+      kind: isRtl ? 'علاج' : 'Treatment',
+      href: `/treatments/${x.slug}`,
+      label: isRtl ? x.nameAr : x.name,
+      meta: isRtl ? x.specialityAr : x.speciality,
+    }));
+
+    const guides = BLOG_POSTS.filter((x) =>
+      [x.title, x.titleAr, x.category, x.categoryAr, x.excerpt, x.excerptAr]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
+    ).map((x) => ({
+      kind: isRtl ? 'دليل' : 'Guide',
+      href: `/blog/${x.slug}`,
+      label: isRtl ? x.titleAr : x.title,
+      meta: isRtl ? x.categoryAr : x.category,
+    }));
+
+    return [...treatments, ...guides].slice(0, 8);
+  }, [query, isRtl]);
+
+  const toggleLocale = () => {
+    const nextLocale = locale === 'en' ? 'ar' : 'en';
+    closeOverlays();
+    setOpenNav(null);
+    router.replace(pathname, { locale: nextLocale });
+  };
+
+  const labelClass = `inline-flex h-6 items-center text-[11px] font-semibold uppercase leading-none tracking-[0.2em] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 ${
+    onVideo
+      ? 'text-white hover:text-white/70 focus-visible:outline-white'
+      : 'text-[#1B4332] hover:text-[#2D6A4F] focus-visible:outline-[#2D6A4F]'
+  }`;
+
+  const activeRowClass = `font-semibold text-[#1B4332] underline decoration-[#8C6D37] decoration-1 underline-offset-[6px]`;
+  const idleRowClass = 'text-[#1B4332]/65 hover:text-[#1B4332]';
 
   return (
-    <header
-      className={`left-0 right-0 top-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'fixed bg-white/95 backdrop-blur-md shadow-xs border-b border-slate-200/80 py-2.5'
-          : 'absolute bg-transparent py-3.5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
+    <>
+      <header
+        className={`inset-x-0 top-0 z-50 ${
+          scrolled
+            ? 'fixed border-b border-[#1B4332]/8 bg-[#FAF7F2] py-3'
+            : 'absolute bg-transparent py-4 sm:py-5'
+        }`}
+      >
+        <div className="container-site flex items-center justify-between gap-4">
+          {/* Narrow: MENU · Wide: three grouped dropdowns */}
+          <div ref={navRef} className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              className={`${labelClass} lg:hidden`}
+            >
+              {isRtl ? 'القائمة' : 'Menu'}
+            </button>
 
-          {/* ── Logo ── */}
-          <Link href="/" className="flex items-center gap-2 group flex-shrink-0" aria-label="TreatInKerala Homepage">
+            <nav aria-label={isRtl ? 'روابط الموقع' : 'Site'} className="hidden items-center gap-6 lg:flex">
+              {navGroups.map((group) => {
+                const isOpen = openNav === group.key;
+                const groupActive = group.links.some((l) => activeLink(l.href));
+                return (
+                  <div key={group.key} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setOpenNav(isOpen ? null : group.key)}
+                      aria-expanded={isOpen}
+                      aria-haspopup="true"
+                      className={`${labelClass} gap-1.5 ${
+                        groupActive
+                          ? `underline decoration-1 underline-offset-[6px] ${onVideo ? 'decoration-white/70' : 'decoration-[#8C6D37]'}`
+                          : ''
+                      }`}
+                    >
+                      <span>{isRtl ? group.labelAr : group.labelEn}</span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`h-3 w-3 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+
+                    {isOpen && (
+                      <div className="absolute start-0 top-full z-50 mt-3 w-60 border border-dotted border-[#1B4332]/25 bg-[#FAF7F2] p-2 text-[#1B4332]">
+                        {group.links.map((link) => {
+                          const active = activeLink(link.href);
+                          return (
+                            <Link
+                              key={link.href}
+                              href={link.href}
+                              onClick={() => setOpenNav(null)}
+                              aria-current={active ? 'page' : undefined}
+                              className={`block px-2 py-2 text-sm transition-colors ${
+                                active ? activeRowClass : idleRowClass
+                              }`}
+                            >
+                              {link.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Wordmark */}
+          <Link
+            href="/"
+            aria-label={isRtl ? 'الصفحة الرئيسية لعلاج في كيرلا' : 'TreatInKerala homepage'}
+            onClick={() => setOpenNav(null)}
+            className="absolute left-1/2 -translate-x-1/2"
+          >
             <img
               src="/images/logo.svg"
-              alt="TreatInKerala Logo"
-              className="h-[18px] sm:h-5 w-auto object-contain transition-opacity hover:opacity-90"
+              alt="TreatInKerala"
+              className={`h-4 w-auto object-contain sm:h-[18px] ${onVideo ? 'brightness-0 invert' : ''}`}
             />
           </Link>
 
-          {/* ── Desktop Navigation ── */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {primaryNav.map((item) => {
-              const isActive = activeLink(item.href);
-              return (
+          {/* LANGUAGE + ENQUIRE */}
+          <div className="flex items-center justify-end gap-5 sm:gap-7">
+            <button type="button" onClick={toggleLocale} className={labelClass}>
+              {isRtl ? 'English' : 'العربية'}
+            </button>
+
+            <Link
+              href="/contact"
+              onClick={() => setOpenNav(null)}
+              className={`${labelClass} max-sm:hidden underline decoration-current/40 underline-offset-[6px] hover:decoration-current`}
+            >
+              {isRtl ? 'استفسر' : 'Enquire'}
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* ── MENU OVERLAY: Home + three grouped accordions + still ─────────── */}
+      {menuOpen && (
+        <div
+          id="site-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label={isRtl ? 'القائمة' : 'Menu'}
+          className="fixed inset-0 z-[80] overflow-y-auto bg-[#FAF7F2] text-[#1B4332]"
+        >
+          <div className="container-site flex min-h-full flex-col pb-6 pt-4">
+            <div className="relative flex items-center justify-center">
+              <img
+                src="/images/logo.svg"
+                alt="TreatInKerala"
+                className="h-4 w-auto object-contain sm:h-[18px]"
+              />
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                aria-label={isRtl ? 'إغلاق القائمة' : 'Close menu'}
+                className="absolute end-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[#1B4332] transition-colors hover:bg-[#1B4332]/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F]"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-8 grid flex-1 grid-cols-1 gap-8 sm:mt-12 lg:grid-cols-12 lg:gap-16">
+              <nav
+                aria-label={isRtl ? 'روابط الموقع' : 'Site links'}
+                className="flex flex-col border-t border-[#1B4332]/10 lg:col-span-7"
+              >
                 <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap ${
-                    isActive
-                      ? 'text-[#1B4332] bg-[#1B4332]/8 font-semibold'
-                      : 'text-[#374151] hover:text-[#1B4332] hover:bg-[#1B4332]/5'
+                  href="/"
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={pathname === '/' ? 'page' : undefined}
+                  className={`flex items-baseline border-b border-[#1B4332]/10 py-3 font-display text-[1.75rem] leading-tight tracking-[-0.01em] transition-colors sm:text-[2rem] ${
+                    pathname === '/' ? activeRowClass : idleRowClass
                   }`}
                 >
-                  {item.label}
+                  {t('home')}
                 </Link>
-              );
-            })}
 
-            {/* ── More dropdown ── */}
-            <div className="relative" ref={moreRef}>
-              <button
-                onClick={() => setMoreOpen((v) => !v)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer ${
-                  isMoreActive
-                    ? 'text-[#1B4332] bg-[#1B4332]/8 font-semibold'
-                    : 'text-[#374151] hover:text-[#1B4332] hover:bg-[#1B4332]/5'
-                }`}
-                aria-expanded={moreOpen}
-              >
-                {isRtl ? 'المزيد' : 'More'}
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
+                {navGroups.map((group) => {
+                  const groupActive = group.links.some((l) => activeLink(l.href));
+                  return (
+                    <details
+                      key={group.key}
+                      open={groupActive}
+                      className="group border-b border-[#1B4332]/10"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between py-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F] [&::-webkit-details-marker]:hidden">
+                        <span className="font-display text-[1.75rem] leading-tight tracking-[-0.01em] text-[#1B4332] sm:text-[2rem]">
+                          {isRtl ? group.labelAr : group.labelEn}
+                        </span>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className="h-5 w-5 shrink-0 text-[#8C6D37] transition-transform group-open:rotate-180"
+                        />
+                      </summary>
 
-              {moreOpen && (
-                <div className="absolute top-full mt-2 start-0 w-48 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50 animate-fade-in">
-                  {secondaryNav.map((item, i) => {
-                    const Icon = item.icon;
-                    const isActive = activeLink(item.href);
-                    return (
-                      <React.Fragment key={item.href}>
-                        {i === 2 && (
-                          <div className="my-1.5 mx-3 border-t border-slate-100" />
-                        )}
-                        <Link
-                          href={item.href}
-                          onClick={() => setMoreOpen(false)}
-                          className={`flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium transition-colors duration-150 ${
-                            isActive
-                              ? 'text-[#1B4332] bg-[#1B4332]/6 font-semibold'
-                              : 'text-[#374151] hover:text-[#1B4332] hover:bg-slate-50'
-                          }`}
-                        >
-                          <Icon className="h-4 w-4 flex-shrink-0 text-[#D4A96A]" />
-                          {item.label}
-                        </Link>
-                      </React.Fragment>
-                    );
-                  })}
+                      <div className="flex flex-col pb-3">
+                        {group.links.map((link) => {
+                          const active = activeLink(link.href);
+                          return (
+                            <Link
+                              key={link.href}
+                              href={link.href}
+                              onClick={() => setMenuOpen(false)}
+                              aria-current={active ? 'page' : undefined}
+                              className={`py-2 text-[1.125rem] leading-snug tracking-[-0.01em] transition-colors ${
+                                active ? activeRowClass : idleRowClass
+                              }`}
+                            >
+                              {link.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </details>
+                  );
+                })}
+              </nav>
+
+              {/* A still from the hero film as the quiet right column */}
+              <div className="hidden lg:col-span-5 lg:block">
+                <div className="sticky top-6 h-[calc(100dvh-11rem)] max-h-[36rem] overflow-hidden rounded-2xl">
+                  <img
+                    src="/images/caring_doctor_patient_hero.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
-              )}
+              </div>
             </div>
-          </nav>
 
-          {/* ── Desktop Right Actions ── */}
-          <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
-            <LocaleSwitcher />
-
-            <div className="w-px h-5 bg-slate-200 mx-0.5" />
-
-            {/* WhatsApp availability pill */}
-            <a
-              href={`https://wa.me/${SITE_CONFIG.whatsappRaw}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackWhatsAppClick({
-                  topic: 'Header Bar Contact',
-                  buttonText: 'Header WhatsApp Live Pill',
-                });
-              }}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#25D366]/40 hover:border-[#25D366] bg-emerald-50/50 hover:bg-emerald-50 text-[#1B4332] transition-all duration-200 text-xs font-semibold group shadow-2xs"
-              aria-label="Chat on WhatsApp"
-            >
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#25D366]" />
-              </span>
-              <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
-              <span>{isRtl ? 'متاح الآن' : 'Chat'}</span>
-            </a>
-
-            <Link
-              href="/get-estimate"
-              className="btn-primary text-sm font-semibold px-5 py-2.5 whitespace-nowrap inline-flex items-center justify-center cursor-pointer"
-            >
-              {tCommon('getEstimate')}
-            </Link>
-          </div>
-
-          {/* Mobile/Tablet Actions */}
-          <div className="flex lg:hidden items-center gap-2.5 flex-shrink-0">
-            <LocaleSwitcher />
-            <Link
-              href="/get-estimate"
-              className="hidden md:inline-flex btn-primary text-xs font-semibold px-4 py-2 whitespace-nowrap items-center justify-center cursor-pointer"
-            >
-              {tCommon('getEstimate')}
-            </Link>
-          </div>
-
-        </div>
-
-        {/* Tablet Horizontal Scrollable Pill Navigation */}
-        <div 
-          className="hidden md:flex lg:hidden mt-3 border-t border-[#D4A96A]/15 pt-2.5 overflow-x-auto no-scrollbar scroll-momentum items-center gap-2 px-1 scroll-mask-fade pb-1"
-        >
-          {tabletNav.map((item) => {
-            const isActive = activeLink(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 whitespace-nowrap ${
-                  isActive
-                    ? 'text-white bg-[#2D6A4F] font-semibold'
-                    : 'text-[#4A4A6A] bg-white border border-[#D4A96A]/20 hover:text-[#2D6A4F] hover:bg-[#2D6A4F]/5'
-                }`}
+            <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-[#1B4332]/10 pt-4 text-[13px] text-[#3D4A43] sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-x-8 sm:pt-5 sm:text-sm">
+              <a
+                href={`tel:${SITE_CONFIG.phoneRaw}`}
+                dir="ltr"
+                className="transition-colors hover:text-[#1B4332]"
               >
-                {item.label}
-              </Link>
-            );
-          })}
+                {SITE_CONFIG.phone}
+              </a>
+              <a
+                href={`https://wa.me/${SITE_CONFIG.whatsappRaw}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-[#1B4332]"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-[#1B4332]"
+              >
+                <Search className="h-4 w-4" aria-hidden="true" />
+                <span>{isRtl ? 'بحث' : 'Search'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  window.dispatchEvent(new CustomEvent('open-ai-chat'));
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-[#1B4332] max-sm:hidden"
+              >
+                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                <span>{isRtl ? 'تحدث مع مايا' : 'Chat with Maya'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={toggleLocale}
+                className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-[#1B4332]"
+              >
+                <Globe className="h-4 w-4" aria-hidden="true" />
+                <span>{isRtl ? 'English' : 'العربية'}</span>
+              </button>
+            </div>
+          </div>
         </div>
+      )}
 
-      </div>
-    </header>
+      {/* ── SEARCH OVERLAY ────────────────────────────────────────────────── */}
+      {searchOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={isRtl ? 'البحث' : 'Search'}
+          className="fixed inset-0 z-[80] overflow-y-auto bg-[#FAF7F2]"
+        >
+          <div className="container-site py-6">
+            <div className="flex items-center justify-between">
+              <span className="eyebrow">{isRtl ? 'ابحث في الموقع' : 'Search TreatInKerala'}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen(false);
+                  setQuery('');
+                }}
+                aria-label={isRtl ? 'إغلاق البحث' : 'Close search'}
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-[#1B4332] transition-colors hover:bg-[#1B4332]/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A4F]"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <form
+              role="search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (results[0]) router.push(results[0].href);
+              }}
+              className="mt-8"
+            >
+              <label htmlFor="site-search" className="sr-only">
+                {isRtl ? 'ابحث عن علاج أو دليل' : 'Search treatments and guides'}
+              </label>
+              <div className="flex items-center gap-4 border-b border-[#1B4332]/20 pb-3 focus-within:border-[#1B4332]">
+                <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-[#5D6B64]" />
+                <input
+                  id="site-search"
+                  ref={searchRef}
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={
+                    isRtl
+                      ? 'ابحث عن علاج أو تخصص أو دليل'
+                      : 'Search a treatment, speciality or guide'
+                  }
+                  className="w-full border-0 bg-transparent py-2 text-xl text-[#1B4332] placeholder-[#5D6B64] focus:outline-none focus:ring-0 sm:text-2xl"
+                />
+              </div>
+            </form>
+
+            {query.trim() && (
+              <div className="mt-8 divide-y divide-[#1B4332]/10 border-t border-[#1B4332]/10">
+                {results.length > 0 ? (
+                  results.map((item) => (
+                    <Link
+                      key={`${item.kind}-${item.href}`}
+                      href={item.href}
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setQuery('');
+                      }}
+                      className="group flex items-center justify-between gap-6 py-5 transition-colors hover:bg-white"
+                    >
+                      <span className="min-w-0">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C6D37]">
+                          {item.kind}
+                        </span>
+                        <span className="mt-1 block truncate font-display text-xl text-[#1B4332] underline-offset-4 group-hover:underline sm:text-2xl">
+                          {item.label}
+                        </span>
+                        <span className="mt-0.5 block text-sm text-[#5D6B64]">{item.meta}</span>
+                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className={`h-4 w-4 shrink-0 text-[#5D6B64] ${isRtl ? 'rotate-180' : ''}`}
+                      />
+                    </Link>
+                  ))
+                ) : (
+                  <p className="py-8 text-base text-[#3D4A43]">
+                    {isRtl
+                      ? 'لا توجد نتائج. جرّب كلمة أخرى مثل «القلب» أو «الأيورفيدا».'
+                      : 'No matches. Try another word, such as “cardiac” or “Ayurveda”.'}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {!query.trim() && (
+              <p className="mt-8 max-w-xl text-base leading-relaxed text-[#3D4A43]">
+                {isRtl
+                  ? 'ابحث بين العلاجات والأدلة، مثل «القلب»، «الأسنان»، «أطفال الأنابيب» أو «تأشيرة».'
+                  : 'Search treatments and guides — for example “cardiac”, “dental”, “IVF” or “visa”.'}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+    </>
   );
 }

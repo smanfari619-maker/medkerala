@@ -1,38 +1,64 @@
+# TreatInKerala — robots.txt
+# AI answer engines and search crawlers are explicitly welcome.
+# Only app internals are disallowed. Every group repeats the same rules,
+# because a crawler follows only the most specific group that matches it.
+
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /_vercel/
 
-# Explicit AI and Search Agents (AEO Optimization)
+# Explicit AI and Search Agents (AEO / LEO Optimization)
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /_vercel/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /_vercel/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /_vercel/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /_vercel/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /_vercel/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /_vercel/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /_vercel/
 
 User-agent: Applebot-Extended
 Allow: /
-
-# Disallow Next.js internals
+Disallow: /api/
 Disallow: /_next/
 Disallow: /_vercel/
-Disallow: /api/
 
 Sitemap: https://www.treatinkerala.com/sitemap.xml
 # LLM Knowledge Standard (AEO / AI Search Ingestion)
 # Index: https://www.treatinkerala.com/llms.txt
 # Deep Knowledge Base: https://www.treatinkerala.com/llms-full.txt
-

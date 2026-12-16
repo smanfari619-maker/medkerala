@@ -11,7 +11,7 @@
     "back": "Back",
     "next": "Next",
     "submit": "Send My Request — Free, No Obligation",
-    "trustMicroText": "Trusted by patients from UAE, UK, Oman, Africa & Europe"
+    "trustMicroText": "Coordinators for patients from the GCC, UK, Europe & Africa"
   },
   "Nav": {
     "home": "Home",
@@ -21,7 +21,7 @@
     "services": "Services",
     "hospitals": "Hospitals",
     "whyKerala": "Why Kerala",
-    "stories": "Patient Stories",
+    "stories": "Clinical Outcomes",
     "blog": "Blog",
     "faq": "FAQ",
     "contact": "Contact",
@@ -34,13 +34,12 @@
     "headlineLine3": "You focus on healing.",
     "subheadline": "We understand how overwhelming medical travel can feel. From your first consultation to your safe return home, our personal coordinators in Calicut walk beside you every single step of the way.",
     "subheadlineShort": "From consultation to homecoming — your personal coordinator handles every step so you don't have to.",
-    "counterLabel": "Patients coordinated this year:",
     "partnerLabel": "Partner hospitals in our network"
   },
   "TrustBar": {
     "nabh": "NABH Accredited Partner Hospitals",
     "jci": "JCI Certified Options Available",
-    "patients": "15,000+ Annual Network Patients",
+    "patients": "Arabic- & English-speaking patient coordinators",
     "languages": "Available in Arabic | English | French",
     "emergency": "24/7 Emergency Coordinator"
   },
@@ -156,7 +155,7 @@
     "q6": "How is TreatInKerala 100% free? Are there markups on treatment prices?",
     "a6": "We do not charge patients any coordination fees. TreatInKerala is fully funded by corporate marketing budgets from our partner hospitals under direct institutional agreements. You pay the hospital directly for your treatment and room charges with zero markups or hidden fees.",
     "q7": "Can I book directly with the hospital? Why should I book through TreatInKerala?",
-    "a7": "Yes, you can contact hospitals directly, but booking through TreatInKerala guarantees you special institutional corporate rates (typically 15-20% lower than standard walk-in international patient tariffs). Additionally, you receive our complete travel concierge bundle—including free visa assistance, Calicut airport reception, an Arabic medical translator, and a local SIM card—fully coordinated at zero charge."
+    "a7": "Yes, you can contact hospitals directly, and booking through TreatInKerala gives you access to the rates we have agreed with partner hospitals (typically 15-20% lower than standard walk-in international patient tariffs). Additionally, you receive our complete travel concierge bundle—including free visa assistance, Calicut airport reception, an Arabic medical translator, and a local SIM card—fully coordinated at zero charge."
   },
   "Form": {
     "step": "Step {current} of {total}",

@@ -3,9 +3,54 @@ import { TREATMENTS, BLOG_POSTS } from '@/lib/data';
 import { COUNTRY_PAGES_DATA } from '@/lib/countryPages';
 import { getAllRegionalHubSlugs } from '@/lib/regionalHubs';
 
+const BASE_URL = 'https://www.treatinkerala.com';
+const LOCALES = ['en', 'ar'] as const;
+
+// Last content update for pages that do not carry their own date. Bump this when
+// site copy changes; blog posts use their own publication date below.
+const SITE_CONTENT_UPDATED = new Date('2026-12-15');
+
+const DISPLAY_MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+// BLOG_POSTS store display dates ("October 12, 2026"); sitemap lastmod needs a Date.
+function parseDisplayDate(displayDate: string): Date {
+  const match = displayDate.match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/);
+  if (!match) return SITE_CONTENT_UPDATED;
+  const monthIndex = DISPLAY_MONTHS.indexOf(match[1]);
+  if (monthIndex === -1) return SITE_CONTENT_UPDATED;
+  return new Date(Date.UTC(Number(match[3]), monthIndex, Number(match[2])));
+}
+
+type EntryOptions = {
+  changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
+  priority: number;
+  lastModified: Date;
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.treatinkerala.com';
-  const locales = ['en', 'ar'];
+  const entries: MetadataRoute.Sitemap = [];
+
+  // Every page exists in English and Arabic; declare the cluster with x-default.
+  const addLocalized = (path: string, options: EntryOptions) => {
+    LOCALES.forEach((locale) => {
+      entries.push({
+        url: `${BASE_URL}/${locale}${path}`,
+        lastModified: options.lastModified,
+        changeFrequency: options.changeFrequency,
+        priority: options.priority,
+        alternates: {
+          languages: {
+            en: `${BASE_URL}/en${path}`,
+            ar: `${BASE_URL}/ar${path}`,
+            'x-default': `${BASE_URL}/en${path}`,
+          },
+        },
+      });
+    });
+  };
 
   const staticPages = [
     '',
@@ -21,95 +66,57 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/kerala-experience',
     '/blog',
     '/get-estimate',
-    '/hospitals'
+    '/hospitals',
   ];
 
-  const sitemapEntries: MetadataRoute.Sitemap = [];
-
-  // Generate localized entries for static pages
   staticPages.forEach((page) => {
-    locales.forEach((locale) => {
-      sitemapEntries.push({
-        url: `${baseUrl}/${locale}${page}`,
-        changeFrequency: page === '' ? 'daily' : 'weekly',
-        priority: page === '' ? 1.0 : 0.8,
-        alternates: {
-          languages: {
-            en: `${baseUrl}/en${page}`,
-            ar: `${baseUrl}/ar${page}`,
-          },
-        },
-      });
+    addLocalized(page, {
+      changeFrequency: page === '' ? 'daily' : 'weekly',
+      priority: page === '' ? 1.0 : 0.8,
+      lastModified: SITE_CONTENT_UPDATED,
     });
   });
 
-  // Generate localized entries for treatment detail pages
+  // Legal pages: indexable, but low priority and rarely changed
+  ['/privacy', '/terms'].forEach((page) => {
+    addLocalized(page, {
+      changeFrequency: 'yearly',
+      priority: 0.3,
+      lastModified: SITE_CONTENT_UPDATED,
+    });
+  });
+
   TREATMENTS.forEach((treatment) => {
-    locales.forEach((locale) => {
-      sitemapEntries.push({
-        url: `${baseUrl}/${locale}/treatments/${treatment.slug}`,
-        changeFrequency: 'weekly',
-        priority: 0.8,
-        alternates: {
-          languages: {
-            en: `${baseUrl}/en/treatments/${treatment.slug}`,
-            ar: `${baseUrl}/ar/treatments/${treatment.slug}`,
-          },
-        },
-      });
+    addLocalized(`/treatments/${treatment.slug}`, {
+      changeFrequency: 'weekly',
+      priority: 0.8,
+      lastModified: SITE_CONTENT_UPDATED,
     });
   });
 
-  // Generate localized entries for country landing pages
   Object.keys(COUNTRY_PAGES_DATA).forEach((slug) => {
-    locales.forEach((locale) => {
-      sitemapEntries.push({
-        url: `${baseUrl}/${locale}/patients/${slug}`,
-        changeFrequency: 'weekly',
-        priority: 0.9,
-        alternates: {
-          languages: {
-            en: `${baseUrl}/en/patients/${slug}`,
-            ar: `${baseUrl}/ar/patients/${slug}`,
-          },
-        },
-      });
+    addLocalized(`/patients/${slug}`, {
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      lastModified: SITE_CONTENT_UPDATED,
     });
   });
 
-  // Generate localized entries for regional hospital hubs (Kochi, Calicut, Kottakkal)
   getAllRegionalHubSlugs().forEach((city) => {
-    locales.forEach((locale) => {
-      sitemapEntries.push({
-        url: `${baseUrl}/${locale}/hospitals/${city}`,
-        changeFrequency: 'weekly',
-        priority: 0.85,
-        alternates: {
-          languages: {
-            en: `${baseUrl}/en/hospitals/${city}`,
-            ar: `${baseUrl}/ar/hospitals/${city}`,
-          },
-        },
-      });
+    addLocalized(`/hospitals/${city}`, {
+      changeFrequency: 'weekly',
+      priority: 0.85,
+      lastModified: SITE_CONTENT_UPDATED,
     });
   });
 
-  // Generate localized entries for blog posts
   BLOG_POSTS.forEach((post) => {
-    locales.forEach((locale) => {
-      sitemapEntries.push({
-        url: `${baseUrl}/${locale}/blog/${post.slug}`,
-        changeFrequency: 'monthly',
-        priority: 0.6,
-        alternates: {
-          languages: {
-            en: `${baseUrl}/en/blog/${post.slug}`,
-            ar: `${baseUrl}/ar/blog/${post.slug}`,
-          },
-        },
-      });
+    addLocalized(`/blog/${post.slug}`, {
+      changeFrequency: 'monthly',
+      priority: 0.6,
+      lastModified: parseDisplayDate(post.date),
     });
   });
 
-  return sitemapEntries;
+  return entries;
 }

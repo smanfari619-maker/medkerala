@@ -2,6 +2,7 @@
 
 import nodemailer from 'nodemailer';
 import { SITE_CONFIG } from '@/lib/config';
+import { storeLead } from '@/lib/leadStore';
 
 export interface EnquiryData {
   name: string;
@@ -24,8 +25,16 @@ export async function submitEnquiry(data: EnquiryData) {
       ...data,
     };
 
-    // 1. Securely log submission on server console.
+    // 1. Store the lead before attempting email, so it is never lost.
     console.log('[Submission Saved]', JSON.stringify(newSubmission, null, 2));
+    let stored = false;
+    try {
+      await storeLead({ ...newSubmission, kind: 'enquiry', referenceId });
+      stored = true;
+    } catch (storeError) {
+      console.error('[Lead Store Failed]', storeError);
+    }
+    let emailed = false;
 
     // 2. Email sending logic via Nodemailer (with fallback if credentials are missing)
     const smtpUser = process.env.SMTP_USER || process.env.EMAIL_USER;
@@ -174,15 +183,24 @@ export async function submitEnquiry(data: EnquiryData) {
       };
 
       // Execute sends: always alert Admin; only send auto-reply to patient if a personal email was provided
-      const emailSends = [transporter.sendMail(adminMailOptions)];
-      if (data.email && data.email.includes('@') && !data.email.endsWith('@treatinkerala.com')) {
-        emailSends.push(transporter.sendMail(patientMailOptions));
+      try {
+        const emailSends = [transporter.sendMail(adminMailOptions)];
+        if (data.email && data.email.includes('@') && !data.email.endsWith('@treatinkerala.com')) {
+          emailSends.push(transporter.sendMail(patientMailOptions));
+        }
+        await Promise.all(emailSends);
+        emailed = true;
+
+        console.log(`[Email Sent] Admin notification email sent successfully for ${referenceId}`);
+      } catch (emailError) {
+        console.error('[Email Send Failed] Lead is stored, continuing:', emailError);
       }
-      await Promise.all(emailSends);
-      
-      console.log(`[Email Sent] Admin notification email sent successfully for ${referenceId}`);
     } else {
-      console.warn('[Email Skipped] Nodemailer credentials are not set in environment variables. Set SMTP_USER and SMTP_PASS in .env.local to activate email delivery.');
+      console.warn('[Email Skipped] SMTP credentials are not set. The lead is stored but no email was sent.');
+    }
+
+    if (!stored && !emailed) {
+      return { success: false, referenceId, error: 'Your request could not be saved. Please message us on WhatsApp.' };
     }
 
     return { success: true, referenceId };

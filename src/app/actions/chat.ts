@@ -2,6 +2,7 @@
 
 import nodemailer from 'nodemailer';
 import { SITE_CONFIG } from '@/lib/config';
+import { storeLead } from '@/lib/leadStore';
 
 export interface ChatAttachment {
   filename: string;
@@ -25,12 +26,25 @@ export async function submitChatLead(data: ChatLeadData) {
     
     console.log('[Chat Lead Captured]', JSON.stringify({ referenceId, name: data.name, email: data.email, attachmentCount: data.attachments?.length || 0 }, null, 2));
 
+    let stored = false;
+    try {
+      await storeLead({
+        kind: 'chat',
+        referenceId,
+        timestamp: new Date().toISOString(),
+        ...data,
+      });
+      stored = true;
+    } catch (storeError) {
+      console.error('[Lead Store Failed]', storeError);
+    }
+
     const smtpUser = process.env.SMTP_USER || process.env.EMAIL_USER;
     const smtpPass = process.env.SMTP_PASS || process.env.EMAIL_PASS;
 
     if (!smtpUser || !smtpPass) {
-      console.warn('[Chat Email Warning] SMTP credentials not set in .env.local');
-      return { success: true, referenceId, emailSent: false };
+      console.warn('[Chat Email Warning] SMTP credentials not set. The lead is stored but no email was sent.');
+      return { success: stored, referenceId, emailSent: false };
     }
 
     const host = process.env.SMTP_HOST || 'smtp.gmail.com';

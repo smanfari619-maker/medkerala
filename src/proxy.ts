@@ -11,10 +11,9 @@ export function proxy(request: NextRequest) {
 export const config = {
   // Match all pathnames except for:
   // - api (API routes)
-  // - _next/static (static files)
-  // - _next/image (image optimization files)
-  // - favicon.ico, sitemap.xml, robots.txt (metadata files)
-  // - images (public images assets)
-  matcher: ['/((?!api|_next/static|_next/image|images|favicon.ico|sitemap.xml|robots.txt).*)']
+  // - _next (static files and image optimization files)
+  // - any path with a file extension, i.e. files served as-is from public/
+  //   (favicon.ico, icon.png, sitemap.xml, robots.txt, llms.txt, llms-full.txt, images/*, ...)
+  matcher: ['/((?!api|_next|images|.*\\..*).*)']
 };
 

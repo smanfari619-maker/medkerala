@@ -6,6 +6,8 @@ import {
   getAllRegionalHubSlugs,
   getAllRegionalHubs
 } from '@/lib/regionalHubs';
+import { buildPageMetadata } from '@/lib/seo';
+import { SITE_CONFIG } from '@/lib/config';
 import HubDetailClient from './HubDetailClient';
 
 interface Props {
@@ -36,32 +38,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hubName = isAr ? hub.nameAr : hub.nameEn;
   const districtName = isAr ? hub.districtAr : hub.districtEn;
   const title = isAr
-    ? `أفضل مستشفيات ${hubName} | جراحات متقدمة وأيورفيدا مع طاقم استقبال دائم`
-    : `Best Hospitals in ${hub.nameEn} | Partner Networks & On-Ground Concierge`;
+    ? `أفضل مستشفيات ${hubName} | JCI وNABH`
+    : `Best Hospitals in ${hub.nameEn} | JCI & NABH`;
 
   const description = isAr
     ? `دليل مستشفيات ومراكز ${hubName}، ${districtName}. رعاية رباعية وجراحات روبوتية وعلاجات أيورفيدا أصلية مع استقبال خاص من مطار ${hub.airport.code} ومترجم عربي مقيم.`
     : `Comprehensive guide to accredited partner hospitals and specialized medical centers in ${hub.nameEn}. Direct ${hub.airport.code} airport reception, dedicated Arabic coordinators, and zero markup.`;
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/hospitals/${hub.slug}`,
     title,
     description,
-    alternates: {
-      canonical: `/${locale}/hospitals/${hub.slug}`,
-      languages: {
-        en: `/en/hospitals/${hub.slug}`,
-        ar: `/ar/hospitals/${hub.slug}`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: `https://www.treatinkerala.com/${locale}/hospitals/${hub.slug}`,
-      siteName: 'TreatInKerala',
-      locale: isAr ? 'ar_AR' : 'en_US',
-      type: 'website',
-    },
-  };
+  });
 }
 
 export default async function RegionalHubPage({ params }: Props) {
@@ -109,7 +98,7 @@ export default async function RegionalHubPage({ params }: Props) {
     'alternateName': `علاج في كيرلا - مكتب ${hub.nameAr}`,
     'description': isAr ? hub.heroSubAr : hub.heroSubEn,
     'url': `${baseUrl}/${locale}/hospitals/${hub.slug}`,
-    'telephone': '+91-95262-42619',
+    'telephone': SITE_CONFIG.phoneRaw,
     'priceRange': '$$',
     'areaServed': {
       '@type': 'AdministrativeArea',

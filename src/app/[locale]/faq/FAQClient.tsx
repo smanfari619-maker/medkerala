@@ -1,25 +1,9 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  HelpCircle, 
-  ChevronDown, 
-  Search, 
-  X, 
-  MessageCircle, 
-  ArrowRight, 
-  Sparkles, 
-  ShieldCheck, 
-  FileText,
-  DollarSign,
-  Award,
-  Leaf,
-  Plane,
-  Home
-} from 'lucide-react';
-import { FAQCategory, FAQItem, FAQ_CATEGORIES } from './faqData';
-import { SITE_CONFIG } from '@/lib/config';
-import { Link } from '@/i18n/routing';
+import { Search, X } from 'lucide-react';
+import { FAQItem, FAQ_CATEGORIES } from './faqData';
+import ContactCta from '@/components/common/ContactCta';
 
 interface Props {
   locale: string;
@@ -85,249 +69,195 @@ export default function FAQClient({ locale, items }: Props) {
     setOpenItems({});
   };
 
-  const renderIcon = (name: string) => {
-    switch (name) {
-      case 'DollarSign': return <DollarSign className="w-4 h-4 text-emerald-600" />;
-      case 'Award': return <Award className="w-4 h-4 text-emerald-600" />;
-      case 'Leaf': return <Leaf className="w-4 h-4 text-emerald-600" />;
-      case 'Plane': return <Plane className="w-4 h-4 text-emerald-600" />;
-      case 'Home': return <Home className="w-4 h-4 text-emerald-600" />;
-      default: return <HelpCircle className="w-4 h-4 text-emerald-600" />;
-    }
-  };
-
   return (
-    <div className="pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 bg-[#FAF7F2] min-h-screen text-slate-800">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div className="page-top pb-16 lg:pb-24 bg-[#FAF7F2] min-h-screen text-slate-800">
+      <div className="container-site">
+        <div className="mx-auto max-w-3xl space-y-10">
         
-        {/* ── HEADER ── */}
-        <div className="text-center space-y-4 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[#1B4332] text-xs font-bold">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            <span>{isRtl ? 'قاعدة المعرفة الطبية المعتمدة' : 'Official Medical FAQ & Knowledge Hub'}</span>
+          {/* ── HEADER ── */}
+          <div className="max-w-2xl space-y-4">
+            <h1 className="type-hero">
+              {isRtl ? 'الأسئلة الشائعة حول العلاج في كيرلا' : 'Frequently Asked Questions: Kerala Medical Travel'}
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+              {isRtl
+                ? 'إجابات مباشرة ودقيقة حول تكاليف الجراحات، مستشفيات كوزيكود، حجز كوتاكال آريا فايديا شالا، التأشيرة الطبية، والمترجمين العرب.'
+                : 'Direct answers to help you plan your journey: surgery costs, JCI hospital standards, Kottakkal AVS admissions, e-visas, and Arabic coordination.'}
+            </p>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-[#1B4332] tracking-tight leading-tight">
-            {isRtl ? 'الأسئلة الشائعة حول العلاج في كيرلا' : 'Frequently Asked Questions: Kerala Medical Travel'}
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            {isRtl
-              ? 'إجابات مباشرة ودقيقة حول تكاليف الجراحات، مستشفيات كوزيكود، حجز كوتاكال آريا فايديا شالا، التأشيرة الطبية، والمترجمين العرب.'
-              : 'Direct answers to help you plan your journey: surgery costs, JCI hospital standards, Kottakkal AVS admissions, e-visas, and Arabic coordination.'}
-          </p>
-        </div>
-
-        {/* ── INTERACTIVE SEARCH & CATEGORY FILTER BAR ── */}
-        <div className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-4">
-          
-          {/* Instant Search Bar */}
-          <div className="relative">
-            <div className="absolute inset-y-0 start-0 ps-4 flex items-center pointer-events-none text-slate-400">
-              <Search className="w-4 h-4" />
-            </div>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={
-                isRtl
-                  ? 'ابحث في الأسئلة (مثال: كوتاكال، الركبة، التأشيرة، تكلفة القلب، التأمين، سكن العائلة)...'
-                  : 'Search questions (e.g., Kottakkal, Knee surgery, Visa, Cardiac cost, Insurance, Stays)...'
-              }
-              className="w-full ps-11 pe-10 py-3 rounded-2xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[#1B4332]/30 focus:border-[#1B4332] text-sm bg-slate-50/60 hover:bg-white transition-colors"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute inset-y-0 end-0 pe-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-
-          {/* Clean 5-Pillar Tabs (Horizontal scroll on mobile) */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none justify-start sm:justify-center">
-            {FAQ_CATEGORIES.map((cat) => {
-              const isSelected = selectedCategory === cat.id;
-              const count = categoryCounts[cat.id] || 0;
-
-              return (
+          {/* Search + category filter */}
+          <div className="space-y-5">
+            <div className="relative">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute start-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5D6B64]"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={
+                  isRtl
+                    ? 'ابحث في الأسئلة (كوتاكال، التأشيرة، التكلفة، الإقامة)...'
+                    : 'Search questions (Kottakkal, visa, cost, stays)...'
+                }
+                aria-label={isRtl ? 'ابحث في الأسئلة' : 'Search questions'}
+                className="w-full rounded-none border-0 border-b border-dotted border-[#1B4332]/25 bg-transparent py-3 pe-9 ps-7 text-base text-[#1B4332] placeholder-[#5D6B64] focus:border-[#1B4332] focus:outline-none focus:ring-0"
+              />
+              {searchQuery && (
                 <button
-                  key={cat.id}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 shrink-0 cursor-pointer flex items-center gap-2 border ${
-                    isSelected
-                      ? 'bg-[#1B4332] text-white border-[#1B4332] shadow-xs'
-                      : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/80 hover:border-slate-300'
-                  }`}
+                  onClick={() => setSearchQuery('')}
+                  aria-label={isRtl ? 'مسح البحث' : 'Clear search'}
+                  className="absolute end-0 top-1/2 -translate-y-1/2 cursor-pointer p-2 text-[#5D6B64] hover:text-[#1B4332]"
                 >
-                  <span>{isRtl ? cat.titleAr : cat.titleEn}</span>
-                  <span
-                    className={`text-[11px] px-1.5 py-0.2 rounded-full font-bold ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-200/70 text-slate-600'
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+
+            <div className="-mx-1 flex items-center gap-3 overflow-x-auto border-y border-dotted border-[#1B4332]/25 px-1 py-2.5 no-scrollbar sm:flex-wrap sm:gap-5">
+              {FAQ_CATEGORIES.map((cat) => {
+                const isSelected = selectedCategory === cat.id;
+                const count = categoryCounts[cat.id] || 0;
+
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={`flex shrink-0 items-baseline gap-1.5 text-[13px] transition-colors cursor-pointer sm:text-sm ${
+                      isSelected
+                        ? 'font-semibold text-[#1B4332] underline underline-offset-[6px]'
+                        : 'text-[#5D6B64] hover:text-[#1B4332]'
                     }`}
                   >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-        </div>
-
-        {/* ── TOOLBAR: RESULT COUNTER & EXPAND / COLLAPSE ── */}
-        <div className="flex items-center justify-between text-xs sm:text-sm text-slate-500 px-1">
-          <div>
-            {isRtl
-              ? `عرض ${filteredItems.length} من أصل ${items.length} سؤال`
-              : `Showing ${filteredItems.length} of ${items.length} questions`}
-            {searchQuery && (
-              <span className="font-semibold text-slate-800 ms-1">
-                &ldquo;{searchQuery}&rdquo;
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={expandAll}
-              className="text-emerald-700 hover:text-emerald-900 font-semibold cursor-pointer"
-            >
-              {isRtl ? 'فتح الكل' : 'Expand All'}
-            </button>
-            <span className="text-slate-300">|</span>
-            <button
-              type="button"
-              onClick={collapseAll}
-              className="text-slate-500 hover:text-slate-700 font-semibold cursor-pointer"
-            >
-              {isRtl ? 'إغلاق الكل' : 'Collapse All'}
-            </button>
-          </div>
-        </div>
-
-        {/* ── QUESTIONS ACCORDION LIST ── */}
-        {filteredItems.length > 0 ? (
-          <div className="space-y-4">
-            {filteredItems.map((item) => {
-              const isOpen = !!openItems[item.id];
-              const q = isRtl ? item.qAr : item.qEn;
-              const a = isRtl ? item.aAr : item.aEn;
-
-              return (
-                <div
-                  key={item.id}
-                  className={`bg-white rounded-2xl border transition-all duration-200 overflow-hidden shadow-2xs ${
-                    isOpen ? 'border-[#1B4332]/40 shadow-sm' : 'border-slate-200/90 hover:border-slate-300'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleItem(item.id)}
-                    className="w-full text-start p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer focus:outline-hidden"
-                  >
-                    <div className="flex items-start gap-3">
-                      <div className="w-7 h-7 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0 mt-0.5 text-emerald-800 font-bold text-xs">
-                        Q
-                      </div>
-                      <h2 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                        {q}
-                      </h2>
-                    </div>
-
-                    <div
-                      className={`w-7 h-7 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 bg-emerald-50 border-emerald-200 text-[#1B4332]' : 'text-slate-400'
-                      }`}
-                    >
-                      <ChevronDown className="w-4 h-4" />
-                    </div>
+                    <span>{isRtl ? cat.titleAr : cat.titleEn}</span>
+                    <span className="font-display text-xs tabular-nums text-[#8C6D37]">{count}</span>
                   </button>
-
-                  {isOpen && (
-                    <div className="px-5 pb-6 sm:px-6 pt-1 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 mt-1">
-                      <div className="ps-10 pt-3">
-                        {a}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          /* Empty Search State */
-          <div className="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 space-y-4">
-            <HelpCircle className="w-12 h-12 text-slate-300 mx-auto" />
-            <h3 className="text-lg font-bold text-slate-800">
-              {isRtl ? 'لم يتم العثور على سؤال مطابق' : 'No matching questions found'}
-            </h3>
-            <p className="text-sm text-slate-500 max-w-md mx-auto">
-              {isRtl
-                ? 'جرب البحث بكلمة مختلفة أو اسأل فريقنا مباشرة عبر الواتساب للحصول على إجابة فورية.'
-                : 'Try searching with different terms or ask our medical desk directly on WhatsApp for an immediate response.'}
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedCategory('all');
-                setSearchQuery('');
-              }}
-              className="px-5 py-2.5 rounded-full bg-[#1B4332] text-white text-xs sm:text-sm font-semibold hover:bg-[#2D6A4F] transition-colors cursor-pointer"
-            >
-              {isRtl ? 'عرض جميع الأسئلة' : 'View All Questions'}
-            </button>
-          </div>
-        )}
-
-        {/* ── STILL HAVE QUESTIONS? CTA BOX ── */}
-        <div className="bg-gradient-to-br from-[#1B4332] to-[#2D6A4F] text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-1.5 text-center sm:text-start">
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 text-emerald-200 text-xs font-bold">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{isRtl ? 'مستشار طبي متاح ٢٤/٧' : '24/7 Clinical Desk'}</span>
+                );
+              })}
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold font-display">
-              {isRtl ? 'هل لديك سؤال محدد لم تجد إجابته هنا؟' : 'Have a Question Not Listed Here?'}
-            </h3>
-            <p className="text-xs sm:text-sm text-emerald-100 max-w-lg leading-relaxed">
+          </div>
+
+          {/* ── TOOLBAR: RESULT COUNTER & EXPAND / COLLAPSE ── */}
+          <div className="flex items-center justify-between text-xs sm:text-sm text-slate-500 px-1">
+            <div>
               {isRtl
-                ? 'أرسل لنا تقاريرك الطبية أو استفسارك وسيقوم منسقنا بالرد عليك شخصياً خلال دقائق عبر الواتساب.'
-                : 'Send us your medical report or inquiry. Our personal care team in Calicut & Kottakkal replies within 15 minutes.'}
-            </p>
+                ? `عرض ${filteredItems.length} من أصل ${items.length} سؤال`
+                : `Showing ${filteredItems.length} of ${items.length} questions`}
+              {searchQuery && (
+                <span className="font-semibold text-slate-800 ms-1">
+                  &ldquo;{searchQuery}&rdquo;
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={expandAll}
+                className="text-emerald-700 hover:text-emerald-900 font-semibold cursor-pointer"
+              >
+                {isRtl ? 'فتح الكل' : 'Expand All'}
+              </button>
+              <span className="text-slate-300">|</span>
+              <button
+                type="button"
+                onClick={collapseAll}
+                className="text-slate-500 hover:text-slate-700 font-semibold cursor-pointer"
+              >
+                {isRtl ? 'إغلاق الكل' : 'Collapse All'}
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto shrink-0">
-            <a
-              href={`https://wa.me/${SITE_CONFIG.whatsappRaw}?text=${encodeURIComponent(
-                isRtl
+          {/* ── QUESTIONS ACCORDION LIST ── */}
+          {filteredItems.length > 0 ? (
+            <div className="divide-y divide-dotted divide-[#1B4332]/25 border-b border-dotted border-[#1B4332]/25">
+              {filteredItems.map((item) => {
+                const isOpen = !!openItems[item.id];
+                const q = isRtl ? item.qAr : item.qEn;
+                const a = isRtl ? item.aAr : item.aEn;
+
+                return (
+                  <div key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => toggleItem(item.id)}
+                      aria-expanded={isOpen}
+                      className="flex w-full cursor-pointer items-start justify-between gap-6 py-5 text-start focus:outline-hidden"
+                    >
+                      <h2 className="type-h4">{q}</h2>
+                      <span
+                        aria-hidden="true"
+                        className={`relative mt-1 h-4 w-4 shrink-0 transition-transform duration-300 ${
+                          isOpen ? 'rotate-45' : ''
+                        }`}
+                      >
+                        <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[#1B4332]" />
+                        <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#1B4332]" />
+                      </span>
+                    </button>
+
+                    {isOpen && (
+                      <p className="max-w-2xl pb-6 pe-8 text-sm leading-relaxed text-[#4A5C52] text-start sm:text-base">
+                        {a}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            /* Empty Search State */
+            <div className="max-w-xl space-y-4 border-b border-dotted border-[#1B4332]/25 py-12">
+              <h3 className="type-h3">
+                {isRtl ? 'لم يتم العثور على سؤال مطابق' : 'No matching questions'}
+              </h3>
+              <p className="text-sm leading-relaxed text-[#4A5C52]">
+                {isRtl
+                  ? 'جرّب كلمة أخرى أو اسأل فريقنا مباشرة عبر واتساب.'
+                  : 'Try another word, or ask our desk directly on WhatsApp.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('all');
+                  setSearchQuery('');
+                }}
+                className="cursor-pointer text-sm font-semibold text-[#1B4332] underline decoration-[#1B4332]/30 underline-offset-4 hover:decoration-[#1B4332]"
+              >
+                {isRtl ? 'عرض جميع الأسئلة' : 'View all questions'}
+              </button>
+            </div>
+          )}
+
+          {/* Still have a question */}
+          <div className="rounded-2xl bg-[#1B4332] p-6 text-white sm:p-10">
+            <div className="max-w-2xl space-y-4">
+              <h2 className="type-h3 text-white">
+                {isRtl ? 'هل لديك سؤال آخر؟' : 'Have a question not listed here?'}
+              </h2>
+              <p className="max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+                {isRtl
+                  ? 'أرسل تقاريرك أو استفسارك عبر واتساب؛ يرد المنسق خلال ١٥ دقيقة.'
+                  : 'Send your reports or question on WhatsApp; a coordinator replies within 15 minutes.'}
+              </p>
+              <ContactCta
+                locale={locale}
+                tone="dark"
+                topic="FAQ: Ask a Medical Question"
+                waMessage={isRtl
                   ? 'مرحباً علاج في كيرلا، لدي استفسار طبي أود الاستشارة بشأنه'
-                  : 'Hello TreatInKerala, I have a medical question I would like to consult about.'
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm shadow-md transition-colors cursor-pointer min-h-[44px]"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>{isRtl ? 'اسأل عبر الواتساب فوراً' : 'Ask on WhatsApp'}</span>
-            </a>
-
-            <Link
-              href="/get-estimate"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-[#1B4332] hover:bg-slate-100 font-bold text-sm shadow-xs transition-colors cursor-pointer min-h-[44px]"
-            >
-              <FileText className="w-4 h-4" />
-              <span>{isRtl ? 'طلب تقدير تكلفة مجاني' : 'Get Free Estimate'}</span>
-            </Link>
+                  : 'Hello TreatInKerala, I have a medical question I would like to consult about.'}
+              />
+            </div>
           </div>
-        </div>
 
+        </div>
       </div>
     </div>
   );

@@ -140,7 +140,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
       />
 
       {/* Modern Bottom Sheet (Sticks to bottom on mobile, centered card on desktop) */}
-      <div className="relative w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border-t sm:border border-slate-200/90 overflow-hidden z-10 animate-in fade-in slide-in-from-bottom-8 duration-300 mb-0 sm:my-auto max-h-[92vh] flex flex-col pb-[env(safe-area-inset-bottom,12px)]">
+      <div className="relative w-full max-w-lg bg-white rounded-t-3xl sm:rounded-2xl  border-t sm:border border-[#1B4332]/8 overflow-hidden z-10 animate-in fade-in slide-in-from-bottom-8 duration-300 mb-0 flex max-h-[92dvh] flex-col pb-[env(safe-area-inset-bottom,12px)] sm:my-auto">
         
         {/* Subtle Mobile Drag Handle Notch */}
         <div className="pt-2.5 pb-1 block sm:hidden">
@@ -148,7 +148,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
         </div>
 
         {/* Clean Header */}
-        <div className="px-5 sm:px-6 pt-3 sm:pt-5 pb-3 flex items-start justify-between border-b border-slate-100">
+        <div className="px-5 sm:px-6 pt-3 sm:pt-5 pb-3 flex items-start justify-between border-b border-[#1B4332]/8">
           <div>
             <h3 className="font-bold text-base sm:text-lg text-[#1B4332] leading-tight">
               {isRtl ? 'استشارة طبية سريعة' : 'Free Medical Consultation'}
@@ -167,7 +167,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
         </div>
 
         {/* Modal Body */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <div className="p-6 sm:p-6 overflow-y-auto space-y-4">
           {isSuccess ? (
             <div className="py-6 text-center space-y-3">
               <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
@@ -198,7 +198,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
               <button
                 type="button"
                 onClick={handleWhatsAppDirect}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/90 text-[#1B4332] text-xs font-semibold transition-all cursor-pointer group"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100/80 border border-[#1B4332]/8 text-[#1B4332] text-xs font-semibold transition-all cursor-pointer group"
               >
                 <span className="flex items-center gap-2">
                   <MessageCircle className="h-4 w-4 text-[#25D366] shrink-0" />
@@ -228,7 +228,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={isRtl ? 'مثال: عبدالله المنصوري' : 'e.g. John Doe / Sarah Smith'}
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#2D6A4F] focus:ring-1 focus:ring-[#2D6A4F]/20 bg-slate-50/50 focus:bg-white"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-[#1B4332]/8 focus:outline-none focus:border-[#2D6A4F] focus:ring-1 focus:ring-[#2D6A4F]/20 bg-slate-50/50 focus:bg-white"
                   />
                 </div>
 
@@ -243,7 +243,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
                       <select
                         value={selectedCountryCode}
                         onChange={(e) => handleCountryChange(e.target.value)}
-                        className="w-full text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-1 focus:ring-[#2D6A4F]/20 appearance-none cursor-pointer pr-8 rtl:pr-3 rtl:pl-8 font-medium text-slate-800"
+                        className="w-full text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-[#1B4332]/8 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-1 focus:ring-[#2D6A4F]/20 appearance-none cursor-pointer pe-8 font-medium text-slate-800"
                       >
                         {COUNTRIES.map((c) => (
                           <option key={c.code} value={c.code}>
@@ -251,7 +251,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
                           </option>
                         ))}
                       </select>
-                      <ChevronDown className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none rtl:right-auto rtl:left-3" />
+                      <ChevronDown className="absolute end-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
                     </div>
                   </div>
 
@@ -266,7 +266,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={currentCountry.dial ? `${currentCountry.dial} ...` : '+968 ...'}
-                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#2D6A4F] focus:ring-1 focus:ring-[#2D6A4F]/20 bg-slate-50/50 focus:bg-white"
+                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-[#1B4332]/8 focus:outline-none focus:border-[#2D6A4F] focus:ring-1 focus:ring-[#2D6A4F]/20 bg-slate-50/50 focus:bg-white"
                     />
                   </div>
                 </div>
@@ -285,7 +285,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
                         ? 'مثال: استبدال ركبة، جراحة قلب، علاج أيورفيدا، أطفال أنابيب...'
                         : 'e.g. Knee replacement, cardiac, spine, IVF, Ayurveda...'
                     }
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#2D6A4F] focus:ring-1 focus:ring-[#2D6A4F]/20 bg-slate-50/50 focus:bg-white resize-none"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-[#1B4332]/8 focus:outline-none focus:border-[#2D6A4F] focus:ring-1 focus:ring-[#2D6A4F]/20 bg-slate-50/50 focus:bg-white resize-none"
                   />
                 </div>
 
@@ -293,7 +293,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#1B4332] hover:bg-[#2D6A4F] disabled:opacity-50 text-white shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer mt-1"
+                  className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#1B4332] hover:bg-[#2D6A4F] disabled:opacity-50 text-white  transition-all flex items-center justify-center gap-1.5 cursor-pointer mt-1"
                 >
                   {isSubmitting ? (
                     <span>{isRtl ? 'جاري الإرسال...' : 'Sending...'}</span>

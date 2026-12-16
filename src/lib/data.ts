@@ -18,16 +18,6 @@ export interface Treatment {
     usa: number;
     uae: number;
   };
-  doctors: {
-    name: string;
-    nameAr: string;
-    title: string;
-    titleAr: string;
-    hospital: string;
-    hospitalAr: string;
-    exp: string;
-    expAr: string;
-  }[];
   faqs: {
     q: string;
     qAr: string;
@@ -90,28 +80,6 @@ export const TREATMENTS: Treatment[] = [
       usa: 120000,
       uae: 28000
     },
-    doctors: [
-      {
-        name: 'Dr. M. Nair (Chief Cardiac Surgeon)',
-        nameAr: 'د. م. ناير (كبير جراحي القلب)',
-        title: 'Senior Consultant Cardiac Surgeon',
-        titleAr: 'كبير استشاريي جراحة القلب والشرايين',
-        hospital: 'Aster Health Network',
-        hospitalAr: 'شبكة أستر الصحية',
-        exp: '22 Years',
-        expAr: '٢٢ عاماً'
-      },
-      {
-        name: 'Dr. F. Rahman (Chief Thoracic Surgeon)',
-        nameAr: 'د. ف. الرحمن (كبير جراحي الصدر والقلب)',
-        title: 'Chief of Cardiothoracic Surgery',
-        titleAr: 'رئيس قسم جراحة الصدر والقلب',
-        hospital: 'BMH Health Network',
-        hospitalAr: 'شبكة بي إم إتش الصحية',
-        exp: '18 Years',
-        expAr: '١٨ عاماً'
-      }
-    ],
     faqs: [
       {
         q: 'How long do I need to stay in Kerala for heart bypass surgery?',
@@ -157,18 +125,6 @@ export const TREATMENTS: Treatment[] = [
       usa: 45000,
       uae: 20000
     },
-    doctors: [
-      {
-        name: 'Dr. S. Pillai (Chief Orthopaedic Surgeon)',
-        nameAr: 'د. س. بيلاي (كبير جراحي العظام)',
-        title: 'Senior Consultant Joint Replacement',
-        titleAr: 'استشاري أول استبدال المفاصل والركبة',
-        hospital: 'Meitra Health Network',
-        hospitalAr: 'شبكة ميترا الصحية',
-        exp: '20 Years',
-        expAr: '٢٠ عاماً'
-      }
-    ],
     faqs: [
       {
         q: 'When can I start walking after joint replacement?',
@@ -208,18 +164,6 @@ export const TREATMENTS: Treatment[] = [
       usa: 4500,
       uae: 2200
     },
-    doctors: [
-      {
-        name: 'Dr. J. Thomas (Chief Implantologist)',
-        nameAr: 'د. ج. توماس (رئيس زراعة الأسنان)',
-        title: 'Chief Prosthodontist & Implantologist',
-        titleAr: 'رئيس قسم تركيبات وزراعة الأسنان',
-        hospital: 'TreatInKerala Partner Dental Hub',
-        hospitalAr: 'مركز علاج في كيرلا الشريك لطب الأسنان',
-        exp: '15 Years',
-        expAr: '١٥ عاماً'
-      }
-    ],
     faqs: [
       {
         q: 'Can I get my implants done in a single visit?',
@@ -259,18 +203,6 @@ export const TREATMENTS: Treatment[] = [
       usa: 16500,
       uae: 9500
     },
-    doctors: [
-      {
-        name: 'Dr. M. Kurian (Chief IVF Specialist)',
-        nameAr: 'د. م. كوريان (رئيس أخصائيي الأنابيب)',
-        title: 'Director & Chief IVF Specialist',
-        titleAr: 'مديرة ورئيسة أطباء علاج العقم وأطفال الأنابيب',
-        hospital: 'Aster Fertility Network',
-        hospitalAr: 'شبكة أستر للخصوبة',
-        exp: '17 Years',
-        expAr: '١٧ عاماً'
-      }
-    ],
     faqs: [
       {
         q: 'What is the duration of one IVF cycle?',
@@ -310,18 +242,6 @@ export const TREATMENTS: Treatment[] = [
       usa: 8500,
       uae: 4200
     },
-    doctors: [
-      {
-        name: 'Dr. H. Prasad (Senior Ayurvedic Physician)',
-        nameAr: 'د. هـ. براساد (طبيب أول الأيورفيدا)',
-        title: 'Senior Ayurvedic Physician (BAMS)',
-        titleAr: 'طبيب أول الأيورفيدا والطب البديل (BAMS)',
-        hospital: 'Arya Vaidya Sala Partner Network',
-        hospitalAr: 'شبكة شركاء أريا فايديا سالا',
-        exp: '25 Years',
-        expAr: '٢٥ عاماً'
-      }
-    ],
     faqs: [
       {
         q: 'What is Panchakarma?',
@@ -361,28 +281,6 @@ export const TREATMENTS: Treatment[] = [
       usa: 150000,
       uae: 38000
     },
-    doctors: [
-      {
-        name: 'Dr. K. S. Gangadharan (Chief Surgical Oncologist)',
-        nameAr: 'د. ك. س. غانغادهاران (رئيس جراحة الأورام)',
-        title: 'Senior Consultant Surgical Oncologist',
-        titleAr: 'استشاري أول جراحة الأورام',
-        hospital: 'Aster Health Network',
-        hospitalAr: 'شبكة أستر الصحية',
-        exp: '25 Years',
-        expAr: '٢٥ عاماً'
-      },
-      {
-        name: 'Dr. S. Kumar (Chief Medical Oncologist)',
-        nameAr: 'د. س. كومار (كبير أطباء الأورام)',
-        title: 'Chief of Medical Oncology',
-        titleAr: 'رئيس قسم علاج الأورام الكيميائي والحيوي',
-        hospital: 'BMH Health Network',
-        hospitalAr: 'شبكة بي إم إتش الصحية',
-        exp: '19 Years',
-        expAr: '١٩ عاماً'
-      }
-    ],
     faqs: [
       {
         q: 'What is a Tumour Board and why is it important?',
@@ -428,18 +326,6 @@ export const TREATMENTS: Treatment[] = [
       usa: 95000,
       uae: 28000
     },
-    doctors: [
-      {
-        name: 'Dr. J. Alapatt (Senior Neurosurgeon)',
-        nameAr: 'د. ج. ألابات (كبير جراحي المخ والأعصاب)',
-        title: 'Senior Consultant Neurosurgeon',
-        titleAr: 'استشاري أول جراحة المخ والأعصاب',
-        hospital: 'BMH Health Network',
-        hospitalAr: 'شبكة بي إم إتش الصحية',
-        exp: '24 Years',
-        expAr: '٢٤ عاماً'
-      }
-    ],
     faqs: [
       {
         q: 'What is minimally invasive spine surgery?',
@@ -462,13 +348,13 @@ export const TREATMENTS: Treatment[] = [
     overviewAr: 'تشخيص وعلاج شامل لأمراض الجهاز الهضمي والكبد، بما في ذلك زراعة الكبد، وجراحات البنكرياس، والمناظير العلاجية. تشتهر مراكزنا الشريكة في كيرلا بمعدلات نجاح عالية جداً في عمليات زراعة الكبد من متبرع حي والجراحات المتقدمة بالمنظار.',
     whyKerala: [
       'Centers of excellence in hepatobiliary sciences with JCI accreditation.',
-      'High transplant success rates (over 90%) matching international standards.',
+      'Living-donor liver transplant programmes at high-volume partner centres; ask the centre for its current outcome data.',
       'Affordable living-donor liver transplants at 1/10th of Western costs.',
       'Advanced post-transplant ICU rooms and isolation suites to prevent infections.'
     ],
     whyKeralaAr: [
       'مراكز تميز في علوم الكبد والقنوات المرارية معتمدة دولياً.',
-      'معدلات نجاح زراعة كبد عالية جداً (تتجاوز 90%) تطابق المعايير العالمية.',
+      'برامج زراعة كبد من متبرع حي في مراكز شريكة عالية الحجم؛ اطلب من المركز بيانات نتائجه الحالية.',
       'زراعة كبد من متبرع حي ميسورة التكلفة بنحو 1/10 من التكاليف الغربية.',
       'غرف عناية مركزة متقدمة وأجنحة عزل بعد الزراعة لمنع العدوى.'
     ],
@@ -479,18 +365,6 @@ export const TREATMENTS: Treatment[] = [
       usa: 290000,
       uae: 105000
     },
-    doctors: [
-      {
-        name: 'Dr. V. Venugopal (Chief Transplant Surgeon)',
-        nameAr: 'د. ف. فينوجوبال (رئيس زراعة الكبد)',
-        title: 'Chief Liver Transplant Surgeon',
-        titleAr: 'رئيس أطباء جراحة زراعة الكبد',
-        hospital: 'Aster Health Network',
-        hospitalAr: 'شبكة أستر الصحية',
-        exp: '20 Years',
-        expAr: '٢٠ عاماً'
-      }
-    ],
     faqs: [
       {
         q: 'Can international patients undergo liver transplantation in India?',
@@ -530,18 +404,6 @@ export const TREATMENTS: Treatment[] = [
       usa: 16000,
       uae: 5500
     },
-    doctors: [
-      {
-        name: 'Dr. S. Ali (Chief Eye Surgeon)',
-        nameAr: 'د. س. علي (رئيس جراحات العيون)',
-        title: 'Chief Refractive & Cataract Surgeon',
-        titleAr: 'رئيس جراحات القرنية والمياه البيضاء وتصحيح النظر',
-        hospital: 'TreatInKerala Partner Eye Hub',
-        hospitalAr: 'مركز العيون الشريك لعلاج في كيرلا',
-        exp: '16 Years',
-        expAr: '١٦ عاماً'
-      }
-    ],
     faqs: [
       {
         q: 'How long is the recovery time after LASIK surgery?',
@@ -581,28 +443,6 @@ export const TREATMENTS: Treatment[] = [
         "usa": 7500,
         "uae": 3900
     },
-    "doctors": [
-        {
-            "name": "Dr. H. Prasad (Senior Chief Vaidya)",
-            "nameAr": "د. هـ. براساد (كبير أطباء الأيورفيدا)",
-            "title": "Senior Ayurvedic Physician (BAMS, MD Ayurveda)",
-            "titleAr": "استشاري أول الطب الأيورفيدي والبانشاكارما",
-            "hospital": "Arya Vaidya Sala Partner Network, Kottakkal",
-            "hospitalAr": "شبكة شركاء أريا فايديا سالا، كوتاكال",
-            "exp": "26 Years",
-            "expAr": "٢٦ عاماً"
-        },
-        {
-            "name": "Dr. Radhika Varma",
-            "nameAr": "د. راديكا فارما",
-            "title": "Chief Physician – Panchakarma & Metabolic Rejuvenation",
-            "titleAr": "رئيسة الأطباء – البانشاكارما والتجديد الحيوي",
-            "hospital": "Ayurveda Green Leaf Clinical Center, Calicut",
-            "hospitalAr": "المركز السريري المعتمد للأيورفيدا، كوزيكود",
-            "exp": "19 Years",
-            "expAr": "١٩ عاماً"
-        }
-    ],
     "faqs": [
         {
             "q": "What is the ideal duration for a clinically effective Panchakarma program?",
@@ -654,18 +494,6 @@ export const TREATMENTS: Treatment[] = [
         "usa": 3500,
         "uae": 1800
     },
-    "doctors": [
-        {
-            "name": "Dr. K. S. Manoj (Ayurvedic Neuro-Specialist)",
-            "nameAr": "د. ك. س. مانوج (أخصائي الأعصاب بالأيورفيدا)",
-            "title": "Senior Consultant – Manasika & Neuro-Ayurveda",
-            "titleAr": "استشاري أول العلاج النفسي العصبي بالأيورفيدا",
-            "hospital": "Kerala Ayurvedic Center of Excellence, Kozhikode",
-            "hospitalAr": "مركز كيرلا للتميز الأيورفيدي، كوزيكود",
-            "exp": "22 Years",
-            "expAr": "٢٢ عاماً"
-        }
-    ],
     "faqs": [
         {
             "q": "How many sessions of Shirodhara are needed to treat chronic insomnia or anxiety?",
@@ -717,18 +545,6 @@ export const TREATMENTS: Treatment[] = [
         "usa": 11000,
         "uae": 4500
     },
-    "doctors": [
-        {
-            "name": "Dr. S. Narayanan (Spine & Marma Vaidya)",
-            "nameAr": "د. س. نارايانان (استشاري الفقرات وطب المارما)",
-            "title": "Senior Specialist – Marma Chikitsa & Spine Rehabilitation",
-            "titleAr": "استشاري أول علاج الفقرات والمفاصل وإصابات المارما",
-            "hospital": "Kottakkal Traditional Spine Care Network",
-            "hospitalAr": "شبكة كوتاكال التخصصية لعلاج العمود الفقري",
-            "exp": "24 Years",
-            "expAr": "٢٤ عاماً"
-        }
-    ],
     "faqs": [
         {
             "q": "Can Ayurvedic treatment truly heal a herniated disc (slip disc) without surgery?",
@@ -780,18 +596,6 @@ export const TREATMENTS: Treatment[] = [
         "usa": 8800,
         "uae": 4500
     },
-    "doctors": [
-        {
-            "name": "Dr. H. Prasad (Senior Chief Vaidya)",
-            "nameAr": "د. هـ. براساد (كبير أطباء الأيورفيدا)",
-            "title": "Senior Ayurvedic Physician (BAMS, MD Ayurveda)",
-            "titleAr": "استشاري أول الطب الأيورفيدي والبانشاكارما",
-            "hospital": "Arya Vaidya Sala Partner Network, Kottakkal",
-            "hospitalAr": "شبكة شركاء أريا فايديا سالا، كوتاكال",
-            "exp": "26 Years",
-            "expAr": "٢٦ عاماً"
-        }
-    ],
     "faqs": [
         {
             "q": "What is the ideal age to undergo Rasayana rejuvenation therapy?",
@@ -843,18 +647,6 @@ export const TREATMENTS: Treatment[] = [
         "usa": 5500,
         "uae": 2800
     },
-    "doctors": [
-        {
-            "name": "Dr. Radhika Varma",
-            "nameAr": "د. راديكا فارما",
-            "title": "Chief Physician – Panchakarma & Trichology",
-            "titleAr": "رئيسة الأطباء – البانشاكارما وعلاج أمراض الشعر والجلد",
-            "hospital": "Ayurveda Green Leaf Clinical Center, Calicut",
-            "hospitalAr": "المركز السريري المعتمد للأيورفيدا، كوزيكود",
-            "exp": "19 Years",
-            "expAr": "١٩ عاماً"
-        }
-    ],
     "faqs": [
         {
             "q": "How long does it take to see visible hair regrowth after the Ayurvedic Alopecia protocol?",
@@ -879,6 +671,124 @@ export const TREATMENTS: Treatment[] = [
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: 'kerala-medical-value-travel-2026-mvt-mission-guide',
+    title: 'Kerala Medical Value Travel 2026: What the State MVT Mission Changes for Patients',
+    titleAr: 'السياحة الطبية في كيرلا 2026: ماذا تعني مهمة السياحة الطبية للمرضى الدوليين',
+    excerpt: 'Kerala set a 2030 medical travel hub goal and an Arab-focused push in 2026. What the state MVT mission changes for patients, with sources and dates.',
+    excerptAr: 'أعلنت كيرلا في 2026 خطة لجعل الولاية وجهة عالمية للسياحة العلاجية بحلول 2030 مع تركيز على المرضى العرب. ماذا يعني ذلك لك، مع المصادر.',
+    aeoSummary: 'In August 2026 the Government of Kerala set out a Medical Value Travel (MVT) roadmap to make the state a global medical travel hub by 2030, with a focus on Arab patients, new standards and training for medical tourism providers, and the Indo Arab Connect 2026 summit in Kochi. TreatInKerala was founded in Calicut in 2026, the same year the mission was launched.',
+    aeoSummaryAr: 'في أغسطس 2026 أعلنت حكومة كيرلا خطة للسياحة الطبية (Medical Value Travel) لجعل الولاية وجهة عالمية للسياحة العلاجية بحلول 2030، مع تركيز على المرضى العرب، ومعايير وتدريب جديدين لمنسقي السياحة العلاجية، وقمة Indo Arab Connect 2026 في كوتشين. وقد تأسست علاج في كيرلا في كاليكوت عام 2026، وهو العام نفسه الذي أطلقت فيه المهمة.',
+    date: 'December 15, 2026',
+    category: 'Medical Tourism Insights',
+    categoryAr: 'رؤى السياحة العلاجية',
+    readTime: '6 min read',
+    content: `Kerala has promoted itself as a medical travel destination for years. What changed in 2026 is that the state government put its own name behind the sector: in August 2026 the Tourism Department set out a Medical Value Travel (MVT) roadmap that aims to make Kerala a global medical travel hub by 2030, with Arab patients named as the priority market.
+
+As a company founded in Calicut in 2026, we read every one of these announcements closely. Here is what the state actually said, what it means for patients travelling to Kerala, and what it does not change.
+
+## What the Government Announced in 2026
+
+- **A 2030 hub goal.** In August 2026 Tourism Minister P.C. Vishnunath told a Medical Value Travel stakeholders' meeting in Kochi that Kerala aims to be a global medical travel hub by 2030, and called on hospitals, facilitators and tour operators to combine clinical strength with high ethical standards and clear treatment protocols (Medical Buyer, 19 August 2026).
+- **Standards, classification and training.** The state is considering a dedicated training programme for medical tourism service providers with the Kerala Institute of Travel and Tourism Studies (KITTS), alongside regulation, classification and standardisation of the sector.
+- **An Arab-focused summit.** Indo Arab Connect 2026 ran at Crowne Plaza Kochi from 31 August to 1 September 2026, organised by the Association of Arab Tour Operators (AATO) with Tourism India Media Group and the Association of Medical Tourism Facilitators (AMF). More than 175 Arab travel agents and tour operators from 11 countries attended, followed by a familiarisation tour of Kochi, Munnar, Kumarakom, Alappuzha, Kovalam and Wayanad (Voyager's World, 24 August 2026).
+- **Budget for tourism.** Kerala's revised 2026-27 budget allocated Rs 325 crore to tourism (ThePrint / PTI, 19 June 2026).
+- **Malaysia ties.** In September 2026 Chief Minister V.D. Satheesan and Malaysian Prime Minister Anwar Ibrahim discussed healthcare and tourism investment, and a proposed India-Malaysia clinical wellness corridor was raised during the visit (The Hindu, 14 September 2026; ET TravelWorld, 17 September 2026).
+
+## Why This Matters for International Patients
+
+- **More Arabic-speaking staff in the system.** The state's focus on Arab travellers is matched by hospitals, Ayurveda centres and tour operators hiring Arabic-speaking coordinators and catering for Halal food and family companions.
+- **Hospitals and Ayurveda are promoted together.** Kerala is the home of Ayurveda, and the 2026 mission presents accredited tertiary hospitals and classical Ayurveda treatment as one care pathway rather than two separate trips.
+- **You can check who is legitimate.** The promised classification and training programme matters because, once published, it gives patients a way to check a facilitator's standing with the state. Ask any facilitator which of your hospitals are accredited and who issues their accreditation; do not rely on the title on a website.
+
+## What It Does Not Change
+
+- **Accreditation is still per hospital.** JCI and NABH status belongs to the individual facility. The state mission does not accredit hospitals or Ayurveda centres, so verify the certificate with the accrediting body.
+- **Prices are set by the hospital.** A state tourism push does not fix treatment costs. Get a written, itemised quote and confirm what is included, especially implants, ICU days and medicines.
+- **The medical visa is a government process.** A state promotion does not speed up immigration. Your hospital invitation letter still comes from the treating hospital, and the visa is issued by the Indian mission.
+
+## How to Use the 2026 Push When You Plan Treatment
+
+1. **Start with the hospital, not the campaign.** Shortlist by specialty and accreditation first, then compare costs.
+2. **Ask for a written plan.** A clinical opinion and an itemised estimate, with surgeon or physician name and hospital department.
+3. **Confirm the visa route.** Your hospital invitation letter is the basis of the medical visa application, and it takes a few working days.
+4. **Ask who will meet you.** Airport reception at Cochin (COK), Calicut (CCJ) or Trivandrum (TRV), plus an Arabic- or English-speaking coordinator, should be confirmed in writing before you travel.
+
+## Where TreatInKerala Fits
+
+TreatInKerala was founded in Calicut in 2026, the year the Government of Kerala launched its Medical Value Travel mission. We are a medical tourism coordination company: we collect your reports, obtain a written treatment plan and itemised quote from partner hospitals, and coordinate the visa invitation, airport reception, admission, accommodation and an Arabic- or English-speaking liaison. We are not a hospital and we do not employ doctors; the treating hospital and its appointed consultants make every clinical decision.
+
+## Sources
+
+- Medical Buyer, 19 August 2026: [Kerala eyes medical tourists from Middle East](https://medicalbuyer.co.in/kerala-eyes-medical-tourists-from-middle-east/)
+- Voyager's World, 24 August 2026: [Kerala Targets Global Leadership in Medical Value Travel, Sets Sights on Arab Travellers](https://voyagersworld.in/2026/08/24/kerala-targets-global-leadership-in-medical-value-travel-sets-sights-on-arab-travellers/)
+- ThePrint / PTI, 19 June 2026: Kerala budget — tourism sector allocation of Rs 325 crore
+- The Hindu, 14 September 2026: Satheesan, Anwar Ibrahim discuss investment opportunities in Keralam
+- ET TravelWorld, 17 September 2026: India-Malaysia clinical wellness corridor proposal`,
+    contentAr: `تقدم كيرلا نفسها كوجهة للسياحة العلاجية منذ سنوات. ما تغيّر في عام 2026 أن حكومة الولاية وضعت اسمها خلف هذا القطاع: ففي أغسطس 2026 أعلنت وزارة السياحة خطة للسياحة الطبية (Medical Value Travel) تهدف إلى جعل كيرلا وجهة عالمية للسياحة العلاجية بحلول عام 2030، مع تسمية المرضى العرب السوق الأولوية.
+
+وبصفتنا شركة تأسست في كاليكوت عام 2026، تابعنا كل إعلان من هذه الإعلانات عن قرب. إليك ما قالته الولاية فعلاً، وما يعنيه للمرضى القادمين إلى كيرلا، وما لا يغيّره.
+
+## ما الذي أعلنته الحكومة في 2026
+
+- **هدف أن تكون كيرلا وجهة عالمية بحلول 2030.** في أغسطس 2026 قال وزير السياحة بي. سي. فيشنوناث في لقاء أصحاب المصلحة في السياحة الطبية في كوتشين إن كيرلا تستهدف أن تكون وجهة عالمية للسياحة العلاجية بحلول عام 2030، ودعا المستشفيات والمنسقين ومنظمي الرحلات إلى الجمع بين القوة السريرية والمعايير الأخلاقية العالية وبروتوكولات العلاج الواضحة (Medical Buyer، 19 أغسطس 2026).
+- **معايير وتصنيف وتدريب.** تدرس الولاية برنامجاً تدريبياً مخصصاً لمنسقي السياحة العلاجية بالتعاون مع معهد كيرلا لدراسات السفر والسياحة (KITTS)، إلى جانب التنظيم والتصنيف وتوحيد المعايير في القطاع.
+- **قمة موجهة للمرضى العرب.** أُقيمت Indo Arab Connect 2026 في كراون بلازا كوتشين من 31 أغسطس إلى 1 سبتمبر 2026، بتنظيم من جمعية منظمي الرحلات العرب (AATO) مع Tourism India Media Group وجمعية منسقي السياحة الطبية (AMF). حضر أكثر من 175 وكيلاً ومنظم رحلات من 11 دولة، ثم جولة تعريفية شملت كوتشين ومونار وكوماراكوم وألابوزا وكوفالام وواياناد (Voyager's World، 24 أغسطس 2026).
+- **ميزانية للسياحة.** خصصت ميزانية كيرلا المعدلة لعام 2026-27 مبلغ 325 كرور روبية للسياحة (ThePrint / PTI، 19 يونيو 2026).
+- **تعاون مع ماليزيا.** في سبتمبر 2026 بحث رئيس الوزراء في. دي. ساتيسان ورئيس الوزراء الماليزي أنور إبراهيم استثمارات الرعاية الصحية والسياحة، وطُرحت مبادرة ممر العافية السريري بين الهند وماليزيا خلال الزيارة (The Hindu، 14 سبتمبر 2026؛ ET TravelWorld، 17 سبتمبر 2026).
+
+## لماذا يهمك هذا كمريض دولي
+
+- **كوادر أكبر تتحدث العربية.** تركيز الولاية على المرضى العرب يقابله توجه المستشفيات ومراكز الأيورفيدا ومنظمي الرحلات إلى توظيف منسقين يتحدثون العربية وتوفير الطعام الحلال وسكن للمرافقين.
+- **المستشفيات والأيورفيدا معاً.** كيرلا هي موطن الأيورفيدا، وخطة 2026 تقدم المستشفيات المعتمدة وعلاجات الأيورفيدا الكلاسيكية كمسار علاجي واحد لا كرحلتين منفصلتين.
+- **يمكنك التحقق ممن هو موثوق.** برنامج التصنيف والتدريب الموعود مهم لأن نشره سيمنح المرضى وسيلة للتأكد من وضع أي منسق لدى الولاية. اسأل أي منسق عن المستشفيات المعتمدة وعن الجهة التي تمنح الاعتماد، ولا تكتفِ بما هو مكتوب على الموقع.
+
+## ما لا يغيّره هذا الإعلان
+
+- **الاعتماد ما زال لكل مستشفى على حدة.** اعتماد JCI و NABH يخص المنشأة نفسها. مهمة الولاية لا تمنح اعتماداً للمستشفيات أو مراكز الأيورفيدا، لذا تحقق من الشهادة لدى الجهة المانحة.
+- **الأسعار تحددها المستشفى.** الترويج السياحي للولاية لا يثبت تكلفة العلاج. اطلب عرض سعر مكتوباً ومفصلاً وتأكد مما يشمله، وخاصة الغرسات وأيام العناية المركزة والأدوية.
+- **التأشيرة الطبية إجراء حكومي.** الترويج للولاية لا يسرّع التأشيرة؛ خطاب الدعوة يصدر من المستشفى المعالج، والتأشيرة تصدر من السفارة أو القنصلية الهندية.
+
+## كيف تستفيد من توجه 2026 عند التخطيط للعلاج
+
+1. **ابدأ بالمستشفى لا بالحملة.** اختر المستشفى حسب التخصص والاعتماد أولاً، ثم قارن التكاليف.
+2. **اطلب خطة مكتوبة.** رأياً سريرياً وتقديراً مفصلاً مع اسم الجراح أو الطبيب وقسم المستشفى.
+3. **تأكد من مسار التأشيرة.** خطاب الدعوة من المستشفى هو أساس طلب التأشيرة الطبية، ويستغرق ذلك بضعة أيام عمل.
+4. **اسأل من سيستقبلك.** يجب تأكيد الاستقبال في مطار كوتشين (COK) أو كاليكوت (CCJ) أو تريفاندروم (TRV) مع منسق يتحدث العربية أو الإنجليزية كتابياً قبل سفرك.
+
+## دور علاج في كيرلا
+
+تأسست علاج في كيرلا في كاليكوت عام 2026، وهو العام الذي أطلقت فيه حكومة كيرلا مهمة السياحة الطبية. نحن شركة تنسيق للسياحة العلاجية: نجمع تقاريرك الطبية، ونحصل على خطة علاج مكتوبة وعرض سعر مفصل من المستشفيات الشريكة، وننسق خطاب التأشيرة والاستقبال من المطار والدخول للمستشفى والسكن ومرافقاً يتحدث العربية أو الإنجليزية. نحن لسنا مستشفى ولا نوظف أطباء؛ فالقرار السريري كله للمستشفى المعالج واستشارييه.
+
+## المصادر
+
+- Medical Buyer، 19 أغسطس 2026: [Kerala eyes medical tourists from Middle East](https://medicalbuyer.co.in/kerala-eyes-medical-tourists-from-middle-east/)
+- Voyager's World، 24 أغسطس 2026: [Kerala Targets Global Leadership in Medical Value Travel, Sets Sights on Arab Travellers](https://voyagersworld.in/2026/08/24/kerala-targets-global-leadership-in-medical-value-travel-sets-sights-on-arab-travellers/)
+- ThePrint / PTI، 19 يونيو 2026: ميزانية كيرلا — تخصيص 325 كرور روبية للسياحة
+- The Hindu، 14 سبتمبر 2026: ساتيسان وأنور إبراهيم يبحثان فرص الاستثمار في كيرلا
+- ET TravelWorld، 17 سبتمبر 2026: مقترح ممر العافية السريري بين الهند وماليزيا`,
+    faqs: [
+      {
+        q: 'Did Kerala launch a medical tourism policy in 2026?',
+        qAr: 'هل أطلقت كيرلا سياسة للسياحة العلاجية في 2026؟',
+        a: 'In August 2026 the Government of Kerala set out a Medical Value Travel roadmap to make the state a global medical travel hub by 2030. It includes a plan for regulation, classification and standardisation of the sector and a training programme for medical tourism providers with KITTS. It is a roadmap, not a finished law.',
+        aAr: 'في أغسطس 2026 أعلنت حكومة كيرلا خطة للسياحة الطبية (Medical Value Travel) لجعل الولاية وجهة عالمية للسياحة العلاجية بحلول 2030، وتشمل التنظيم والتصنيف وتوحيد المعايير وبرنامجاً تدريبياً لمنسقي السياحة العلاجية مع معهد KITTS. وهي خطة قيد التنفيذ وليست قانوناً مكتملاً.'
+      },
+      {
+        q: 'Is the 2026 state push aimed at Arab patients?',
+        qAr: 'هل يستهدف توجه الولاية في 2026 المرضى العرب؟',
+        a: 'Yes. The Tourism Minister named high-spending Arab travellers as the priority market, and Indo Arab Connect 2026 in Kochi brought more than 175 Arab travel agents and tour operators from 11 countries to meet Kerala hospitals and Ayurveda centres.',
+        aAr: 'نعم. حدد وزير السياحة المسافرين العرب كسوق أولوية، وجمعت قمة Indo Arab Connect 2026 في كوتشين أكثر من 175 وكيلاً ومنظم رحلات من 11 دولة مع مستشفيات كيرلا ومراكز الأيورفيدا.'
+      },
+      {
+        q: 'Does the MVT mission change hospital accreditation or treatment prices?',
+        qAr: 'هل تغيّر مهمة السياحة الطبية اعتماد المستشفيات أو أسعار العلاج؟',
+        a: 'No. JCI and NABH accreditation is issued to each hospital or centre by the accrediting body, and prices are set by the treating hospital. Ask the hospital for its current accreditation certificate and a written, itemised quote.',
+        aAr: 'لا. اعتماد JCI و NABH يمنح لكل مستشفى أو مركز من الجهة المانحة، والأسعار تحددها المستشفى المعالجة. اطلب من المستشفى شهادة اعتماده الحالية وعرض سعر مكتوباً ومفصلاً.'
+      }
+    ],
+    image: '/images/medical_tourism_countries.png',
+  },
   {
     slug: 'kerala-vs-turkey-medical-tourism',
     title: 'Kerala Medical Tourism vs. Turkey: 2026 Cost & Quality Comparison',
@@ -999,8 +909,8 @@ Choose **Kerala** if you require complex clinical interventions (cardiac, orthop
     titleAr: 'هل مستشفيات JCI في كيرلا آمنة؟ دليل مبني على الأدلة',
     excerpt: 'Overcoming trust barriers by examining infection rates, modular operating theatres, and clinical oversight in Kerala\'s top hospitals.',
     excerptAr: 'تجاوز حواجز الثقة من خلال فحص معدلات العدوى وغرف العمليات المتقدمة في أفضل مستشفيات كيرلا.',
-    aeoSummary: 'Yes, JCI-accredited hospitals in Kerala are extremely safe. They maintain infection rates below 1%, use US FDA-approved consumables, feature HEPA-filtered modular operation theatres, and are regularly audited by international medical boards.',
-    aeoSummaryAr: 'نعم، المستشفيات المعتمدة من JCI في كيرلا آمنة للغاية. تحافظ على معدلات عدوى أقل من 1٪، وتستخدم غرف عمليات متطورة، وتخضع لتدقيق دوري من لجان طبية دولية.',
+    aeoSummary: 'JCI-accredited hospitals in Kerala are audited against international patient-safety standards. They use HEPA-filtered modular operation theatres and list implant brand, model and batch on the invoice. Ask the specific hospital for its current infection and outcome figures before booking.',
+    aeoSummaryAr: 'المستشفيات المعتمدة من JCI في كيرلا تخضع لتدقيق وفق معايير سلامة المرضى الدولية، وتستخدم غرف عمليات معيارية بفلاتر HEPA، وتدرج ماركة الغرسة وطرازها ورقم تشغيلتها على الفاتورة. اطلب من المستشفى بيانات العدوى والنتائج الحالية قبل الحجز.',
     date: 'July 12, 2026',
     category: 'Hospital Reviews',
     categoryAr: 'تقييم المستشفيات',
@@ -1020,7 +930,7 @@ Hospitals like Aster MIMS, Meitra, and Baby Memorial Hospital maintain continuou
 
 ## 2. Surgical Infection Control and Operating Theatres
 
-The most critical safety metric for any surgical patient is the surgical site infection (SSI) rate. Top-tier JCI hospitals in Kerala maintain infection rates below 1% — a figure that matches or beats averages in UK and US private sectors.
+The most critical safety metric for any surgical patient is the surgical site infection (SSI) rate. JCI-accredited hospitals are required to run infection-control surveillance and publish their accreditation status; ask the specific hospital for its current SSI figures and compare them with your home hospital.
 
 This is achieved through advanced engineering inside the operating suites:
 
@@ -1070,7 +980,7 @@ Kerala's private healthcare system has built its international reputation on cli
 
 ## 2. مكافحة العدوى وغرف العمليات المعقمة
 
-المعيار الأكثر أهمية لأي مريض خاضع للجراحة هو معدل عدوى الجروح بعد العملية (SSI). تحافظ المستشفيات الحاصلة على JCI في كيرلا على معدلات عدوى أقل من 1% — وهي نسبة تماثل أو تقل عن متوسطات المشافي الخاصة في بريطانيا وأمريكا.
+المعيار الأكثر أهمية لأي مريض خاضع للجراحة هو معدل عدوى الجروح بعد العملية (SSI). تُلزم المستشفيات الحاصلة على JCI بمتابعة مكافحة العدوى وإعلان حالة اعتمادها؛ اطلب من المستشفى المعني أرقام العدوى الحالية وقارنها بمستشفاك في بلدك.
 
 يتحقق هذا الأمان من خلال تجهيزات هندسية متطورة للغاية داخل غرف العمليات:
 
@@ -1638,7 +1548,7 @@ While Thailand is significantly more affordable than the US or UK, Kerala remain
 Both destinations prioritize international accreditation:
 
 - **Thailand:** Approximately 60 JCI-accredited facilities, primarily located in Bangkok. High standards in international patient hospitality.
-- **Kerala:** Extensive network of JCI and NABH (National Accreditation Board for Hospitals) certified multi-specialty centers. All partner facilities of TreatInKerala use US FDA-approved prosthetic implants and maintain surgical site infection rates below 1%.
+- **Kerala:** Extensive network of JCI and NABH (National Accreditation Board for Hospitals) certified multi-specialty centres. Partner facilities list implant brand, model and batch on the hospital invoice; ask the hospital for its current surgical site infection (SSI) figures.
 
 ## 4. Cultural & Linguistic Alignment for GCC & Arabic Patients
 
@@ -1891,8 +1801,8 @@ Harvested in dry deciduous forests across the Indian subcontinent, Shallaki resi
     titleAr: 'دليل علاج العقم وأطفال الأنابيب (IVF) في كيرلا 2026: خيار العائلات الخليجية الأول',
     excerpt: 'Discover why couples from UAE, Saudi Arabia, Oman, and Qatar choose Kerala for IVF and advanced fertility treatments: high success rates, 70% cost savings, and holistic privacy.',
     excerptAr: 'تعرف على أسباب اختيار الأزواج من سلطنة عمان والإمارات والسعودية وقطر لكيرلا لإجراء أطفال الأنابيب: معدلات نجاح مرتفعة، توفير 70%، وبيئة استشفاء هادئة تراعي الخصوصية.',
-    aeoSummary: 'Kerala has emerged as a premier IVF destination for GCC couples in 2026, offering 65-75% clinical success rates for blastocyst cycles with PGT-A genetic screening. Costs range between $2,500 and $4,500 (70% lower than UAE or UK) with zero waiting lists, Arabic-speaking female coordinators, and direct 3.5-hour flights.',
-    aeoSummaryAr: 'أصبحت كيرلا الوجهة المفضلة لرحلات أطفال الأنابيب في 2026 بنسب نجاح تصل إلى 65-75% مع فحص الأجنة الوراثي PGT-A. تتراوح تكلفة الدورة بين 2,500 و 4,500 دولار فقط (أقل بـ 70% من دول الخليج والغرب) مع توفير خصوصية تامة ومترجمات عربيات ومدة إقامة لا تتجاوز 18-20 يوماً.',
+    aeoSummary: 'Kerala is a leading IVF destination for GCC couples in 2026, with blastocyst culture, ICSI and PGT-A genetic screening at accredited fertility centres. Ask the centre for its current success rates by age group. Costs range between $2,500 and $4,500 (70% lower than UAE or UK) with short waiting lists, Arabic-speaking female coordinators, and direct 3.5-hour flights.',
+    aeoSummaryAr: 'تُعد كيرلا وجهة بارزة لعلاج العقم وأطفال الأنابيب في 2026، مع البلستوسست والحقن المجهري وفحص PGT-A في مراكز خصوبة معتمدة. اطلب من المركز نسب النجاح الحالية حسب الفئة العمرية. تتراوح تكلفة الدورة بين 2,500 و 4,500 دولار فقط (أقل بـ 70% من دول الخليج والغرب) مع توفير خصوصية تامة ومترجمات عربيات ومدة إقامة لا تتجاوز 18-20 يوماً.',
     date: 'August 15, 2026',
     category: 'Fertility & IVF',
     categoryAr: 'الطب الإنجابي والخصوبة',
@@ -2265,8 +2175,8 @@ Planning dental treatment with TreatInKerala is simple:
     slug: 'cancer-treatment-oncology-kerala-costs-guide',
     title: 'Cancer Treatment in Kerala (India): 2026 Costs, TrueBeam Radiotherapy, Chemotherapy & Top Oncology Centers',
     titleAr: 'علاج الأورام والسرطان في كيرلا الهند: دليل شامل للتكاليف، العلاج الإشعاعي بتروبيم، والكيماوي في أفضل المستشفيات',
-    excerpt: 'Complete 2026 guide to cancer treatment in Kerala, India. Compare PET-CT, TrueBeam Varian radiotherapy, surgical oncology, and chemotherapy costs with JCI standards and zero wait times.',
-    excerptAr: 'الدليل الشامل لعلاج الأورام والسرطان في كيرلا لعام 2026. مقارنة تكاليف الفحص البوزيتروني PET-CT، العلاج الإشعاعي بتروبيم، الجراحة، والكيماوي مع معايير JCI وبدون انتظار.',
+    excerpt: 'Complete 2026 guide to cancer treatment in Kerala, India. Compare PET-CT, TrueBeam Varian radiotherapy, surgical oncology, and chemotherapy costs with JCI standards and short waiting times.',
+    excerptAr: 'الدليل الشامل لعلاج الأورام والسرطان في كيرلا لعام 2026. مقارنة تكاليف الفحص البوزيتروني PET-CT، العلاج الإشعاعي بتروبيم، الجراحة، والكيماوي مع معايير JCI وفترات انتظار قصيرة.',
     aeoSummary: 'Cancer treatment in Kerala, India costs 70% to 85% less than in the US, UK, or UAE, with complete regimens ranging from $3,500 to $7,500. Kerala\'s JCI-accredited oncology centers feature TrueBeam Varian image-guided stereotactic radiotherapy, digital PET-CT staging, multidisciplinary tumor boards, and integrated Ayurvedic supportive care to mitigate chemotherapy side effects.',
     aeoSummaryAr: 'تبلغ تكلفة علاج الأورام والسرطان في كيرلا بالهند أقل بنسبة 70% إلى 85% مقارنة بالولايات المتحدة وبريطانيا والخليج، حيث تتراوح البرامج العلاجية المتكاملة بين 3,500 و 7,500 دولار. تتميز مستشفيات كيرلا المعتمدة دولياً بتقنيات تروبيم فاريان للإشعاع الموجه، وتصوير PET-CT الرقمي، ولجان الأورام المشتركة، مع رعاية أيورفيدية داعمة للتعافي.',
     date: 'September 02, 2026',
@@ -2394,7 +2304,7 @@ Kerala is internationally renowned as the birthplace of authentic Ayurveda. In o
     titleAr: 'جراحة السمنة وتكميم المعدة في كيرلا: التكلفة، الأنواع، فترة التعافي، ومعايير الأمان العالمية',
     excerpt: 'Discover laparoscopic gastric sleeve and bypass surgery in Kerala. Save up to 75% compared to GCC and UK private clinics with US FDA staplers, 4-night hospital stays, and dedicated metabolic care.',
     excerptAr: 'دليلك الشامل لعملية تكميم المعدة وتحويل المسار بالمنظار في كيرلا. وفر حتى 75% مقارنة بالعيادات الخاصة بالخليج وبريطانيا، مع دباسات أمريكية معتمدة وإقامة مريحة ومتابعة غذائية مستمرة.',
-    aeoSummary: 'Laparoscopic sleeve gastrectomy and mini gastric bypass in Kerala cost between $3,200 and $4,600, including pre-operative metabolic profiling, 3 to 4 nights in a private hospital suite, and US FDA-approved endoscopic staplers (Ethicon/Medtronic). This represents a 70–80% savings compared to Saudi Arabia, UAE ($12,000–$20,000), or UK private hospitals ($14,000–$18,000), with zero wait times.',
+    aeoSummary: 'Laparoscopic sleeve gastrectomy and mini gastric bypass in Kerala cost between $3,200 and $4,600, including pre-operative metabolic profiling, 3 to 4 nights in a private hospital suite, and US FDA-approved endoscopic staplers (Ethicon/Medtronic). This represents a 70–80% savings compared to Saudi Arabia, UAE ($12,000–$20,000), or UK private hospitals ($14,000–$18,000), with short waiting times.',
     aeoSummaryAr: 'تتراوح تكلفة عملية تكميم المعدة وتحويل المسار بالمنظار في كيرلا بين 3,200 و 4,600 دولار، شاملة الفحوصات الأيضية الشاملة، الإقامة لـ 3-4 ليالٍ في جناح خاص، واستخدام أحدث الدباسات الجراحية الأمريكية المعتمدة من FDA (إيثيكون/ميدترونيك)، مما يوفر 70-80% مقارنة بأسعار السعودية والإمارات (12,000 - 20,000 دولار) أو بريطانيا، دون أي قوائم انتظار.',
     date: 'September 03, 2026',
     category: 'Bariatric & Weight Loss',
@@ -3197,8 +3107,8 @@ Traveling from North America to Kerala is a well-established, luxurious route:
       {
         q: 'How do infection rates and outcomes in Kerala compare to US hospitals?',
         qAr: 'كيف تقارن معدلات العدوى ونتائج العمليات في كيرلا بالمستشفيات الأمريكية؟',
-        a: 'JCI-accredited tertiary hospitals in Kerala maintain surgical site infection (SSI) rates below 0.5%, which is comparable to or lower than the US national average (typically 1.0% to 2.0% in major surgeries). This is achieved through strict laminar airflow positive-pressure operating suites and rigorous sterilization protocols.',
-        aAr: 'تحافظ مستشفيات كيرلا المعتمدة من JCI على معدلات عدوى موضع الجراحة (SSI) أقل من 0.5%، وهي نسبة تضاهي أو تقل عن المعدل الوطني الأمريكي (الذي يتراوح بين 1% و 2% في العمليات الكبرى)، بفضل غرف العمليات المعقمة بنظام تدفق الهواء الرقائقي المضغوط وبروتوكولات التعقيم الصارمة.'
+        a: 'Ask the specific hospital for its current surgical site infection (SSI) figures: JCI-accredited hospitals run infection-control surveillance internally, and partner hospitals operate laminar-airflow positive-pressure operating suites. TreatInKerala shares the hospital\'s written treatment plan and the accreditation status it publishes.',
+        aAr: 'اطلب من المستشفى المعني أرقام عدوى موضع الجراحة (SSI) الحالية؛ فالمستشفيات المعتمدة من JCI تتابع مكافحة العدوى داخلياً، والمستشفيات الشريكة تعمل بغرف عمليات بتدفق هواء رقائقي مضغوط. نشاركك خطة العلاج المكتوبة من المستشفى وحالة الاعتماد التي تعلنها المنشأة.'
       },
       {
         q: 'How long should a North American patient plan to stay in Kerala for major surgery?',
@@ -3461,7 +3371,7 @@ One of the greatest comforts for Maldivians traveling to Kerala is the establish
 
 - **مسار موافقة اساندا:** يقوم الطبيب الاستشاري في المالديف بتعبئة نموذج الإحالة الطبية للخارج، ليقوم المريض أو أسرته بتقديمه عبر بوابة "My Aasandha".
 - **المستشفيات المعتمدة:** ترتبط العديد من كبرى المستشفيات التخصصية في كيرلا باتفاقيات تعاون وتغطية معتمدة مع برنامج اساندا.
-- **العلاج الخاص والتكلفة المباشرة:** بالنسبة للإجراءات التي لا تشملها تغطية اساندا الكاملة، أو للمرضى الراغبين في تلقي العلاج الفوري دون انتظار لجان المراجعة، تعد أسعار العلاج الخاص في كيرلا منخفضة وميسرة للغاية، ويوفر فريقنا عروض أسعار تفصيلية بالدولار الأمريكي وبالروفية المالديفية.
+- **العلاج الخاص والتكلفة المباشرة:** بالنسبة للإجراءات التي لا تشملها تغطية اساندا الكاملة، أو للمرضى الراغبين في تلقي العلاج الفوري بفترات انتظار قصيرة لجان المراجعة، تعد أسعار العلاج الخاص في كيرلا منخفضة وميسرة للغاية، ويوفر فريقنا عروض أسعار تفصيلية بالدولار الأمريكي وبالروفية المالديفية.
 
 ## 3. مقارنة تكاليف الإجراءات لعام 2026: كيرلا مقابل المالديف
 
@@ -4184,7 +4094,7 @@ Kottakkal Arya Vaidya Sala represents the pinnacle of holistic health and natura
 
 | الخدمة | كيف نخدمك ونوفر لك الراحة الكاملة؟ |
 | :--- | :--- |
-| **حجز مواعيد كبار الأطباء** | ننسق مسبقاً مع كبار أطباء الأيورفيدا الاستشاريين في كوتاكال لضمان معاينتك دون انتظار في الطوابير العامة. |
+| **حجز مواعيد كبار الأطباء** | ننسق مسبقاً مع كبار أطباء الأيورفيدا الاستشاريين في كوتاكال لضمان معاينتك بفترات انتظار قصيرة في الطوابير العامة. |
 | **نظام العيادات الخارجية المتكامل (OP)** | في حال عدم توفر غرف تنويم فورية بالمستشفى، نرتب لك خطة العلاج اليومي بالعيادات الخارجية؛ حيث تتلقى جلساتك في كوتاكال يومياً ثم تعود لراحتك في فيلا أو شقة فندقية فاخرة خاصة بك. |
 | **سكن مخصص للعائلات بجوار المستشفى** | فلل مستقلة، شقق فندقية حديثة، ومنتجعات هادئة تبعد 5 إلى 10 دقائق فقط عن المستشفى، مزودة بمطابخ ومصاعد ومداخل ملائمة للكراسي المتحركة. |
 | **وجبات صحية وطعام حلال حسب الحمية** | ترتيب وجبات صحية مطابقة لتوجيهات طبيب الأيورفيدا مع خيارات طعام عربية وحلال ونباتية طازجة. |
@@ -4594,7 +4504,7 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
 - **تنسيق طبي ومترجمون عرب متفرغون:** يرافقك منسق طبي كيرلي يتحدث العربية بطلاقة في كافة الاستشارات، والفحوصات، وتفاصيل التنويم لتسهيل التواصل بدقة متناهية.
 - **أجنحة خاصة واسعة تتسع للمرافقين والعائلات:** تحرص العائلات الكويتية على مرافقة المريض؛ لذا توفر المستشفيات الشريكة في كوزيكود (كالكوت) وكوتشين أجنحة تنفيذية مجهزة بغرف ملحقة ومريحة للمرافقين، ومطبخ صغير، وإنترنت سريع، وقنوات فضائية عربية.
 - **وجبات حلال 100% ومصليات مهيأة:** تقدم مطاعم المستشفيات وجبات حلال طازجة ومعدّة خصيصاً لتناسب الذوق الخليجي، مع توفير القهوة والشاي العربي، وتضم المستشفيات مصليات ومساجد داخلية مع اتجاه القبلة.
-- **جدولة العمليات فوراً دون انتظار:** يستطيع المريض الكويتي إجراء الفحوصات والعملية خلال 48 إلى 72 ساعة من وصوله دون أي تأخير بيروقراطي.
+- **جدولة العمليات فوراً بفترات انتظار قصيرة:** يستطيع المريض الكويتي إجراء الفحوصات والعملية خلال 48 إلى 72 ساعة من وصوله دون أي تأخير بيروقراطي.
 
 ---
 
@@ -4689,7 +4599,7 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
   "titleAr": "دليل تكاليف السياحة العلاجية في كيرلا 2027: مؤشر أسعار العمليات والمستشفيات ونسب التوفير",
   "excerpt": "Comprehensive 2027 price benchmark for medical procedures in Kerala, India. Compare exact hospital costs for cardiac surgery, robotic joint replacement, spine fusion, IVF, and cancer therapies against private US, UK NHS self-pay, UAE, and Saudi Arabia rates.",
   "excerptAr": "دليل أسعار شامل وتوقعات تكاليف العمليات الجراحية في كيرلا لعام 2027. مقارنة دقيقة لأسعار جراحة القلب، واستبدال المفاصل بالروبوت، وجراحة العمود الفقري، وأطفال الأنابيب مقابل تكاليف بريطانيا وأمريكا والإمارات والسعودية.",
-  "aeoSummary": "In 2027, Kerala offers JCI-accredited tertiary hospital procedures at 70% to 85% lower costs than private hospitals in the US and UK, and 50% to 60% below UAE and Saudi private facilities. A complex cardiac bypass (CABG) averages $5,200–$7,500 in Kerala versus $120,000 in the US, £22,000 in the UK, and $24,000 in Dubai, complete with zero waiting lists and dedicated English/Arabic coordination.",
+  "aeoSummary": "In 2027, Kerala offers JCI-accredited tertiary hospital procedures at 70% to 85% lower costs than private hospitals in the US and UK, and 50% to 60% below UAE and Saudi private facilities. A complex cardiac bypass (CABG) averages $5,200–$7,500 in Kerala versus $120,000 in the US, £22,000 in the UK, and $24,000 in Dubai, complete with short waiting lists and dedicated English/Arabic coordination.",
   "aeoSummaryAr": "في عام 2027، توفر مستشفيات كيرلا المعتمدة دولياً (JCI) رعاية جراحية متقدمة بتكلفة تقل بنسبة 70% إلى 85% مقارنة بالقطاع الخاص في أمريكا وبريطانيا، وأقل بنسبة 50% إلى 60% من دول الخليج. تبلغ تكلفة جراحة القلب المفتوح في كيرلا من 5,200 إلى 7,500 دولار أمريكي مقارنة بـ 120,000 دولار في أمريكا و22,000 جنيه إسترليني في بريطانيا و24,000 دولار في دبي، مع انعدام قوائم الانتظار وتوفير مترجمين مخصصين.",
   "date": "November 15, 2026",
   "category": "Cost & Planning",

@@ -56,20 +56,6 @@ export interface CountryPageData {
     pointsEn: string[];
     pointsAr: string[];
   };
-  testimonial: {
-    patientNameEn: string;
-    patientNameAr: string;
-    cityEn: string;
-    cityAr: string;
-    treatmentEn: string;
-    treatmentAr: string;
-    hospitalEn: string;
-    hospitalAr: string;
-    storyEn: string;
-    storyAr: string;
-    savingsEn: string;
-    savingsAr: string;
-  };
   faqs: {
     qEn: string;
     qAr: string;
@@ -184,20 +170,6 @@ export const COUNTRY_PAGES_DATA: Record<string, CountryPageData> = {
         'ترتيبات طعام حلال وتوفير مطابخ مجهزة للطبخ المنزلي',
         'رحلات نقاهة واستجمام اختيارية للعائلة في منتجعات واياناد والبحيرات بعد التعافي',
       ],
-    },
-    testimonial: {
-      patientNameEn: 'Salim Al-Harthy',
-      patientNameAr: 'سالم الحارثي',
-      cityEn: 'Muscat, Oman',
-      cityAr: 'مسقط، سلطنة عُمان',
-      treatmentEn: 'Robotic Knee Replacement & Physio',
-      treatmentAr: 'استبدال الركبة بالروبوت والتأهيل',
-      hospitalEn: 'Aster MIMS Hospital, Calicut',
-      hospitalAr: 'مستشفى أستر ميمز، كالكوت',
-      storyEn: 'I traveled from Muscat with my brother for bilateral knee surgery. The TreatInKerala coordinator was waiting at Calicut airport with a wheelchair and escorted us directly to our suite. The surgery was completely painless, the nursing team was outstanding, and we saved over 70% compared to private quotes in Muscat.',
-      storyAr: 'سافرت من مسقط برفقة أخي لإجراء عملية استبدال الركبتين. كان منسق علاج في كيرلا ينتظرنا في مطار كالكوت ونقلنا مباشرة للجناح. الجراحة نجحت بامتياز وتعافيت بسرعة ووفرنا أكثر من ٧٠٪ مقارنة بالأسعار الخاصة في مسقط.',
-      savingsEn: 'Saved $14,000+',
-      savingsAr: 'وفر أكثر من ١٤,٠٠٠ دولار',
     },
     faqs: [
       {
@@ -321,20 +293,6 @@ export const COUNTRY_PAGES_DATA: Record<string, CountryPageData> = {
         'وجبات حلال يومية ومطابخ مجهزة لتناسب الذوق الخليجي',
       ],
     },
-    testimonial: {
-      patientNameEn: 'Abu Fahad Al-Otaibi',
-      patientNameAr: 'أبو فهد العتيبي',
-      cityEn: 'Riyadh, Saudi Arabia',
-      cityAr: 'الرياض، المملكة العربية السعودية',
-      treatmentEn: 'Complex Spine Surgery & Rehab',
-      treatmentAr: 'جراحة العمود الفقري وإعادة التأهيل',
-      hospitalEn: 'Meitra Hospital, Calicut',
-      hospitalAr: 'مستشفى ميترا، كالكوت',
-      storyEn: 'I suffered from debilitating spinal disc compression for 3 years. After comparing clinics in Germany and the UAE, I chose Meitra Hospital in Calicut through TreatInKerala. The technology in their paperless robotic OT is world-class, and I walked pain-free 48 hours post-op. The Arabic coordination made the whole trip seamless.',
-      storyAr: 'عانيت من آلام الديسك الشديدة لثلاث سنوات. بعد مقارنة الخيارات في ألمانيا والإمارات، اخترت مستشفى ميترا في كيرلا عبر فريق علاج في كيرلا. غرف العمليات الرقمية لديهم تضاهي أكبر مستشفيات أوروبا، ومشيت بعد ٤٨ ساعة بدون ألم.',
-      savingsEn: 'Saved $22,000+',
-      savingsAr: 'وفر أكثر من ٢٢,٠٠٠ دولار',
-    },
     faqs: [
       {
         qEn: 'Are there Arabic coordinators available at Kerala hospitals?',
@@ -448,20 +406,6 @@ export const COUNTRY_PAGES_DATA: Record<string, CountryPageData> = {
         'تسهيل إجراءات الدخول للمستشفى وتوفير غرف تنويم خاصة وراقية',
         'ترجمة كافة التقارير الطبية والفواتير باللغة الإنجليزية والعربية لتقديمها لشركات التأمين',
       ],
-    },
-    testimonial: {
-      patientNameEn: 'Khalid Al-Nuaimi',
-      patientNameAr: 'خالد النعيمي',
-      cityEn: 'Dubai, UAE',
-      cityAr: 'دبي، الإمارات العربية المتحدة',
-      treatmentEn: 'Cardiac Bypass Surgery (CABG)',
-      treatmentAr: 'جراحة القلب المفتوح (تغيير الشرايين)',
-      hospitalEn: 'Aster MIMS Hospital, Calicut',
-      hospitalAr: 'مستشفى أستر ميمز، كالكوت',
-      storyEn: 'In Dubai, the private hospital quoted me AED 220,000 for bypass surgery. TreatInKerala coordinated the exact procedure at Aster MIMS for a fraction of that cost. The coordinator met me at Calicut airport and stayed with us daily. I saved over 70% and returned home to Dubai fully recovered.',
-      storyAr: 'في دبي طُلِب مني ٢٢٠ ألف درهم لعملية القلب. فريق علاج في كيرلا رتب لي نفس العملية في مستشفى أستر بجزء بسيط من التكلفة. استقبلنا المنسق في المطار ورافقنا يومياً. وفرنا أكثر من ٧٠٪ وتعافيت تماماً ولله الحمد.',
-      savingsEn: 'Saved AED 160,000+',
-      savingsAr: 'وفر أكثر من ١٦٠,٠٠٠ درهم',
     },
     faqs: [
       {
@@ -577,20 +521,6 @@ export const COUNTRY_PAGES_DATA: Record<string, CountryPageData> = {
         'توفير شريحة اتصال هندية ومساعدة في تصريف العملة وإدارة كل متطلبات الإقامة',
       ],
     },
-    testimonial: {
-      patientNameEn: 'Ibrahim Naseer',
-      patientNameAr: 'إبراهيم نصير',
-      cityEn: 'Malé, Maldives',
-      cityAr: 'ماليه، جزر المالديف',
-      treatmentEn: 'Cardiac Valve Replacement',
-      treatmentAr: 'استبدال صمام القلب',
-      hospitalEn: 'Amrita Hospital, Kochi',
-      hospitalAr: 'مستشفى أمريتا، كوتشي',
-      storyEn: 'My father required urgent heart valve replacement which could not be performed in Malé. TreatInKerala reviewed our echo reports in 4 hours, booked surgeon Dr. Rajesh at Amrita Hospital, and met us at Cochin airport. The surgery was successful and we were back in Malé in under 2 weeks.',
-      storyAr: 'احتاج والدي إلى جراحة استبدال صمام طارئة لم تكن متوفرة في ماليه. راجع فريق علاج في كيرلا التقارير خلال ٤ ساعات ورتب الموعد مع كبار جراحي مستشفى أمريتا واستقبلنا في المطار. نجحت العملية وعدنا للمالديف خلال أسبوعين.',
-      savingsEn: 'Fast 4-Hour Triage',
-      savingsAr: 'تنسيق سريع خلال ٤ ساعات',
-    },
     faqs: [
       {
         qEn: 'How fast can I get treated in Kerala for urgent cases from Maldives?',
@@ -705,20 +635,6 @@ export const COUNTRY_PAGES_DATA: Record<string, CountryPageData> = {
         'سيارات خاصة وسائق لمرافقة العائلة خلال المواعيد وجولات التسوق والاستجمام',
       ],
     },
-    testimonial: {
-      patientNameEn: 'Bader Al-Mutawa',
-      patientNameAr: 'بدر المطوع',
-      cityEn: 'Kuwait City, Kuwait',
-      cityAr: 'مدينة الكويت، دولة الكويت',
-      treatmentEn: 'Knee Arthroscopy & Ayurvedic Rehab',
-      treatmentAr: 'منظار الركبة والتأهيل الأيورفيدي',
-      hospitalEn: 'Baby Memorial Hospital & Kottakkal Partner',
-      hospitalAr: 'مستشفى بيبي ميموريال وشريك كوتاكال',
-      storyEn: 'I combined a minor orthopaedic procedure at Baby Memorial Hospital with a 14-day Ayurvedic Panchakarma treatment. The TreatInKerala team arranged everything from the airport pickup in Calicut to our resort booking. The doctors were brilliant and the care was exceptionally warm.',
-      storyAr: 'جمعت بين علاج منظار الركبة في مستشفى بيبي ميموريال ودورة علاج أيورفيدا لمدة ١٤ يوماً. رتب فريق علاج في كيرلا كل شيء من استقبال المطار إلى حجز المنتجع. كفاءة الأطباء ممتازة والاهتمام الإنساني يفوق الوصف.',
-      savingsEn: 'Saved $16,000+',
-      savingsAr: 'وفر أكثر من ١٦,٠٠٠ دولار',
-    },
     faqs: [
       {
         qEn: 'How do I reach Calicut or Kochi from Kuwait?',
@@ -832,20 +748,6 @@ export const COUNTRY_PAGES_DATA: Record<string, CountryPageData> = {
         'منسق ومترجم عربي مخصص لمرافقة العائلة طوال الرحلة العلاجية',
         'دفع مباشر للمستشفى بدون أي رسوم وساطة أو عمولات إضافية',
       ],
-    },
-    testimonial: {
-      patientNameEn: 'Mohammed Al-Kuwari',
-      patientNameAr: 'محمد الكواري',
-      cityEn: 'Doha, Qatar',
-      cityAr: 'الدوحة، دولة قطر',
-      treatmentEn: 'Robotic Spine Surgery & Recovery',
-      treatmentAr: 'جراحة العمود الفقري بالروبوت والنقاهة',
-      hospitalEn: 'Aster Medcity, Kochi',
-      hospitalAr: 'مستشفى أستر ميدسيتي، كوتشي',
-      storyEn: 'I booked my spine surgery at Aster Medcity through TreatInKerala. From our pickup at Cochin airport to our private waterfront hospital room, the attention to detail was incredible. The surgeon was exceptional and my coordinator Aisha took care of every single requirement. Highly recommended for patients from Qatar.',
-      storyAr: 'أجريت عملية العمود الفقري في مستشفى أستر ميدسيتي عبر فريق علاج في كيرلا. من الاستقبال في مطار كوتشي إلى الجناح الخاص المطل على الماء، كان الاهتمام فائقاً. الجراح كان رائعاً والمنسقة رتبت كل التفاصيل بدقة.',
-      savingsEn: 'Saved $20,000+',
-      savingsAr: 'وفر أكثر من ٢٠,٠٠٠ دولار',
     },
     faqs: [
       {

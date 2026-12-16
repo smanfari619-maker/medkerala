@@ -3,6 +3,7 @@ import { ShieldCheck, Lock, Eye, FileText, Globe } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/config';
 
 import { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -11,19 +12,14 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const isAr = locale === 'ar';
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/privacy',
     title: isAr ? 'سياسة الخصوصية | علاج في كيرلا' : 'Privacy Policy | TreatInKerala',
-    description: isAr 
+    description: isAr
       ? 'تعرف على سياسة الخصوصية الخاصة بعلاج في كيرلا وكيفية حماية بياناتك الطبية والشخصية وسريتها.'
       : 'Review TreatInKerala\'s privacy policy to understand how we protect and manage your personal details and medical records.',
-    alternates: {
-      canonical: isAr ? '/ar/privacy' : '/en/privacy',
-      languages: {
-        en: '/en/privacy',
-        ar: '/ar/privacy',
-      },
-    },
-  };
+  });
 }
 
 export default async function PrivacyPage({ params }: Props) {
@@ -97,48 +93,36 @@ export default async function PrivacyPage({ params }: Props) {
   };
 
   return (
-    <div className="pt-32 pb-16 lg:pt-40 lg:pb-24 bg-[#FAF7F2] min-h-screen" dir={isRtl ? 'rtl' : 'ltr'}>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        
-        {/* Header */}
-        <div className="text-center space-y-4">
-          <div className="w-16 h-16 rounded-3xl bg-primary-green/10 flex items-center justify-center mx-auto">
-            <Lock className="h-8 w-8 text-primary-green" />
+    <div className="page-top border-b border-dotted border-[#1B4332]/25 bg-[#FAF7F2] pb-16 lg:pb-24" dir={isRtl ? 'rtl' : 'ltr'}>
+      <div className="container-site">
+        <div className="max-w-3xl space-y-10">
+          {/* Header */}
+          <div className="max-w-2xl space-y-4">
+            <span className="eyebrow block">{content.subtitle}</span>
+            <h1 className="type-hero">{content.title}</h1>
+            <p className="copy">{content.intro}</p>
           </div>
-          <h1 className="text-4xl font-semibold font-display text-primary-dark tracking-tight">
-            {content.title}
-          </h1>
-          <p className="text-sm font-semibold text-[#D4A96A] tracking-wider uppercase">
-            {content.subtitle}
+
+          {/* Sections */}
+          <div className="divide-y divide-dotted divide-[#1B4332]/25 border-y border-dotted border-[#1B4332]/25">
+            {content.sections.map((sec, idx) => (
+              <section key={idx} className="space-y-2 py-6">
+                <h2 className="type-h4">{sec.title}</h2>
+                <p className="text-sm leading-relaxed text-[#4A5C52] sm:text-base">{sec.text}</p>
+              </section>
+            ))}
+          </div>
+
+          <p className="text-sm text-[#5D6B64]">
+            {content.footer}{' '}
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="font-semibold text-[#1B4332] underline decoration-[#1B4332]/30 underline-offset-4 hover:decoration-[#1B4332]"
+            >
+              {SITE_CONFIG.email}
+            </a>
           </p>
-          <p className="text-text-muted max-w-2xl mx-auto text-base leading-relaxed">
-            {content.intro}
-          </p>
         </div>
-
-        {/* Content Cards */}
-        <div className="bg-white rounded-3xl border border-[#D4A96A]/35 shadow-xl p-8 sm:p-10 space-y-8">
-          {content.sections.map((sec, idx) => {
-            const Icon = sec.icon;
-            return (
-              <div key={idx} className="flex gap-4 items-start pb-6 border-b border-slate-100 last:border-0 last:pb-0">
-                <div className="w-10 h-10 rounded-xl bg-primary-green/10 flex items-center justify-center shrink-0 mt-1">
-                  <Icon className="h-5 w-5 text-primary-green" />
-                </div>
-                <div className="space-y-1.5">
-                  <h3 className="text-lg font-bold text-primary-dark">{sec.title}</h3>
-                  <p className="text-text-muted text-sm sm:text-base leading-relaxed">{sec.text}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Footer info */}
-        <div className="text-center text-xs text-text-muted">
-          <p>{content.footer} — <a href={`mailto:${SITE_CONFIG.email}`} className="text-primary-green font-semibold hover:underline">{SITE_CONFIG.email}</a></p>
-        </div>
-
       </div>
     </div>
   );

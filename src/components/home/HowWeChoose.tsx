@@ -82,22 +82,20 @@ export default function HowWeChoose() {
   ];
 
   return (
-    <section className="py-12 sm:py-16 lg:py-28 bg-[#FAF7F2] border-t border-[#D4A96A]/20 relative overflow-hidden">
+    <section className="section-y bg-[#FAF7F2] border-t border-dotted border-[#1B4332]/25 relative overflow-hidden">
       {/* Subtle Background Glow */}
-      <div className="absolute top-1/2 -left-20 w-96 h-96 rounded-full bg-[#2D6A4F]/5 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-[#D4A96A]/5 blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="container-site relative">
         {/* Section Header */}
-        <div className="max-w-3xl mb-10 sm:mb-16 space-y-4 text-left rtl:text-right">
+        <div className="max-w-3xl mb-10 sm:mb-16 space-y-4 text-start">
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-[#D4A96A]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D4A96A]">
+            <span className="eyebrow eyebrow-light">
               {isRtl ? 'معايير الاختيار والنزاهة الطبية' : 'Our Recommendation Standard'}
             </span>
           </div>
 
-          <h2 className="font-display font-normal tracking-[-0.03em] leading-[1.08] text-3xl sm:text-4xl lg:text-5xl text-[#1B4332]">
+          <h2 className="type-title">
             {isRtl
               ? 'كيف نختار ونرشح لك المستشفى المناسب؟'
               : 'How we choose and recommend your hospital.'}
@@ -118,14 +116,14 @@ export default function HowWeChoose() {
             return (
               <div
                 key={item.num}
-                className={`bg-white border border-[#D4A96A]/15 rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-[#2D6A4F]/35 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group text-left rtl:text-right ${
+                className={`bg-white border border-[#1B4332]/8 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-[#2D6A4F]/35 hover:-translate-y-1.5 transition-all duration-300 group text-start ${
                   isWide ? 'lg:col-span-1 md:col-span-1' : ''
                 }`}
               >
                 <div className="space-y-4">
                   {/* Top Bar: Number and Badge */}
                   <div className="flex items-center justify-between gap-3">
-                    <span className="w-8 h-8 rounded-full bg-[#FAF7F2] text-[#D4A96A] border border-[#D4A96A]/25 flex items-center justify-center text-xs font-bold font-display">
+                    <span className="w-8 h-8 rounded-full bg-[#FAF7F2] text-[#D4A96A] border border-[#1B4332]/8 flex items-center justify-center text-xs font-bold font-display">
                       {item.num}
                     </span>
                     <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#2D6A4F]/8 text-[#2D6A4F] border border-[#2D6A4F]/15">
@@ -138,7 +136,7 @@ export default function HowWeChoose() {
                     <Icon className="h-6 w-6" />
                   </div>
 
-                  <h3 className="text-xl font-display font-medium text-[#1B4332] tracking-tight">
+                  <h3 className="type-h4">
                     {isRtl ? item.titleAr : item.titleEn}
                   </h3>
 
@@ -151,14 +149,14 @@ export default function HowWeChoose() {
           })}
 
           {/* 6th Card: Ethics & Direct Billing Callout */}
-          <div className="bg-gradient-to-br from-[#1B4332] to-[#2D6A4F] text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-lg relative overflow-hidden text-left rtl:text-right">
+          <div className="bg-[#1B4332] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between  relative overflow-hidden text-start">
             <div className="space-y-4 relative z-10">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#D4A96A] uppercase tracking-wider">
+              <div className="eyebrow eyebrow-light">
                 <Lock className="h-4 w-4 text-[#D4A96A]" />
                 <span>{isRtl ? 'ميثاق الشفافية' : 'Our Transparency Charter'}</span>
               </div>
 
-              <h3 className="text-2xl font-display font-medium text-white tracking-tight">
+              <h3 className="type-h3 text-white">
                 {isRtl ? 'أنت تدفع للمستشفى مباشرة، لا لنا' : 'You pay the hospital directly, not us'}
               </h3>
 
@@ -181,7 +179,7 @@ export default function HowWeChoose() {
             <div className="pt-6 relative z-10">
               <Link
                 href="/hospitals"
-                className="inline-flex items-center gap-2 bg-[#FAF7F2] text-[#1B4332] hover:bg-white text-xs font-bold px-5 py-3 rounded-full transition-all duration-200 group shadow-sm"
+                className="inline-flex items-center gap-2 bg-[#FAF7F2] text-[#1B4332] hover:bg-white text-xs font-bold px-5 py-3 rounded-lg transition-all duration-200 group "
               >
                 <span>{isRtl ? 'استكشف شبكة المستشفيات المعتمدة' : 'Browse Accredited Hospitals'}</span>
                 <ArrowRight className={`h-3.5 w-3.5 transition-transform duration-200 ${isRtl ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
