@@ -11,7 +11,6 @@ import dynamic from 'next/dynamic';
 import '../globals.css';
 
 const DeferredLiveChatWidget = dynamic(() => import('@/components/chat/DeferredLiveChatWidget'));
-const MobileBottomNav = dynamic(() => import('@/components/layout/MobileBottomNav'));
 import { getMedicalOrganizationSchema, getLocalBusinessSchema } from '@/lib/schemas';
 import type { Viewport } from 'next';
 
@@ -149,7 +148,6 @@ export default async function LocaleLayout({ children, params }: Props) {
           </main>
           <Footer />
           <DeferredLiveChatWidget />
-          <MobileBottomNav />
         </NextIntlClientProvider>
       </body>
     </html>
