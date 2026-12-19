@@ -7,6 +7,8 @@ import TreatmentCostCarousel from '@/components/home/TreatmentCostCarousel';
 import HowItWorksStepper from '@/components/home/HowItWorksStepper';
 import HeroVideo from '@/components/home/HeroVideo';
 import ContactCta from '@/components/common/ContactCta';
+import { SITE_CONFIG } from '@/lib/config';
+import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
 import { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -70,21 +72,73 @@ export default async function HomePage({ params }: Props) {
         <HeroVideo />
 
         {/* Scrims: top for the transparent nav, sides + bottom for the copy */}
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#06120C]/65 via-[#06120C]/20 to-transparent sm:h-40" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#06120C]/70 via-[#06120C]/12 to-transparent sm:via-[#06120C]/15" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#06120C]/85 via-[#06120C]/25 to-transparent sm:h-2/3 sm:via-[#06120C]/30" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#06120C]/75 via-[#06120C]/28 to-transparent sm:h-44" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#06120C]/75 via-[#06120C]/18 to-transparent sm:via-[#06120C]/16" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#06120C]/90 via-[#06120C]/35 to-transparent sm:h-2/3 sm:via-[#06120C]/32" />
 
-        <div className="relative z-10 container-site pb-28 pt-32 sm:pb-16 sm:pt-36 lg:pb-20 lg:pt-40">
-          <div className="max-w-xl space-y-2.5 text-start sm:space-y-3">
-            <h1 className="type-hero text-white">
-              {isRtl ? 'العلاج في كيرلا.' : 'Treatment in Kerala.'}
-            </h1>
+        <div className="relative z-10 container-site pb-12 pt-32 sm:pb-14 sm:pt-36 lg:pb-16 lg:pt-40">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-lg space-y-3.5 text-start sm:space-y-4">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#E6C78A] sm:text-xs">
+                {isRtl
+                  ? 'مستشفيات JCI و NABH · أيورفيدا أصيلة'
+                  : 'JCI & NABH Hospitals · Authentic Ayurveda'}
+              </p>
 
-            <p className="lead max-w-lg text-white/85">
-              {isRtl
-                ? 'مستشفيات معتمدة من JCI و NABH، ومنسق يتحدث العربية، وفاتورة مباشرة من المستشفى.'
-                : 'JCI and NABH accredited hospitals, an Arabic-speaking coordinator, and direct hospital billing.'}
-            </p>
+              <h1 className="type-hero text-white">
+                {isRtl ? 'العلاج في كيرلا.' : 'Treatment in Kerala.'}
+              </h1>
+
+              <p className="lead max-w-md text-white/85">
+                {isRtl
+                  ? 'وفّر 60–80% في مستشفيات معتمدة مع منسق يتحدث العربية، وفاتورة مباشرة من المستشفى، وخطة مكتوبة خلال 24 ساعة.'
+                  : 'Save 60–80% at accredited hospitals with an Arabic-speaking coordinator, direct hospital billing, and a written plan in 24 hours.'}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1.5 sm:pt-2">
+                <Link
+                  href="/get-estimate"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FAF7F2] px-6 py-3 text-sm font-semibold text-[#1B4332] transition-all hover:bg-white hover:shadow-lg"
+                >
+                  <span>{isRtl ? 'احصل على تقدير مجاني' : 'Get Free Estimate'}</span>
+                  {isRtl ? (
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </Link>
+
+                <a
+                  href={`https://wa.me/${SITE_CONFIG.whatsappRaw}?text=${encodeURIComponent(
+                    isRtl
+                      ? 'مرحباً علاج في كيرلا، أود الاستفسار عن خطة العلاج والتكاليف.'
+                      : 'Hello TreatInKerala, I would like a treatment plan and cost estimate.'
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 bg-[#06120C]/25 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition-all hover:border-white/55 hover:bg-white/15"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                  <span>{isRtl ? 'واتساب المنسق' : 'WhatsApp'}</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="hidden lg:flex flex-col items-end gap-3 text-end text-xs text-white/70">
+              <div className="flex items-center gap-3 font-medium tracking-wide">
+                <span>{isRtl ? 'خطة خلال 24 ساعة' : '24h written plan'}</span>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <span>{isRtl ? 'فاتورة مباشرة' : 'Direct billing'}</span>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <span>EN / العربية</span>
+              </div>
+              <a
+                href="#handled-title"
+                className="text-[11px] uppercase tracking-[0.18em] text-white/55 transition-colors hover:text-white"
+              >
+                {isRtl ? 'مرر للاستكشاف ↓' : 'Scroll to explore ↓'}
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -47,7 +47,7 @@ export default function HeroVideo() {
   return (
     <video
       ref={ref}
-      className="absolute inset-0 h-full w-full object-cover"
+      className="absolute inset-0 h-full w-full object-cover object-[70%_center] md:object-center"
       autoPlay
       muted
       loop
