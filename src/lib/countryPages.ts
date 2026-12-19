@@ -110,8 +110,8 @@ export const COUNTRY_PAGES_DATA: Record<string, CountryPageData> = {
       {
         titleEn: 'Direct Hospital Pricing — Zero Middleman Markups',
         titleAr: 'دفع مباشر للمستشفى بدون عمولات وسيط',
-        descEn: 'All clinical bills are paid directly to JCI/NABH hospitals in Kerala. Our dedicated coordination and Arabic translation services are 100% complimentary for you.',
-        descAr: 'تدفع الفواتير الطبية للمستشفى مباشرة. خدمات الاستقبال والترجمة والتنسيق مجانية تماماً للمريض العُماني.',
+        descEn: 'All clinical bills are paid directly to JCI/NABH hospitals in Kerala against official invoices. Optional coordination and Arabic translation services are quoted clearly upfront.',
+        descAr: 'تدفع الفواتير الطبية للمستشفى مباشرة مقابل الفاتورة الرسمية، وتُحدَّد رسوم باقات الاستقبال والترجمة والتنسيق مسبقاً بوضوح.',
       },
       {
         titleEn: 'Short Flight & Effortless Airport Pickup',
@@ -160,7 +160,7 @@ export const COUNTRY_PAGES_DATA: Record<string, CountryPageData> = {
       titleAr: 'رعاية متكاملة للمرافقين والعائلات العُمانية',
       pointsEn: [
         'Furnished 2/3-bedroom serviced apartments within 5 minutes of partner hospitals',
-        'Complimentary dedicated Arabic-speaking guide for daily consultations and shopping',
+        'Dedicated Arabic-speaking coordinator option for daily consultations and local guidance',
         'Halal dining arrangements and home-style Arabic kitchen options',
         'Optional post-recovery backwater day trips to Wayanad and Bekal for family relaxation',
       ],
@@ -238,8 +238,8 @@ export const COUNTRY_PAGES_DATA: Record<string, CountryPageData> = {
       {
         titleEn: 'Transparent Pricing with Direct Hospital Checkout',
         titleAr: 'أسعار واضحة ودفع مباشر في كاونتر المستشفى',
-        descEn: 'You pay 100% of treatment bills directly to the hospital. TreatInKerala adds zero markups to your hospital invoice.',
-        descAr: 'تسديد كافة الرسوم الطبية يتم في المستشفى مباشرة بأسعارنا المؤسسية المخفضة مع مجانية خدمات التنسيق.',
+        descEn: 'You pay all treatment bills directly to the hospital against its official invoice. TreatInKerala adds no hidden markups to hospital bills; coordination fees are agreed upfront.',
+        descAr: 'تسديد كافة الرسوم الطبية يتم للمستشفى مباشرة مقابل الفاتورة الرسمية، وتُحدَّد رسوم باقات التنسيق مسبقاً وبوضوح.',
       },
     ],
     popularTreatments: [
@@ -741,7 +741,7 @@ export const COUNTRY_PAGES_DATA: Record<string, CountryPageData> = {
       pointsEn: [
         'Direct daily flights on Qatar Airways from Hamad International Airport (DOH) to Calicut and Kochi',
         'Dedicated Arabic-speaking executive coordinator assigned exclusively to your family',
-        'Direct hospital billing with 100% complimentary concierge and logistics coordination',
+        'Direct hospital billing with transparent upfront concierge package fees',
       ],
       pointsAr: [
         'رحلات يومية مباشرة عبر الخطوط القطرية من مطار حمد الدولي (DOH) إلى كيرلا',

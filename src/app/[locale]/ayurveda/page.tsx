@@ -359,7 +359,7 @@ export default async function AyurvedaPage({ params }: Props) {
                 href="/get-estimate"
                 className="btn-primary min-h-12 bg-white px-7 py-3.5 text-base text-[#1B4332] hover:bg-[#FAF7F2]"
               >
-                {isRtl ? 'احصل على تقدير مجاني' : 'Get a free estimate'}
+                {isRtl ? 'اطلب تقدير التكلفة' : 'Request an estimate'}
               </Link>
             </div>
           </div>

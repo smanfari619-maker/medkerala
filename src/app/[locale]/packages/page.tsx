@@ -1,7 +1,7 @@
 import React from 'react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
-import { ArrowRight, MessageCircle, Info, MapPin, Clock, HeartPulse } from 'lucide-react';
+import { ArrowRight, MessageCircle, Info } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/config';
 import PremiumImage from '@/components/ui/PremiumImage';
 import { buildPageMetadata } from '@/lib/seo';
@@ -34,7 +34,7 @@ export default async function PackagesPage({ params }: Props) {
   const essentialIncludes = [
     isRtl ? 'الاستقبال من المطار والحجز الفندقي' : 'Airport pickup and hotel booking',
     isRtl ? 'مواعيد المستشفى والأطباء' : 'Hospital appointments and doctor shortlist',
-    isRtl ? 'أسعار مؤسسية مخفضة (١٥-٢٠٪)' : 'Corporate hospital rates (15–20% off)',
+    isRtl ? 'فوترة مباشرة للمستشفى بدون زيادة مخفية' : 'Direct hospital billing with no hidden markup',
     isRtl ? 'منسق شخصي عبر واتساب' : 'Personal coordinator on WhatsApp',
   ];
 
@@ -156,125 +156,40 @@ export default async function PackagesPage({ params }: Props) {
 
         </div>
 
-        {/* HEALING TOURS SECTION */}
-        <section className="mb-24 pt-8 border-t border-dotted border-[#1B4332]/25">
-          <div className="mb-12 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1B4332]/8 text-[#1B4332] text-xs font-bold mb-2">
-              <span>{isRtl ? 'جولات الشفاء الطبيعي' : 'Guided Healing & Wellness Tours'}</span>
-            </div>
-            <h2 className="type-title">
-              {t('tourHeading')}
-            </h2>
-            <p className="text-text-muted leading-relaxed text-base sm:text-lg max-w-2xl">
-              {t('tourSubheading')}
-            </p>
-
-            {/* Guide Service Badge */}
-          </div>
-
-          {/* 3-column grid for 6 individual tours */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            {(['houseboat', 'munnar', 'kochi', 'thekkady', 'wayanad', 'varkala'] as const).map((key) => (
-              <div key={key} className="bg-white border border-[#1B4332]/8 rounded-2xl overflow-hidden shadow-2xs transition-all duration-300 flex flex-col group">
-                <div className="relative h-52 w-full overflow-hidden bg-slate-100">
-                  <PremiumImage
-                    src={`/images/tours_${key}.png`}
-                    alt={t(`tours.${key}.title`)}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute top-3 left-3 bg-white px-2.5 py-1 rounded-md text-[10px] font-bold text-[#1B4332] font-sans flex items-center gap-1 shadow-xs">
-                    <Clock className="h-3 w-3 text-[#1B4332]" />
-                    <span>{t(`tours.${key}.duration`)}</span>
-                  </div>
-                  {/* Price badge */}
-                  <div className="absolute bottom-3 right-3 bg-[#1B4332] text-white px-3 py-1.5 rounded-md text-xs font-bold font-sans ">
-                    {t(`tours.${key}.price`)}
-                  </div>
-                </div>
-
-                <div className="p-6 sm:p-6 flex flex-col flex-grow">
-                  <h3 className="type-h4 mb-2 group-hover:text-[#1B4332] transition-colors">
-                    {t(`tours.${key}.title`)}
-                  </h3>
-                  <div className="flex items-center gap-1.5 text-xs text-text-muted font-semibold mb-3">
-                    <MapPin className="h-3.5 w-3.5 text-[#D4A96A] shrink-0" />
-                    <span>{t(`tours.${key}.location`)}</span>
-                  </div>
-                  <p className="text-xs text-text-muted leading-relaxed font-sans flex-grow mb-4">
-                    {t(`tours.${key}.desc`)}
-                  </p>
-
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#1B4332] bg-emerald-50 px-3 py-2 rounded-lg border border-[#1B4332]/8 mb-4">
-                    <HeartPulse className="h-3.5 w-3.5 shrink-0 text-[#1B4332]" />
-                    <span>{t(`tours.${key}.benefit`)}</span>
-                  </div>
-
-                  <a
-                    href={`https://wa.me/${SITE_CONFIG.whatsappRaw}?text=${encodeURIComponent(isRtl ? `مرحباً، أود الاستفسار عن جولة: ${t(`tours.${key}.title`)}` : `Hello TreatInKerala, I would like to book or inquire about the "${t(`tours.${key}.title`)}" wellness tour.`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary w-full text-center py-2.5 px-4 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    {t('tourBookBtn')}
-                  </a>
-                </div>
+        {/* HEALING TOURS TEASER — links to dedicated /kerala-experience hub */}
+        <section className="mb-20 border-t border-dotted border-[#1B4332]/25 pt-12">
+          <div className="overflow-hidden rounded-2xl bg-[#1B4332] text-white">
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="relative min-h-[220px] lg:col-span-5">
+                <PremiumImage
+                  src="/images/tours_circuit.png"
+                  alt={isRtl ? 'جولات كيرلا المريحة' : 'Kerala guided recovery tours'}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
               </div>
-            ))}
-          </div>
-
-          {/* Flagship: Full Kerala Healing Circuit — Full Width Card */}
-          <div className="bg-[#1B4332] rounded-2xl overflow-hidden  relative group">
-            <div className="absolute inset-0 bg-[url('/images/tours_circuit.png')] bg-cover bg-center opacity-15 group-hover:opacity-20 transition-opacity duration-700" />
-            <div className="relative z-10 p-8 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-              <div className="space-y-5">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-white/80 font-semibold">
-                    {t('tours.circuit.duration')}
-                  </span>
-                </div>
-
-                <h3 className="type-h3 text-white">
-                  {t('tours.circuit.title')}
-                </h3>
-
-                <div className="flex items-center gap-2 text-white/80 text-sm font-semibold">
-                  <MapPin className="h-4 w-4 text-[#D4A96A] shrink-0" />
-                  <span>{t('tours.circuit.location')}</span>
-                </div>
-
-                <p className="text-slate-200 text-sm leading-relaxed font-sans max-w-lg">
-                  {t('tours.circuit.desc')}
+              <div className="flex flex-col justify-center space-y-4 p-8 sm:p-10 lg:col-span-7">
+                <span className="eyebrow eyebrow-light">
+                  {isRtl ? 'جولات وإقامات هادئة' : 'Guided tours & recovery stays'}
+                </span>
+                <h2 className="type-title text-white">
+                  {t('tourHeading')}
+                </h2>
+                <p className="max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+                  {isRtl
+                    ? 'استكشف ٧ جولات خاصة ومريحة منسقة عبر شركاء مرخصين في كيرلا: المياه الخلفية، مونار، كوتشين، تيكادي، واياناد، فاركالا، والجولة الشاملة. تُقدَّم بعرض مكتوب مخصص.'
+                    : 'Explore 7 private, gentle Kerala itineraries coordinated with licensed local partners: Alleppey backwaters, Munnar, Kochi, Thekkady, Wayanad, Varkala, and our 8-day circuit — quoted in a custom written proposal.'}
                 </p>
-
-                <div className="flex items-center gap-2 text-[#D4A96A] text-sm font-bold bg-white/10 px-4 py-2 rounded-xl border border-white/15 w-fit">
-                  <HeartPulse className="h-4 w-4 shrink-0" />
-                  {t('tours.circuit.benefit')}
+                <div className="pt-2">
+                  <Link
+                    href="/kerala-experience"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#1B4332] transition-colors hover:bg-[#FAF7F2]"
+                  >
+                    <span>{isRtl ? 'استكشف كل الجولات' : 'Explore all 7 Kerala tours'}</span>
+                    <ArrowRight className={`h-4 w-4 ${isRtl ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  </Link>
                 </div>
-              </div>
-
-              <div className="flex flex-col items-start lg:items-end gap-5">
-                {/* Price Block */}
-                <div className="bg-white/10 border border-white/20 rounded-2xl px-6 py-5 text-center lg:text-end">
-                  <p className="text-white/80 text-xs font-bold uppercase tracking-wider mb-1">
-                    {isRtl ? 'السعر يبدأ من' : 'Starting from'}
-                  </p>
-                  <p className="text-4xl font-bold text-[#D4A96A] font-display">$890</p>
-                  <p className="text-white/80 text-xs font-sans mt-1">
-                    {isRtl ? 'للشخص، يشمل كل شيء' : 'per person, all-inclusive'}
-                  </p>
-                </div>
-
-                <a
-                  href={`https://wa.me/${SITE_CONFIG.whatsappRaw}?text=${encodeURIComponent(isRtl ? `مرحباً علاج في كيرلا، أود الاستفسار عن باقة رحلة كيرلا العلاجية الشاملة (8 أيام - تبدأ من 890$)` : `Hello TreatInKerala, I'm interested in the Full Kerala Healing Circuit package (8 Days, from $890/person). Please share details.`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full lg:w-auto bg-[#D4A96A] hover:bg-[#c49a5e] text-[#111827] font-bold px-8 py-3.5 rounded-lg text-base flex items-center justify-center gap-2 transition-all duration-200  min-h-[48px] cursor-pointer"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  {isRtl ? 'احجز الرحلة الكاملة' : 'Book the Full Circuit'}
-                </a>
               </div>
             </div>
           </div>
@@ -297,7 +212,7 @@ export default async function PackagesPage({ params }: Props) {
                 <p>
                   {isRtl 
                     ? 'من الناحية العملية، يعتمد السعر النهائي على نوع زراعة المفاصل أو عدد دعامات القسطرة، فئة الغرفة بالمستشفى، وتاريخك المرضي ومضاعفاته إن وجدت. عندما تطلب تقدير التكلفة لدينا، نحصل لك على عروض أسعار رسمية دقيقة من أفضل الاستشاريين حتى لا تواجه أي مفاجآت أو زيادة في الفاتورة عند وصولك.'
-                    : 'In practice, procedure rates change based on implant materials, duration of ICU stay, pre-existing conditions, and hospital room category selection. By organizing your treatment directly through our partner channels, you secure special corporate rates while keeping pricing 100% transparent and reliable.'}
+                    : 'In practice, procedure rates change based on implant materials, duration of ICU stay, pre-existing conditions, and hospital room category selection. You pay the hospital directly against its official itemised invoice, while coordination and concierge fees are quoted clearly upfront.'}
                 </p>
               </div>
 

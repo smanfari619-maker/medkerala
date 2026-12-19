@@ -24,7 +24,8 @@ import {
 } from 'lucide-react';
 import { Metadata } from 'next';
 import { getMedicalProcedureSchema, getBreadcrumbSchema, getFAQSchema, getMedicalWebPageSchema } from '@/lib/schemas';
-import { seoTitle, seoDescription } from '@/lib/seo';
+import { buildPageMetadata } from '@/lib/seo';
+import { PRICING_DISCLAIMER } from '@/lib/pricing';
 import MedicalReviewerBadge from '@/components/trust/MedicalReviewerBadge';
 import ClinicalQualityMetrics from '@/components/trust/ClinicalQualityMetrics';
 
@@ -46,53 +47,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `${treatment.name} in Kerala — Cost from ${minCost} | JCI Accredited Hospitals`;
 
   const description = isAr
-    ? `احصل على ${treatment.nameAr} في أفضل مستشفيات كيرلا الحاصلة على اعتمادات JCI وNABH. وفر 60-80% مقارنة بالإمارات وأمريكا. تنسيق مجاني، مترجم عربي، واستقبال من المطار.`
-    : `World-class ${treatment.name.toLowerCase()} in Kerala at JCI & NABH accredited hospitals. Save 60–80% vs UAE, UK, or USA. Includes free medical visa assistance, airport pickup, and dedicated liaison.`;
+    ? `احصل على ${treatment.nameAr} في أفضل مستشفيات كيرلا الحاصلة على اعتمادات JCI وNABH. وفر 60-80% مقارنة بالإمارات وأمريكا. فوترة مباشرة للمستشفى وتنسيق واضح مسبقاً.`
+    : `World-class ${treatment.name.toLowerCase()} in Kerala at JCI & NABH accredited hospitals. Save 60–80% vs UAE, UK, or USA. Direct hospital billing with transparent coordination packages.`;
 
   // A few Arabic Ayurvedic names run past 60 characters on their own, so they
   // get a hand-written meta title instead of an ellipsis.
   const metaTitleOverrides: Record<string, string> = {
     'alopecia-scalp-ayurveda': 'علاج الثعلبة البقعية بالأيورفيدا في كيرلا',
   };
-  const metaTitle = isAr && metaTitleOverrides[slug] ? metaTitleOverrides[slug] : seoTitle(title);
+  const useOverride = isAr && Boolean(metaTitleOverrides[slug]);
 
-  return {
-    title: metaTitle,
-    description: seoDescription(description),
+  return buildPageMetadata({
+    locale,
+    path: `/treatments/${slug}`,
+    title: useOverride ? metaTitleOverrides[slug] : title,
+    exactTitle: useOverride,
+    description,
+    type: 'article',
     keywords: isAr
       ? [treatment.nameAr, 'علاج في كيرلا', 'تكلفة العلاج في الهند', 'مستشفيات كيرلا المعتمدة', 'سياحة علاجية من الإمارات', 'سياحة علاجية من عمان']
       : [treatment.name, 'Kerala medical tourism', 'cost of surgery in India', 'JCI hospitals Kerala', 'medical travel UAE to India', 'Oman to Kerala hospital'],
-    alternates: {
-      canonical: isAr ? `/ar/treatments/${slug}` : `/en/treatments/${slug}`,
-      languages: {
-        en: `/en/treatments/${slug}`,
-        ar: `/ar/treatments/${slug}`,
-        'x-default': `/en/treatments/${slug}`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: `https://www.treatinkerala.com/${locale}/treatments/${slug}`,
-      siteName: isAr ? 'علاج في كيرلا' : 'TreatInKerala',
-      locale: isAr ? 'ar_SA' : 'en_US',
-      type: 'article',
-      images: [
-        {
-          url: 'https://www.treatinkerala.com/images/caring_doctor_patient_hero.png',
-          width: 1024,
-          height: 1024,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: ['https://www.treatinkerala.com/images/caring_doctor_patient_hero.png'],
-    },
-  };
+  });
 }
 
 export function generateStaticParams() {
@@ -189,7 +164,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
     title,
     description: isRtl ? treatment.overviewAr : treatment.overview,
     slug: `treatments/${slug}`,
-    speakableSelectors: ['h1', '.treatment-overview', '.cost-summary'],
+    speakableSelectors: ['h1', '.quick-answer', '.treatment-overview', '.cost-summary'],
   });
   const faqSchema = getFAQSchema(
     treatment.faqs.map(faq => ({
@@ -262,6 +237,20 @@ export default async function TreatmentDetailPage({ params }: Props) {
                 </p>
               </div>
 
+              {/* AEO Quick Answer Summary */}
+              {treatment.costTable && (
+                <div className="quick-answer rounded-2xl border border-[#1B4332]/12 bg-white p-5 text-sm leading-relaxed text-[#2C3E35] shadow-2xs">
+                  <span className="eyebrow mb-1.5 block">
+                    {isRtl ? 'ملخص سريع' : 'Quick Answer'}
+                  </span>
+                  <p>
+                    {isRtl
+                      ? `${title} في ${isAyurveda ? 'مراكز الأيورفيدا المصنفة بالورقة الخضراء وNABH' : 'المستشفيات المعتمدة من JCI وNABH'} في كيرلا يبدأ عادةً من $${treatment.costTable.keralaMin.toLocaleString()} إلى $${treatment.costTable.keralaMax.toLocaleString()} دولار، مع مدة إقامة نموذجية (${snapshot.stayAr}). تدفع للمستشفى مباشرة مقابل فاتورته الرسمية، وتُحدَّد رسوم باقات التنسيق والكونسيرج بوضوح قبل السفر.`
+                      : `${title} in Kerala at ${isAyurveda ? 'NABH & Green Leaf certified Ayurveda centres' : 'JCI & NABH accredited partner hospitals'} typically ranges from $${treatment.costTable.keralaMin.toLocaleString()} to $${treatment.costTable.keralaMax.toLocaleString()} USD, with a typical stay of ${snapshot.stayEn}. You pay the hospital directly against its official invoice; optional concierge coordination fees are quoted upfront before travel.`}
+                  </p>
+                </div>
+              )}
+
               {/* Editorial & safety standards */}
               <div>
                 <MedicalReviewerBadge locale={locale} />
@@ -308,14 +297,17 @@ export default async function TreatmentDetailPage({ params }: Props) {
                 {/* Cost Header */}
                 <div className="border-b border-dotted border-[#1B4332]/25 pb-5">
                   <span className="eyebrow mb-1">
-                    {isRtl ? 'تقدير البرنامج الشامل في كيرلا' : 'Kerala All-Inclusive Estimate'}
+                    {isRtl ? 'نطاق استرشادي بالمستشفى' : 'Indicative Kerala Hospital Range'}
                   </span>
                   <div className="flex items-baseline gap-2">
                     <span className="text-3xl sm:text-4xl font-bold text-[#1B4332] font-display">
                       {formatCost(treatment.costTable.keralaMin)} – {formatCost(treatment.costTable.keralaMax)}
                     </span>
                   </div>
-                  <p className="mt-4 flex items-center gap-1.5 border-t border-dotted border-[#1B4332]/25 pt-3 text-xs font-medium text-[#3D4A43] sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-[#5D6B64]">
+                    {isRtl ? PRICING_DISCLAIMER.ar : PRICING_DISCLAIMER.en}
+                  </p>
+                  <p className="mt-3 flex items-center gap-1.5 border-t border-dotted border-[#1B4332]/25 pt-3 text-xs font-medium text-[#3D4A43] sm:text-sm">
                     <Check className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                     <span>
                       {isRtl
@@ -344,7 +336,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
                   <div className="flex items-center justify-between pt-2 border-t border-slate-50">
                     <span className="text-text-muted text-xs">{isRtl ? 'المساعدة اللوجستية' : 'Patient Logistics'}</span>
                     <span className="font-semibold text-[#1B4332] text-xs sm:text-sm">
-                      {isRtl ? 'استقبال مطار + مترجم مجاناً' : 'Free Airport Pickup & Liaison'}
+                      {isRtl ? 'باقات استقبال ومترجم واضحة' : 'Airport Pickup & Liaison Packages'}
                     </span>
                   </div>
                 </div>
@@ -372,8 +364,8 @@ export default async function TreatmentDetailPage({ params }: Props) {
 
                 {/* Trust Guarantee Reassurance */}
                 <div className="pt-3 border-t border-dotted border-[#1B4332]/25 text-center text-[11px] text-text-muted space-y-1">
-                  <p>{isRtl ? 'فواتير رسمية مباشرة للمستشفى بدون عمولات وساطة' : 'Official direct hospital billing with 0% markup'}</p>
-                  <p>{isRtl ? 'حماية تامة لسرية البيانات الطبية والتقارير' : '100% confidential clinical advisory & review'}</p>
+                  <p>{isRtl ? 'فواتير رسمية مباشرة للمستشفى بدون زيادات مخفية' : 'Official direct hospital billing with no hidden markup'}</p>
+                  <p>{isRtl ? 'إرسال آمن ومشاركة التقارير فقط مع المستشفيات المختارة' : 'Encrypted enquiry; shared only with selected hospitals'}</p>
                 </div>
 
               </div>
@@ -490,7 +482,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-[#1B4332] shrink-0" />
-                    <span>{isRtl ? 'استقبال وتوديع المطار مجاناً' : 'Free Airport Transfers & Liaison'}</span>
+                    <span>{isRtl ? 'خيارات استقبال المطار والمترجم (ضمن الباقة)' : 'Airport Transfers & Liaison Options'}</span>
                   </div>
                 </div>
               </div>
@@ -548,7 +540,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
         <div className="container-site">
           <div className="mx-auto max-w-3xl text-center space-y-5">
             <span className="eyebrow eyebrow-light">
-              {locale === 'ar' ? 'استشارة مجانية وسرية' : 'Free & Confidential Evaluation'}
+              {locale === 'ar' ? 'تقدير خطة علاجية وتكلفة' : 'Written Hospital Estimate'}
             </span>
             <h2 className="type-title text-white max-w-2xl mx-auto">
               {locale === 'ar' 
@@ -557,8 +549,8 @@ export default async function TreatmentDetailPage({ params }: Props) {
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
               {locale === 'ar'
-                ? 'شاركنا تقاريرك الطبية أو أهدافك الصحية. سيقوم أطباؤنا الاستشاريون بمراجعتها وإعداد خطة علاجية مخصصة وعرض تكلفة شامل خلال 48 ساعة.'
-                : 'Share your condition details or medical reports. Our clinical advisory team will coordinate directly with senior specialists to deliver an itemized quotation within 48 hours.'}
+                ? 'شاركنا تقاريرك الطبية أو أهدافك الصحية. ينسق فريقنا مع الاستشاريين في المستشفيات الشريكة لإعداد خطة علاجية وتقدير تكلفة مفصل.'
+                : 'Share your condition details or medical reports. Our coordination team works with specialists at partner hospitals to arrange an itemized hospital quotation.'}
             </p>
             <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <Link

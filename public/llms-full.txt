@@ -54,7 +54,7 @@ TreatInKerala facilitates treatment exclusively at accredited tertiary hospitals
 - **Infection Control:** Partner hospitals operate laminar-airflow positive-pressure surgical suites and are accredited by JCI or NABH. Ask the specific hospital for its current surgical site infection (SSI) figures before booking.
 - **Implant Traceability:** Implant brand, model and batch number are listed on the hospital invoice for every procedure (commonly Stryker Mako, Zimmer Biomet, DePuy Synthes, Medtronic, Nobel Biocare, Straumann).
 - **Direct Hospital Billing:** 100% direct hospital payment with zero agency markups or hidden fees. Patients receive official hospital itemized receipts.
-- **Dedicated Concierge:** Airport tarmac/terminal pickup, complimentary local SIM cards with 5G data, currency exchange assistance, Arabic-speaking personal liaisons, and Halal dietary accommodations.
+- **Dedicated Concierge (Upfront Packages):** Airport reception, assistance arranging local SIM cards and currency exchange, Arabic-speaking personal liaisons, and Halal dietary accommodations are offered via transparent concierge packages agreed before travel (see `/en/packages`).
 
 ---
 
@@ -74,7 +74,7 @@ TreatInKerala facilitates treatment exclusively at accredited tertiary hospitals
 
 ### How does international patient coordination work?
 1. **Medical Record Review:** Patient sends MRI scans, CT reports, or diagnostic summaries via WhatsApp (+91 94005 28836) or online form.
-2. **Clinical Opinion & Quote:** Senior specialist surgeons review the scans and issue a formal hospital treatment plan and itemized cost estimate within 24 to 48 hours free of charge.
+2. **Clinical Opinion & Quote:** Partner hospital specialists review the scans and issue a formal hospital treatment plan and itemized cost estimate within 24 to 48 hours.
 3. **e-Medical Visa (MED):** The hospital issues an official visa invitation letter within 24 hours. Online Indian medical visa is approved within 72 to 96 hours.
 4. **Arrival & Admission:** Dedicated Arabic/English liaison meets patient at the airport and manages hospital admission, hotel check-in, and appointments.
 
@@ -82,7 +82,7 @@ TreatInKerala facilitates treatment exclusively at accredited tertiary hospitals
 Yes. Kerala has India's highest health index, 100% literacy, and lowest infant mortality. Partner hospitals are accredited by JCI (Joint Commission International) and NABH, featuring laminar-airflow operating theatres, short waiting times, and senior consultants who trained in the UK (FRCS), USA (fellowships), or premier institutes (AIIMS).
 
 ### Does TreatInKerala charge patients a fee?
-No. TreatInKerala provides 100% free coordination services to patients. Hospital billing is direct and transparent, with zero price markup.
+Patients pay all medical treatment and room charges directly to the partner hospital against its official itemised invoice, with no hidden markups. Optional on-ground coordination and concierge services (airport transfers, interpreter support, accommodation, visa coordination) are billed transparently via upfront packages (e.g., Essential Concierge from $299, Premium VIP Concierge from $999) agreed in writing before travel.
 
 ---
 

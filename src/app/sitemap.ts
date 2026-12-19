@@ -2,13 +2,14 @@ import { MetadataRoute } from 'next';
 import { TREATMENTS, BLOG_POSTS } from '@/lib/data';
 import { COUNTRY_PAGES_DATA } from '@/lib/countryPages';
 import { getAllRegionalHubSlugs } from '@/lib/regionalHubs';
+import { getAllTourSlugs } from '@/lib/tours';
 
 const BASE_URL = 'https://www.treatinkerala.com';
 const LOCALES = ['en', 'ar'] as const;
 
 // Last content update for pages that do not carry their own date. Bump this when
 // site copy changes; blog posts use their own publication date below.
-const SITE_CONTENT_UPDATED = new Date('2026-12-15');
+const SITE_CONTENT_UPDATED = new Date('2026-12-19');
 
 const DISPLAY_MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -106,6 +107,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     addLocalized(`/hospitals/${city}`, {
       changeFrequency: 'weekly',
       priority: 0.85,
+      lastModified: SITE_CONTENT_UPDATED,
+    });
+  });
+
+  getAllTourSlugs().forEach((slug) => {
+    addLocalized(`/kerala-experience/${slug}`, {
+      changeFrequency: 'monthly',
+      priority: 0.75,
       lastModified: SITE_CONTENT_UPDATED,
     });
   });

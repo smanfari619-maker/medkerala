@@ -29,7 +29,7 @@ export default function ContactCta({
 }: Props) {
   const isRtl = locale === 'ar';
   const waHref = `https://wa.me/${SITE_CONFIG.whatsappRaw}?text=${encodeURIComponent(waMessage)}`;
-  const formLabel = estimateLabel ?? (isRtl ? 'اطلب تقديراً مجانياً' : 'Get a free estimate');
+  const formLabel = estimateLabel ?? (isRtl ? 'اطلب تقدير التكلفة' : 'Request an estimate');
   const waText = waLabel ?? (isRtl ? 'واتساب' : 'WhatsApp');
 
   const formClass =

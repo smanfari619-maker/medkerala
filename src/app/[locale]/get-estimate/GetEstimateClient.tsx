@@ -3,11 +3,12 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useLocale } from 'next-intl';
 import { SITE_CONFIG } from '@/lib/config';
+import { INDICATIVE_PRICING, PRICING_DISCLAIMER } from '@/lib/pricing';
 import { submitEnquiry } from '@/app/actions/enquiry';
 import {
   User, Stethoscope, DollarSign, CheckCircle, MessageCircle, ChevronRight, ChevronLeft,
   AlertCircle, Mail, ShieldCheck, HeartPulse, Activity, Sparkles, Baby, Sprout, Brain,
-  Shield, PlusCircle, Eye, ChevronDown, Search, Globe, Clock, Zap, CheckCircle2, FileText, Lock
+  Shield, PlusCircle, Eye, ChevronDown, Search, Globe, Clock, Zap, CheckCircle2, FileText, Lock, Check, Minus, Plus
 } from 'lucide-react';
 
 // ============================================================
@@ -28,16 +29,16 @@ interface AddonService {
 }
 
 const TREATMENT_COSTS: Record<string, { min: number; max: number; suggestedDays: number }> = {
-  Cardiac:          { min: 6000,  max: 10000, suggestedDays: 21 },
-  Orthopaedics:     { min: 4500,  max: 8000,  suggestedDays: 18 },
-  Dental:           { min: 500,   max: 4500,  suggestedDays: 7  },
-  Ayurveda:         { min: 1500,  max: 3500,  suggestedDays: 21 },
-  Fertility:        { min: 2500,  max: 5500,  suggestedDays: 20 },
-  Neurology:        { min: 6500,  max: 18000, suggestedDays: 14 },
-  Oncology:         { min: 8000,  max: 35000, suggestedDays: 30 },
-  Gastroenterology: { min: 25000, max: 55000, suggestedDays: 21 },
-  Ophthalmology:    { min: 800,   max: 3500,  suggestedDays: 7  },
-  Other:            { min: 1000,  max: 8000,  suggestedDays: 14 },
+  Cardiac:          { min: INDICATIVE_PRICING.cardiac.keralaMin,          max: INDICATIVE_PRICING.cardiac.keralaMax,          suggestedDays: INDICATIVE_PRICING.cardiac.suggestedDays },
+  Orthopaedics:     { min: INDICATIVE_PRICING.orthopaedics.keralaMin,     max: INDICATIVE_PRICING.orthopaedics.keralaMax,     suggestedDays: INDICATIVE_PRICING.orthopaedics.suggestedDays },
+  Dental:           { min: INDICATIVE_PRICING.dental.keralaMin,           max: INDICATIVE_PRICING.dental.keralaMax,           suggestedDays: INDICATIVE_PRICING.dental.suggestedDays },
+  Ayurveda:         { min: INDICATIVE_PRICING.ayurveda.keralaMin,         max: INDICATIVE_PRICING.ayurveda.keralaMax,         suggestedDays: INDICATIVE_PRICING.ayurveda.suggestedDays },
+  Fertility:        { min: INDICATIVE_PRICING.fertility.keralaMin,        max: INDICATIVE_PRICING.fertility.keralaMax,        suggestedDays: INDICATIVE_PRICING.fertility.suggestedDays },
+  Neurology:        { min: INDICATIVE_PRICING.neurosurgery.keralaMin,     max: INDICATIVE_PRICING.neurosurgery.keralaMax,     suggestedDays: INDICATIVE_PRICING.neurosurgery.suggestedDays },
+  Oncology:         { min: INDICATIVE_PRICING.oncology.keralaMin,         max: INDICATIVE_PRICING.oncology.keralaMax,         suggestedDays: INDICATIVE_PRICING.oncology.suggestedDays },
+  Gastroenterology: { min: INDICATIVE_PRICING.gastroenterology.keralaMin, max: INDICATIVE_PRICING.gastroenterology.keralaMax, suggestedDays: INDICATIVE_PRICING.gastroenterology.suggestedDays },
+  Ophthalmology:    { min: INDICATIVE_PRICING.ophthalmology.keralaMin,    max: INDICATIVE_PRICING.ophthalmology.keralaMax,    suggestedDays: INDICATIVE_PRICING.ophthalmology.suggestedDays },
+  Other:            { min: INDICATIVE_PRICING.other.keralaMin,            max: INDICATIVE_PRICING.other.keralaMax,            suggestedDays: INDICATIVE_PRICING.other.suggestedDays },
 };
 
 const SPECIALITIES = [
@@ -48,18 +49,18 @@ const SPECIALITIES = [
   { id: 'Ayurveda',         labelEn: 'Ayurveda / Wellness',      labelAr: 'الأيورفيدا',          icon: Sprout },
   { id: 'Neurology',        labelEn: 'Neurology',                labelAr: 'الأعصاب',             icon: Brain },
   { id: 'Oncology',         labelEn: 'Oncology / Cancer',        labelAr: 'الأورام والسرطان',    icon: Shield },
-  { id: 'Gastroenterology', labelEn: 'Gastroenterology & Liver', labelAr: 'الجهاز الهضمي والكبد', icon: Stethoscope },
+  { id: 'Gastroenterology', labelEn: 'Liver Transplant & Hepatobiliary', labelAr: 'زراعة الكبد والقنوات المرارية', icon: Stethoscope },
   { id: 'Ophthalmology',    labelEn: 'Ophthalmology / Eye',      labelAr: 'العيون والليزك',       icon: Eye },
   { id: 'Other',            labelEn: 'Other Speciality',         labelAr: 'تخصص آخر',            icon: PlusCircle },
 ];
 
 const ADDON_SERVICES: AddonService[] = [
-  { id: 'pickup',     labelEn: 'Airport Pickup & Dropoff',         labelAr: 'الاستقبال والإرجاع من المطار',     priceNoteEn: 'INCLUDED FREE', priceNoteAr: 'مشمول مجاناً',  costPerDay: 0,  costFixed: 0,   isIncluded: true  },
-  { id: 'translator', labelEn: 'Arabic Medical Translator',         labelAr: 'مترجم طبي للغة العربية',          priceNoteEn: 'INCLUDED FREE', priceNoteAr: 'مشمول مجاناً',  costPerDay: 0,  costFixed: 0,   isIncluded: true  },
-  { id: 'visa',       labelEn: 'Hospital Visa Invitation Letter',   labelAr: 'خطاب دعوة التأشيرة',             priceNoteEn: 'INCLUDED FREE', priceNoteAr: 'مشمول مجاناً',  costPerDay: 0,  costFixed: 0,   isIncluded: true  },
-  { id: 'sim',        labelEn: 'Local Indian SIM Card on Arrival',  labelAr: 'شريحة اتصال هندية عند الوصول',   priceNoteEn: 'INCLUDED FREE', priceNoteAr: 'مشمول مجاناً',  costPerDay: 0,  costFixed: 0,   isIncluded: true  },
+  { id: 'pickup',     labelEn: 'Airport Pickup & Dropoff',         labelAr: 'الاستقبال والإرجاع من المطار',     priceNoteEn: 'Quoted in package', priceNoteAr: 'ضمن الباقة',  costPerDay: 0,  costFixed: 0,   isIncluded: true  },
+  { id: 'translator', labelEn: 'Arabic Medical Translator',         labelAr: 'مترجم طبي للغة العربية',          priceNoteEn: 'Quoted in package', priceNoteAr: 'ضمن الباقة',  costPerDay: 0,  costFixed: 0,   isIncluded: true  },
+  { id: 'visa',       labelEn: 'Hospital Visa Invitation Letter',   labelAr: 'خطاب دعوة التأشيرة',             priceNoteEn: 'Quoted in package', priceNoteAr: 'ضمن الباقة',  costPerDay: 0,  costFixed: 0,   isIncluded: true  },
+  { id: 'sim',        labelEn: 'Local Indian SIM Card on Arrival',  labelAr: 'شريحة اتصال هندية عند الوصول',   priceNoteEn: 'Quoted in package', priceNoteAr: 'ضمن الباقة',  costPerDay: 0,  costFixed: 0,   isIncluded: true  },
   { id: 'meals',      labelEn: 'Daily Meal Arrangement',            labelAr: 'ترتيب الوجبات اليومية',           priceNoteEn: 'from ~$20/day', priceNoteAr: 'من ~٢٠ دولار/يوم', costPerDay: 20, costFixed: 0,   isIncluded: false },
-  { id: 'tour',       labelEn: 'Kerala Sightseeing Tour (1 Day)',   labelAr: 'جولة سياحية في كيرلا (يوم كامل)', priceNoteEn: 'from ~$250 base', priceNoteAr: 'من ~٢٠ دولار/يوم', costPerDay: 0,  costFixed: 250, isIncluded: false },
+  { id: 'tour',       labelEn: 'Kerala Sightseeing Tour (1 Day)',   labelAr: 'جولة سياحية في كيرلا (يوم كامل)', priceNoteEn: 'from ~$250 base', priceNoteAr: 'تبدأ من ~٢٥٠ دولار', costPerDay: 0,  costFixed: 250, isIncluded: false },
   { id: 'companion',  labelEn: 'Companion Support Program',         labelAr: 'برنامج رعاية المرافق',            priceNoteEn: '~$50/day',      priceNoteAr: '~٥٠ دولار/يوم', costPerDay: 50, costFixed: 0,   isIncluded: false },
 ];
 
@@ -433,7 +434,7 @@ export default function GetEstimatePage() {
                     {isRtl ? 'المستندات التي يفضل تجهيزها أثناء الانتظار' : 'Documents to Prepare While You Wait'}
                   </h3>
                   <p className="text-xs text-text-muted">
-                    {isRtl ? 'إرسال هذه التقارير يساعد كبار الجراحين على إعطاء تشخيص فوري دقيق' : 'Having these ready helps our surgeons give you an immediate, accurate assessment'}
+                    {isRtl ? 'مشاركة هذه التقارير تساعد أطباء المستشفيات الشريكة على تقديم تقييم أولي دقيق' : 'Having these ready helps partner hospital specialists give an accurate assessment'}
                   </p>
                 </div>
               </div>
@@ -470,7 +471,7 @@ export default function GetEstimatePage() {
               <div className="pt-2 flex items-center justify-between border-t border-dotted border-[#1B4332]/25 flex-wrap gap-4 text-xs text-text-muted">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-[#2D6A4F]" />
-                  <span>{isRtl ? 'بياناتك الطبية مشفرة ومحمية بسرية تامة' : 'Your medical data is 100% confidential and secure'}</span>
+                  <span>{isRtl ? 'تُشارك بياناتك الطبية فقط مع المستشفيات الشريكة التي تختارها' : 'Your medical details are encrypted and shared only with selected partner hospitals'}</span>
                 </span>
 
                 <button
@@ -512,61 +513,93 @@ export default function GetEstimatePage() {
             </p>
           </div>
 
-          {/* Steps */}
-          <ol className="mb-8 flex items-center gap-6 border-b border-dotted border-[#1B4332]/25 pb-3 text-sm">
-            {STEPS.map((s) => (
-              <li
-                key={s.num}
-                className={`flex items-center gap-2 ${
-                  s.num === step ? 'font-semibold text-[#1B4332]' : 'text-[#5D6B64]'
-                }`}
-              >
-                <span className="font-display tabular-nums">
-                  {String(s.num).padStart(2, '0')}
+          {/* Clear Step Progress */}
+          <div className="mb-8 space-y-3">
+            <div className="flex items-center justify-between gap-4 text-sm">
+              <span className="font-semibold text-[#1B4332]">
+                {isRtl ? `الخطوة ${step} من ${TOTAL_STEPS}` : `Step ${step} of ${TOTAL_STEPS}`}
+                <span className="ms-2 font-normal text-[#4A5C52]">
+                  — {isRtl ? (step === 1 ? 'احتياجاتك الطبية' : 'بيانات التواصل والتقدير') : (step === 1 ? 'Your needs' : 'Contact & estimate')}
                 </span>
-                <span>{isRtl ? s.titleAr : s.titleEn}</span>
-              </li>
-            ))}
-          </ol>
+              </span>
+              <span className="text-xs font-medium text-[#5D6B64]">
+                {isRtl ? 'يستغرق دقيقة واحدة' : 'Takes ~1 minute'}
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2" aria-hidden="true">
+              <div className={`h-1.5 rounded-full transition-colors ${step >= 1 ? 'bg-[#1B4332]' : 'bg-[#1B4332]/15'}`} />
+              <div className={`h-1.5 rounded-full transition-colors ${step >= 2 ? 'bg-[#1B4332]' : 'bg-[#1B4332]/15'}`} />
+            </div>
+          </div>
+
+          {/* Friendly WhatsApp Shortcut */}
+          <div className="mb-8 flex flex-col gap-3 rounded-xl border border-[#1B4332]/15 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm leading-relaxed text-[#3D4A43]">
+              {isRtl
+                ? 'تفضل عدم تعبئة النموذج؟ راسلنا عبر واتساب وسنساعدك خطوة بخطوة.'
+                : 'Prefer not to fill a form? Message us on WhatsApp and we will guide you step by step.'}
+            </p>
+            <a
+              href={`https://wa.me/${SITE_CONFIG.whatsappRaw}?text=${encodeURIComponent(isRtl ? 'مرحباً علاج في كيرلا، أحتاج مساعدة في طلب تقدير التكلفة.' : 'Hello TreatInKerala, I would like help getting a treatment cost estimate.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#1B4332]/25 bg-[#FAF7F2] px-4 py-2 text-sm font-semibold text-[#1B4332] transition-colors hover:bg-[#1B4332] hover:text-white"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>{isRtl ? 'واتساب' : 'Ask on WhatsApp'}</span>
+            </a>
+          </div>
 
           {/* Main Form Card */}
           <div dir={isRtl ? 'rtl' : 'ltr'}>
 
             {/* ── STEP 1 ── */}
             {step === 1 && (
-              <div className="space-y-8">
+              <div className="space-y-9">
 
                 {/* Step header */}
-                <div className="space-y-2 border-b border-dotted border-[#1B4332]/25 pb-5">
+                <div className="space-y-1.5 border-b border-[#1B4332]/15 pb-5">
                   <h2 className="type-h3">
                     {isRtl ? 'حالتك الطبية وتفضيلاتك.' : 'Medical needs.'}
                   </h2>
-                  <p className="text-sm leading-relaxed text-[#5D6B64]">
+                  <p className="text-[15px] leading-relaxed text-[#3D4A43]">
                     {isRtl
-                      ? 'حدد التخصص وتفاصيل الإقامة لبدء حساب التكلفة.'
-                      : 'Select your speciality and stay details to begin the estimate.'}
+                      ? 'اضغط على الخيارات المناسبة لك لبدء حساب التكلفة التقديرية.'
+                      : 'Tap the options that match your care. You can change any choice anytime.'}
                   </p>
                 </div>
 
                 {/* Speciality */}
                 <div className="space-y-3">
-                  <SectionLabel required>{isRtl ? 'التخصص الطبي' : 'Medical speciality'}</SectionLabel>
-                  <div className="grid grid-cols-2 border-s border-t border-dotted border-[#1B4332]/25 sm:grid-cols-3 lg:grid-cols-5">
+                  <SectionLabel required>{isRtl ? 'التخصص الطبي (اختر واحداً)' : 'Medical speciality (choose one)'}</SectionLabel>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                     {SPECIALITIES.map(sp => {
                       const active = data.speciality === sp.id;
+                      const Icon = sp.icon;
                       return (
                         <button
                           key={sp.id}
                           type="button"
                           onClick={() => updateData({ speciality: sp.id })}
                           aria-pressed={active}
-                          className={`border-e border-b border-dotted border-[#1B4332]/25 p-4 text-start text-sm leading-snug transition-colors cursor-pointer ${
+                          className={`flex min-h-[54px] items-center justify-between gap-3 rounded-xl border px-4 py-3 text-start text-[15px] leading-snug transition-all cursor-pointer ${
                             active
-                              ? 'bg-[#1B4332] font-semibold text-white'
-                              : 'text-[#3D4A43] hover:bg-white'
+                              ? 'border-[#1B4332] bg-[#1B4332] font-semibold text-white shadow-xs'
+                              : 'border-[#1B4332]/20 bg-white text-[#1B4332] hover:border-[#1B4332]/50 hover:bg-[#FAF7F2]'
                           }`}
                         >
-                          {isRtl ? sp.labelAr : sp.labelEn}
+                          <span className="flex items-center gap-2.5">
+                            <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#D4A96A]' : 'text-[#2D6A4F]'}`} aria-hidden="true" />
+                            <span>{isRtl ? sp.labelAr : sp.labelEn}</span>
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                              active ? 'border-[#D4A96A] bg-[#D4A96A] text-[#1B4332]' : 'border-[#1B4332]/30 bg-transparent'
+                            }`}
+                          >
+                            {active && <Check className="h-3 w-3 stroke-[3]" />}
+                          </span>
                         </button>
                       );
                     })}
@@ -579,10 +612,15 @@ export default function GetEstimatePage() {
                   <SectionLabel required>
                     {isRtl ? 'وصف موجز للحالة' : 'Brief description of your condition'}
                   </SectionLabel>
+                  <p className="text-[13px] text-[#4A5C52]">
+                    {isRtl
+                      ? 'اكتب ببساطة ما تشعر به أو اسم العملية المطلوبة — لا يشترط استخدام مصطلحات طبية.'
+                      : 'Write in simple words what you need — medical terms are not required.'}
+                  </p>
                   <textarea
                     rows={3}
-                    className={`w-full resize-none border-0 border-b border-dotted bg-transparent py-3 text-base leading-relaxed text-[#1B4332] placeholder-[#5D6B64] focus:border-[#1B4332] focus:outline-none focus:ring-0 ${
-                      errors.conditionDetail ? 'border-red-300' : 'border-[#1B4332]/25'
+                    className={`w-full resize-y rounded-xl border bg-white px-4 py-3.5 text-base leading-relaxed text-[#1B4332] placeholder-[#5D6B64]/80 focus:border-[#1B4332] focus:outline-none focus:ring-2 focus:ring-[#1B4332]/15 ${
+                      errors.conditionDetail ? 'border-red-400' : 'border-[#1B4332]/25'
                     }`}
                     placeholder={isRtl ? 'مثال: أحتاج استبدال مفصل الركبة منذ سنتين…' : 'e.g. Need a knee replacement after two years of joint pain…'}
                     value={data.conditionDetail}
@@ -591,48 +629,85 @@ export default function GetEstimatePage() {
                   {errors.conditionDetail && <ErrorMessage>{errors.conditionDetail}</ErrorMessage>}
                 </div>
 
-                {/* Stay & companions */}
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  <div>
-                    <SectionLabel>{isRtl ? 'أيام الإقامة المتوقعة' : 'Expected stay'}</SectionLabel>
-                    <select
-                      value={data.totalDays}
-                      onChange={e => updateData({ totalDays: Number(e.target.value) })}
-                      className="mt-2 w-full cursor-pointer appearance-none border-0 border-b border-dotted border-[#1B4332]/25 bg-transparent py-3 text-base text-[#1B4332] focus:border-[#1B4332] focus:outline-none focus:ring-0"
-                    >
-                      {Array.from({ length: 88 }, (_, i) => i + 3).map(d => (
-                        <option key={d} value={d}>
-                          {d} {isRtl ? 'يوم' : 'days'}
-                        </option>
-                      ))}
-                    </select>
+                {/* Stay & companions — clear +/- steppers */}
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <SectionLabel>{isRtl ? 'أيام الإقامة المتوقعة' : 'Expected stay in Kerala'}</SectionLabel>
+                    <div className="flex items-center justify-between rounded-xl border border-[#1B4332]/25 bg-white p-1.5">
+                      <button
+                        type="button"
+                        aria-label={isRtl ? 'تقليل الأيام' : 'Decrease days'}
+                        onClick={() => updateData({ totalDays: Math.max(3, data.totalDays - 1) })}
+                        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#1B4332]/20 bg-[#FAF7F2] text-[#1B4332] transition-colors hover:bg-[#1B4332] hover:text-white"
+                      >
+                        <Minus className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <span className="font-display text-base font-semibold text-[#1B4332] tabular-nums">
+                        {data.totalDays} {isRtl ? 'يوم' : 'days'}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={isRtl ? 'زيادة الأيام' : 'Increase days'}
+                        onClick={() => updateData({ totalDays: Math.min(90, data.totalDays + 1) })}
+                        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#1B4332]/20 bg-[#FAF7F2] text-[#1B4332] transition-colors hover:bg-[#1B4332] hover:text-white"
+                      >
+                        <Plus className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <p className="text-[13px] text-[#4A5C52]">
+                      {isRtl
+                        ? 'مدة مقترحة حسب التخصص — يمكنك تعديلها بزر + أو -.'
+                        : 'Typical for this speciality — tap − or + to change.'}
+                    </p>
                   </div>
 
-                  <div>
-                    <SectionLabel>{isRtl ? 'عدد المرافقين' : 'Companions'}</SectionLabel>
-                    <select
-                      value={data.companions}
-                      onChange={e => updateData({ companions: Number(e.target.value) })}
-                      className="mt-2 w-full cursor-pointer appearance-none border-0 border-b border-dotted border-[#1B4332]/25 bg-transparent py-3 text-base text-[#1B4332] focus:border-[#1B4332] focus:outline-none focus:ring-0"
-                    >
-                      {Array.from({ length: 11 }, (_, i) => i).map(n => (
-                        <option key={n} value={n}>
-                          {n} {isRtl ? (n === 1 ? 'مرافق' : 'مرافقين') : n === 1 ? 'companion' : 'companions'}
-                        </option>
-                      ))}
-                    </select>
+                  <div className="space-y-2">
+                    <SectionLabel>{isRtl ? 'عدد المرافقين' : 'Family companions'}</SectionLabel>
+                    <div className="flex items-center justify-between rounded-xl border border-[#1B4332]/25 bg-white p-1.5">
+                      <button
+                        type="button"
+                        aria-label={isRtl ? 'تقليل المرافقين' : 'Decrease companions'}
+                        onClick={() => updateData({ companions: Math.max(0, data.companions - 1) })}
+                        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#1B4332]/20 bg-[#FAF7F2] text-[#1B4332] transition-colors hover:bg-[#1B4332] hover:text-white"
+                      >
+                        <Minus className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <span className="font-display text-base font-semibold text-[#1B4332] tabular-nums">
+                        {data.companions} {isRtl ? (data.companions === 1 ? 'مرافق' : 'مرافقين') : data.companions === 1 ? 'companion' : 'companions'}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={isRtl ? 'زيادة المرافقين' : 'Increase companions'}
+                        onClick={() => updateData({ companions: Math.min(10, data.companions + 1) })}
+                        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#1B4332]/20 bg-[#FAF7F2] text-[#1B4332] transition-colors hover:bg-[#1B4332] hover:text-white"
+                      >
+                        <Plus className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <p className="text-[13px] text-[#4A5C52]">
+                      {isRtl
+                        ? 'عدد الأشخاص المسافرين مع المريض.'
+                        : 'Number of family members travelling with you.'}
+                    </p>
                   </div>
                 </div>
 
                 {/* Accommodation */}
                 <div className="space-y-3">
-                  <SectionLabel required>{isRtl ? 'فئة السكن' : 'Accommodation'}</SectionLabel>
-                  <div className="grid grid-cols-1 border-s border-t border-dotted border-[#1B4332]/25 sm:grid-cols-2">
+                  <div className="space-y-1">
+                    <SectionLabel required>{isRtl ? 'فئة السكن (اختر واحداً)' : 'Accommodation (choose one)'}</SectionLabel>
+                    <p className="text-[13px] text-[#4A5C52]">
+                      {isRtl
+                        ? 'سنضمّن خيارات الإقامة والأسعار الدقيقة في العرض المكتوب لك.'
+                        : 'We will include matching stay options and prices in your written proposal.'}
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {[
-                      { id: 'apartment' as const, titleEn: 'Patient serviced suite', titleAr: 'شقة مفروشة للمرضى', priceEn: '~$80/night', priceAr: '~٨٠$/ليلة', descEn: 'Furnished, with kitchen access', descAr: 'مجهزة بالكامل مع مطبخ' },
-                      { id: 'budget' as const, titleEn: '3-star hotel', titleAr: 'فندق ٣ نجوم', priceEn: '~$60/night', priceAr: '~٦٠$/ليلة', descEn: 'Standard rooms near the hospital', descAr: 'غرف قياسية قرب المستشفى' },
-                      { id: 'premium' as const, titleEn: '4/5-star hotel', titleAr: 'فندق ٤-٥ نجوم', priceEn: '~$180/night', priceAr: '~١٨٠$/ليلة', descEn: 'Luxury hotel with room service', descAr: 'فندق فاخر مع خدمة الغرف' },
-                      { id: 'none' as const, titleEn: 'I will book my own', titleAr: 'سأحجز بنفسي', priceEn: 'Self-arranged', priceAr: 'ترتيب ذاتي', descEn: 'We coordinate transport to your address', descAr: 'ننسق النقل إلى عنوانك' },
+                      { id: 'apartment' as const, titleEn: 'Patient serviced suite', titleAr: 'شقة مفروشة للمرضى', descEn: 'Furnished, with kitchen access', descAr: 'مجهزة بالكامل مع مطبخ' },
+                      { id: 'budget' as const, titleEn: '3-star hotel', titleAr: 'فندق ٣ نجوم', descEn: 'Standard rooms near the hospital', descAr: 'غرف قياسية قرب المستشفى' },
+                      { id: 'premium' as const, titleEn: '4/5-star hotel', titleAr: 'فندق ٤-٥ نجوم', descEn: 'Luxury hotel with room service', descAr: 'فندق فاخر مع خدمة الغرف' },
+                      { id: 'none' as const, titleEn: 'I will book my own', titleAr: 'سأحجز بنفسي', descEn: 'We coordinate transport to your address', descAr: 'ننسق النقل إلى عنوانك' },
                     ].map((tier) => {
                       const active = data.accommodationType === tier.id;
                       return (
@@ -641,46 +716,26 @@ export default function GetEstimatePage() {
                           type="button"
                           onClick={() => updateData({ accommodationType: tier.id })}
                           aria-pressed={active}
-                          className={`flex flex-col gap-1 border-e border-b border-dotted border-[#1B4332]/25 p-4 text-start transition-colors cursor-pointer ${
-                            active ? 'bg-[#1B4332] text-white' : 'hover:bg-white'
+                          className={`flex items-start gap-3 rounded-xl border p-4 text-start transition-all cursor-pointer ${
+                            active
+                              ? 'border-[#1B4332] bg-[#1B4332] text-white shadow-xs'
+                              : 'border-[#1B4332]/20 bg-white text-[#1B4332] hover:border-[#1B4332]/50 hover:bg-[#FAF7F2]'
                           }`}
                         >
-                          <span className="flex items-baseline justify-between gap-3 text-sm font-semibold">
-                            <span>{isRtl ? tier.titleAr : tier.titleEn}</span>
-                            <span className={`font-display text-xs tabular-nums ${active ? 'text-[#D4A96A]' : 'text-[#8C6D37]'}`}>
-                              {isRtl ? tier.priceAr : tier.priceEn}
+                          <span
+                            aria-hidden="true"
+                            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                              active ? 'border-[#D4A96A] bg-[#D4A96A] text-[#1B4332]' : 'border-[#1B4332]/30 bg-transparent'
+                            }`}
+                          >
+                            {active && <Check className="h-3 w-3 stroke-[3]" />}
+                          </span>
+                          <span className="flex min-w-0 flex-1 flex-col gap-1">
+                            <span className="text-[15px] font-semibold">
+                              {isRtl ? tier.titleAr : tier.titleEn}
                             </span>
-                          </span>
-                          <span className={`text-xs leading-relaxed ${active ? 'text-white/70' : 'text-[#5D6B64]'}`}>
-                            {isRtl ? tier.descAr : tier.descEn}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Logistics add-ons */}
-                <div className="space-y-3 border-t border-dotted border-[#1B4332]/25 pt-5">
-                  <SectionLabel>{isRtl ? 'خدمات إضافية' : 'Additional support'}</SectionLabel>
-                  <div className="grid grid-cols-1 border-s border-t border-dotted border-[#1B4332]/25 sm:grid-cols-2">
-                    {ADDON_SERVICES.map(svc => {
-                      const checked = data.selectedServices.includes(svc.id);
-                      return (
-                        <button
-                          key={svc.id}
-                          type="button"
-                          onClick={() => toggleService(svc.id)}
-                          disabled={svc.isIncluded}
-                          aria-pressed={checked}
-                          className={`flex flex-col gap-1 border-e border-b border-dotted border-[#1B4332]/25 p-4 text-start transition-colors last:sm:col-span-2 ${
-                            svc.isIncluded ? 'cursor-default' : 'cursor-pointer'
-                          } ${checked ? 'bg-[#E7EDE5]' : 'hover:bg-white'}`}
-                        >
-                          <span className="flex items-baseline justify-between gap-3 text-sm font-semibold text-[#1B4332]">
-                            <span>{isRtl ? svc.labelAr : svc.labelEn}</span>
-                            <span className="font-display text-xs font-medium text-[#8C6D37] tabular-nums">
-                              {isRtl ? svc.priceNoteAr : svc.priceNoteEn}
+                            <span className={`text-[13px] leading-relaxed ${active ? 'text-white/85' : 'text-[#3D4A43]'}`}>
+                              {isRtl ? tier.descAr : tier.descEn}
                             </span>
                           </span>
                         </button>
@@ -689,30 +744,102 @@ export default function GetEstimatePage() {
                   </div>
                 </div>
 
-                {/* Urgency */}
-                <div className="space-y-3 border-t border-dotted border-[#1B4332]/25 pt-5">
-                  <SectionLabel required>{isRtl ? 'موعد السفر' : 'Travel timing'}</SectionLabel>
-                  <div className="flex flex-wrap items-center gap-5">
+                {/* Logistics: separated clearly into package-quoted vs optional clickable add-ons */}
+                <div className="space-y-5 border-t border-[#1B4332]/15 pt-6">
+                  <div className="space-y-2.5">
+                    <SectionLabel>{isRtl ? 'خدمات تُنسَّق ضمن باقاتنا' : 'Available in our concierge packages'}</SectionLabel>
+                    <p className="text-[13px] text-[#4A5C52]">
+                      {isRtl
+                        ? 'هذه الخدمات لا تحتاج اختياراً الآن — سنوضح تكلفتها بدقة في عرض الباقة.'
+                        : 'No need to select these now — their pricing is listed clearly in your written quote.'}
+                    </p>
+                    <ul className="grid grid-cols-1 gap-2 rounded-xl border border-[#1B4332]/12 bg-[#F3EFE8] p-4 sm:grid-cols-2">
+                      {ADDON_SERVICES.filter(s => s.isIncluded).map(svc => (
+                        <li key={svc.id} className="flex items-center gap-2 text-sm text-[#2C3E35]">
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2D6A4F]" aria-hidden="true" />
+                          <span>{isRtl ? svc.labelAr : svc.labelEn}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <div className="space-y-1">
+                      <SectionLabel>{isRtl ? 'إضافات اختيارية (اضغط لإضافتها)' : 'Optional extras (tap to add)'}</SectionLabel>
+                      <p className="text-[13px] text-[#4A5C52]">
+                        {isRtl
+                          ? 'أخبرنا بما تحتاجه وسنضيف تكلفته إلى العرض النهائي.'
+                          : 'Let us know what you need and we will price it in your proposal.'}
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      {ADDON_SERVICES.filter(s => !s.isIncluded).map(svc => {
+                        const checked = data.selectedServices.includes(svc.id);
+                        return (
+                          <button
+                            key={svc.id}
+                            type="button"
+                            onClick={() => toggleService(svc.id)}
+                            aria-pressed={checked}
+                            className={`flex min-h-[54px] items-center gap-3 rounded-xl border p-4 text-start transition-all cursor-pointer ${
+                              checked
+                                ? 'border-[#1B4332] bg-[#1B4332] text-white shadow-xs'
+                                : 'border-[#1B4332]/20 bg-white text-[#1B4332] hover:border-[#1B4332]/50 hover:bg-[#FAF7F2]'
+                            }`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                                checked ? 'border-[#D4A96A] bg-[#D4A96A] text-[#1B4332]' : 'border-[#1B4332]/35 bg-transparent'
+                              }`}
+                            >
+                              {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                            </span>
+                            <span className="text-sm font-semibold">
+                              {isRtl ? svc.labelAr : svc.labelEn}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Urgency — clear selectable radio buttons */}
+                <div className="space-y-3 border-t border-[#1B4332]/15 pt-6">
+                  <SectionLabel required>{isRtl ? 'متى تخطط للسفر؟ (اختر واحداً)' : 'When do you plan to travel? (choose one)'}</SectionLabel>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                     {[
                       { id: 'ASAP', en: 'Urgent', ar: 'عاجل' },
                       { id: 'Within 1 Month', en: 'Within 1 month', ar: 'خلال شهر' },
                       { id: '2-3 Months', en: '2–3 months', ar: '٢–٣ أشهر' },
                       { id: 'Exploring', en: 'Just exploring', ar: 'أستكشف فقط' },
-                    ].map(u => (
-                      <button
-                        key={u.id}
-                        type="button"
-                        onClick={() => updateData({ urgency: u.id })}
-                        aria-pressed={data.urgency === u.id}
-                        className={`text-sm transition-colors cursor-pointer ${
-                          data.urgency === u.id
-                            ? 'font-semibold text-[#1B4332] underline underline-offset-[6px]'
-                            : 'text-[#5D6B64] hover:text-[#1B4332]'
-                        }`}
-                      >
-                        {isRtl ? u.ar : u.en}
-                      </button>
-                    ))}
+                    ].map(u => {
+                      const active = data.urgency === u.id;
+                      return (
+                        <button
+                          key={u.id}
+                          type="button"
+                          onClick={() => updateData({ urgency: u.id })}
+                          aria-pressed={active}
+                          className={`flex min-h-[50px] items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-semibold transition-all cursor-pointer ${
+                            active
+                              ? 'border-[#1B4332] bg-[#1B4332] text-white shadow-xs'
+                              : 'border-[#1B4332]/20 bg-white text-[#1B4332] hover:border-[#1B4332]/50 hover:bg-[#FAF7F2]'
+                          }`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                              active ? 'border-[#D4A96A] bg-[#D4A96A] text-[#1B4332]' : 'border-[#1B4332]/35 bg-transparent'
+                            }`}
+                          >
+                            {active && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+                          </span>
+                          <span>{isRtl ? u.ar : u.en}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                   {errors.urgency && <ErrorMessage>{errors.urgency}</ErrorMessage>}
                 </div>
@@ -777,8 +904,8 @@ export default function GetEstimatePage() {
                       <Lock aria-hidden="true" className="h-4 w-4 shrink-0 text-[#2D6A4F]" />
                       <p className="text-xs text-slate-500 leading-relaxed font-sans font-light">
                         {isRtl
-                          ? 'تشفير آمن للبيانات وسرية طبية تامة. يتم مراجعة تقاريرك الطبية ومعلوماتك حصرياً من قبل منسقينا الطبيين والأطباء الاستشاريين في كيرلا.'
-                          : 'Secure data encryption & absolute medical confidentiality. Your files are shared exclusively with licensed clinical coordinators and partner doctors in Kerala.'}
+                          ? 'إرسال آمن للبيانات. تُشارك تقاريرك الطبية فقط مع المستشفيات الشريكة والأطباء المعنيين بحالتك في كيرلا.'
+                          : 'Encrypted submission. Your details are shared exclusively with your selected partner hospitals and treating specialists in Kerala.'}
                       </p>
                     </div>
                   </div>
@@ -818,8 +945,8 @@ export default function GetEstimatePage() {
                             />
                           )}
                           <CostRow
-                            label={isRtl ? 'رسوم التنسيق والترجمة' : 'Coordination & Support'}
-                            value={isRtl ? 'مجاني' : 'Free'}
+                            label={isRtl ? 'باقة التنسيق والكونسيرج' : 'Coordination & Concierge'}
+                            value={isRtl ? 'تُحدد مسبقاً' : 'Quoted upfront'}
                             highlight="emerald"
                           />
                         </div>
@@ -870,10 +997,10 @@ export default function GetEstimatePage() {
                     {/* Guarantee */}
                     <div className="space-y-2 border-t border-dotted border-[#1B4332]/25 pt-4 text-xs leading-relaxed text-[#5D6B64]">
                       <h4 className="font-semibold text-[#1B4332]">
-                        {isRtl ? 'الأسعار المؤسسية أقل بـ ١٥–٢٠٪.' : 'Institutional rates are 15–20% below direct booking.'}
+                        {isRtl ? PRICING_DISCLAIMER.ar : PRICING_DISCLAIMER.en}
                       </h4>
                       <p>
-                        {isRtl ? 'دفع مباشر للمستشفى · بدون رسوم خفية.' : 'Direct hospital billing · no hidden fees.'}
+                        {isRtl ? 'دفع مباشر للمستشفى · باقات تنسيق واضحة مسبقاً.' : 'Direct hospital billing · upfront coordination package fees.'}
                       </p>
                     </div>
                   </div>
@@ -882,10 +1009,10 @@ export default function GetEstimatePage() {
             )}
 
             {/* Navigation Footer */}
-            <div className="flex items-center justify-between gap-4 border-t border-dotted border-[#1B4332]/25 py-5">
+            <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#1B4332]/15 py-6">
               {step > 1 ? (
                 <button type="button" onClick={goPrev}
-                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-[#1B4332] underline decoration-[#1B4332]/30 underline-offset-4 transition-colors hover:decoration-[#1B4332]">
+                  className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border border-[#1B4332]/25 bg-white px-5 py-2.5 text-sm font-semibold text-[#1B4332] transition-colors hover:bg-[#FAF7F2]">
                   {isRtl ? <ChevronRight className="h-4 w-4 shrink-0" /> : <ChevronLeft className="h-4 w-4 shrink-0" />}
                   {isRtl ? 'السابق' : 'Back'}
                 </button>
@@ -893,16 +1020,16 @@ export default function GetEstimatePage() {
             
               {step < TOTAL_STEPS ? (
                 <button type="button" onClick={goNext}
-                  className="bg-[#1B4332] hover:bg-[#2D6A4F] text-white font-bold px-8 py-3 rounded-lg text-sm transition-colors duration-200 flex items-center gap-2 cursor-pointer min-h-[44px] font-sans">
-                  {isRtl ? 'التالي' : 'Continue to Quote'}
-                  {isRtl ? <ChevronLeft className="h-4.5 w-4.5 shrink-0" /> : <ChevronRight className="h-4.5 w-4.5 shrink-0" />}
+                  className="flex min-h-[50px] cursor-pointer items-center gap-2 rounded-xl bg-[#1B4332] px-8 py-3 text-base font-bold text-white transition-colors duration-200 hover:bg-[#2D6A4F] font-sans">
+                  {isRtl ? 'التالي: بيانات التواصل' : 'Continue to Contact Details'}
+                  {isRtl ? <ChevronLeft className="h-5 w-5 shrink-0" /> : <ChevronRight className="h-5 w-5 shrink-0" />}
                 </button>
               ) : (
                 <button type="button" onClick={handleSubmit}
-                  className="bg-[#1B4332] hover:bg-[#2D6A4F] text-white font-bold px-8 py-3.5 rounded-lg text-sm sm:text-base transition-colors duration-200 flex items-center gap-2.5 cursor-pointer min-h-[48px] font-sans"
+                  className="flex min-h-[50px] cursor-pointer items-center gap-2.5 rounded-xl bg-[#1B4332] px-8 py-3.5 text-base font-bold text-white transition-colors duration-200 hover:bg-[#2D6A4F] font-sans"
                 >
                   <Mail className="h-5 w-5 shrink-0" />
-                  <span>{isRtl ? 'إرسال طلب تقدير التكلفة' : 'Submit for Free Quote'}</span>
+                  <span>{isRtl ? 'إرسال طلب تقدير التكلفة' : 'Submit Estimate Request'}</span>
                 </button>
               )}
             </div>
@@ -918,8 +1045,8 @@ export default function GetEstimatePage() {
 
 function SectionLabel({ children, required }: { children: React.ReactNode; required?: boolean }) {
   return (
-    <label className="block text-sm font-semibold text-slate-700 font-sans">
-      {children}{required && <span className="text-red-400 ms-0.5">*</span>}
+    <label className="block text-[15px] font-semibold text-[#1B4332] font-sans">
+      {children}{required && <span className="text-red-500 ms-0.5">*</span>}
     </label>
   );
 }
@@ -939,12 +1066,12 @@ function InputField({ id, label, required, placeholder, value, onChange, error, 
 }) {
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-semibold text-slate-700 font-sans">
-        {label}{required && <span className="text-red-400 ms-0.5">*</span>}
+      <label htmlFor={id} className="block text-[15px] font-semibold text-[#1B4332] font-sans">
+        {label}{required && <span className="text-red-500 ms-0.5">*</span>}
       </label>
       <input id={id} type={type}
-        className={`w-full rounded-none border-0 border-b border-dotted bg-transparent py-3 text-base text-[#1B4332] placeholder-[#5D6B64] focus:border-[#1B4332] focus:outline-none focus:ring-0 ${
-          error ? 'border-red-300' : 'border-[#1B4332]/25'
+        className={`w-full rounded-xl border bg-white px-4 py-3 text-base text-[#1B4332] placeholder-[#5D6B64]/80 focus:border-[#1B4332] focus:outline-none focus:ring-2 focus:ring-[#1B4332]/15 ${
+          error ? 'border-red-400' : 'border-[#1B4332]/25'
         }`}
         placeholder={placeholder} value={value} onChange={e => onChange(e.target.value)} />
       {error && <ErrorMessage>{error}</ErrorMessage>}
@@ -1043,8 +1170,8 @@ function CountrySelectorField({ id, label, required, placeholder, value, onChang
         id={id}
         type="button"
         onClick={() => setIsOpen(prev => !prev)}
-        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-none border-0 border-b border-dotted bg-transparent py-3 text-base text-[#1B4332] transition-colors ${
-          error ? 'border-red-300' : isOpen ? 'border-[#1B4332]' : 'border-[#1B4332]/25 hover:border-[#1B4332]'
+        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border bg-white px-4 py-3 text-base text-[#1B4332] transition-colors ${
+          error ? 'border-red-400' : isOpen ? 'border-[#1B4332] ring-2 ring-[#1B4332]/15' : 'border-[#1B4332]/25 hover:border-[#1B4332]/50'
         }`}
       >
         <div className="flex items-center gap-3 min-w-0">

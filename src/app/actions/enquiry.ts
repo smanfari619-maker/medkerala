@@ -92,7 +92,7 @@ export async function submitEnquiry(data: EnquiryData) {
               </div>
             </div>
             <div style="background-color: #F4F6F5; padding: 15px; text-align: center; font-size: 11px; color: #84948B; border-top: 1px solid #e2e8f0;">
-              Submitted on ${new Date().toLocaleString()} | TreatInKerala Medical Panel
+              Submitted on ${new Date().toLocaleString()} | TreatInKerala Coordination Desk
             </div>
           </div>
         `,
@@ -108,19 +108,19 @@ export async function submitEnquiry(data: EnquiryData) {
             <!-- Header Banner -->
             <div style="background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%); padding: 30px 20px; text-align: center; color: white; border-bottom: 3px solid #D4A96A;">
               <h1 style="margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.5px;">TreatInKerala</h1>
-              <p style="margin: 5px 0 0 0; font-size: 13px; color: #BAD7B0; letter-spacing: 1px; uppercase;">Complimentary Medical Facilitation</p>
+              <p style="margin: 5px 0 0 0; font-size: 13px; color: #BAD7B0; letter-spacing: 1px; uppercase;">International Patient Coordination</p>
             </div>
             
             <!-- Body -->
             <div style="padding: 30px; background-color: #FAF7F2;">
               <h2 style="color: #1B4332; font-size: 18px; margin-top: 0; font-weight: bold;">Dear ${data.name},</h2>
               <p style="margin-bottom: 24px; font-weight: 300;">
-                Thank you for reaching out to the TreatInKerala coordination desk. We have received your inquiry regarding your medical consultation. 
-                Our specialized medical panel in Kerala, India is already reviewing your request.
+                Thank you for reaching out to the TreatInKerala coordination desk. We have received your inquiry regarding your treatment planning. 
+                Our coordination team in Kerala, India will share your request with suitable JCI & NABH accredited partner hospitals.
               </p>
               
               <h3 style="color: #D4A96A; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid rgba(212,169,106,0.3); padding-bottom: 8px; margin-bottom: 20px;">
-                How Our Free Coordination Works
+                How Our Coordination Works
               </h3>
               
               <!-- Step 1 -->
@@ -149,15 +149,15 @@ export async function submitEnquiry(data: EnquiryData) {
                   3. End-to-End Travel & On-Ground Care
                 </div>
                 <div style="font-size: 14px; color: #5D6B64; font-weight: 300;">
-                  Once you decide to travel, we handle all logistics for you: issuing your official medical visa invitation letter, arranging complimentary airport pick-ups, booking nearby hotel accommodation, and assigning a dedicated translator.
+                  Once you decide to travel, we can coordinate logistics under a clearly agreed concierge package: medical visa invitation letter support, airport transfers, accommodation arrangements, and interpreter support.
                 </div>
               </div>
 
               <!-- Trust Callout -->
               <div style="background-color: #F4F6F5; border-left: 4px solid #2D6A4F; padding: 15px; border-radius: 0 12px 12px 0; margin-bottom: 30px;">
-                <strong style="color: #1B4332; font-size: 13px; display: block; margin-bottom: 3px;">🔒 Zero Coordination Fees</strong>
+                <strong style="color: #1B4332; font-size: 13px; display: block; margin-bottom: 3px;">🔒 Transparent Direct Billing</strong>
                 <span style="font-size: 13px; color: #5D6B64; font-weight: 300; display: block;">
-                  Our patient facilitation is 100% free. You pay the hospital directly for your medical treatment.
+                  You pay the hospital directly for medical treatment against its official invoice. Any optional coordination or concierge fees are quoted upfront and agreed in writing before travel.
                 </span>
               </div>
               

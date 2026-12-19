@@ -109,7 +109,7 @@ export function buildPageMetadata({
       },
     },
     openGraph: {
-      title,
+      title: metaTitle,
       description: metaDescription,
       url: `${BASE_URL}${canonicalPath}`,
       siteName: isAr ? 'علاج في كيرلا' : 'TreatInKerala',
@@ -127,7 +127,7 @@ export function buildPageMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: metaTitle,
       description: metaDescription,
       images: ogImages.map((img) => img.url),
     },

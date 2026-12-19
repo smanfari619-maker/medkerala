@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { Landmark, ArrowRight, CirclePercent, Heart, Activity, Smile, Baby, Leaf, Stethoscope } from 'lucide-react';
+import { INDICATIVE_PRICING } from '@/lib/pricing';
 
 type Currency = 'USD' | 'AED' | 'GBP' | 'EUR' | 'OMR';
 
@@ -40,12 +41,12 @@ export default function CostComparison() {
   };
 
   const treatments: TreatmentCost[] = [
-    { key: 'bypass', keralaMin: 6000, keralaMax: 10000, uk: 40000, usa: 120000, uae: 28000 },
-    { key: 'hip', keralaMin: 4500, keralaMax: 8000, uk: 19000, usa: 45000, uae: 20000 },
-    { key: 'knee', keralaMin: 4500, keralaMax: 8000, uk: 18000, usa: 40000, uae: 18000 },
-    { key: 'ivf', keralaMin: 2500, keralaMax: 5500, uk: 9000, usa: 16500, uae: 9500 },
-    { key: 'dental', keralaMin: 500, keralaMax: 4500, uk: 2800, usa: 4500, uae: 2200 },
-    { key: 'ayurveda', keralaMin: 1500, keralaMax: 3500, uk: 5500, usa: 8500, uae: 4200 },
+    { key: 'bypass', ...INDICATIVE_PRICING.cardiac },
+    { key: 'hip', ...INDICATIVE_PRICING.orthopaedics },
+    { key: 'knee', ...INDICATIVE_PRICING.orthopaedics },
+    { key: 'ivf', ...INDICATIVE_PRICING.fertility },
+    { key: 'dental', ...INDICATIVE_PRICING.dental },
+    { key: 'ayurveda', ...INDICATIVE_PRICING.ayurveda },
   ];
 
   const formatPrice = (val: number, cur: Currency) => {

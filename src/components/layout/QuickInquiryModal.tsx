@@ -151,7 +151,7 @@ Condition/Request: ${message.trim() || 'General Consultation'}
         <div className="px-5 sm:px-6 pt-3 sm:pt-5 pb-3 flex items-start justify-between border-b border-[#1B4332]/8">
           <div>
             <h3 className="font-bold text-base sm:text-lg text-[#1B4332] leading-tight">
-              {isRtl ? 'استشارة طبية سريعة' : 'Free Medical Consultation'}
+              {isRtl ? 'استشارة وتنسيق سريع' : 'Request Treatment Estimate'}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
               {isRtl ? 'تقييم كبار الجراحين وعرض سعر رسمي خلال 24 ساعة' : 'Senior surgeon review & hospital quotation'}
@@ -299,14 +299,14 @@ Condition/Request: ${message.trim() || 'General Consultation'}
                     <span>{isRtl ? 'جاري الإرسال...' : 'Sending...'}</span>
                   ) : (
                     <>
-                      <span>{isRtl ? 'إرسال طلب الاستشارة المجانية' : 'Get Free Consultation'}</span>
+                      <span>{isRtl ? 'إرسال طلب التقدير' : 'Request Estimate'}</span>
                       <Send className="h-3.5 w-3.5 rtl:rotate-180" />
                     </>
                   )}
                 </button>
 
                 <p className="text-[10px] text-center text-slate-400 pt-0.5">
-                  {isRtl ? 'خدمة مجانية • أسعار رسمية من المستشفى • سرية تامة' : 'Free service • Direct hospital billing • 100% confidential'}
+                  {isRtl ? 'رسوم واضحة مسبقاً • فوترة مباشرة للمستشفى • إرسال آمن' : 'Upfront pricing • Direct hospital billing • Confidential enquiry'}
                 </p>
               </form>
             </>

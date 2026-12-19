@@ -180,12 +180,12 @@ export async function submitChatLead(data: ChatLeadData) {
             </div>
 
             <h3 style="color: #1B4332; font-size: 16px; border-bottom: 1px dashed #D4A96A; padding-bottom: 8px; margin-top: 28px;">
-              What Happens Next? (Our 4-Step Free Service)
+              What Happens Next? (Our 4-Step Process)
             </h3>
 
             <div style="margin-bottom: 18px;">
-              <strong style="color: #1B4332; font-size: 14px;">1. Senior Doctor Review:</strong>
-              <div style="font-size: 14px; color: #5D6B64;">Our clinical team securely evaluates your request with chief specialists across our accredited JCI & NABH hospital network.</div>
+              <strong style="color: #1B4332; font-size: 14px;">1. Partner Specialist Review:</strong>
+              <div style="font-size: 14px; color: #5D6B64;">Our coordination team securely shares your request with specialists across our accredited JCI & NABH partner hospital network.</div>
             </div>
 
             <div style="margin-bottom: 18px;">
@@ -194,8 +194,8 @@ export async function submitChatLead(data: ChatLeadData) {
             </div>
 
             <div style="margin-bottom: 18px;">
-              <strong style="color: #1B4332; font-size: 14px;">3. Complimentary Travel & Visa Facilitation:</strong>
-              <div style="font-size: 14px; color: #5D6B64;">We provide official hospital invitation letters for your Indian Medical Visa, arrange airport reception, and book comfortable partner accommodations.</div>
+              <strong style="color: #1B4332; font-size: 14px;">3. Travel & Visa Coordination:</strong>
+              <div style="font-size: 14px; color: #5D6B64;">Under your agreed concierge package, we coordinate hospital invitation letters for your Indian Medical Visa, airport reception, and partner accommodation bookings.</div>
             </div>
 
             <div style="margin-bottom: 24px;">

@@ -1,8 +1,12 @@
 import React from 'react';
-import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/routing';
 import { Metadata } from 'next';
+import { ShieldCheck, MessageCircle } from 'lucide-react';
 import { buildPageMetadata } from '@/lib/seo';
+import { getBreadcrumbSchema, getItemListSchema } from '@/lib/schemas';
+import { KERALA_TOURS } from '@/lib/tours';
+import { SITE_CONFIG } from '@/lib/config';
+import { Link } from '@/i18n/routing';
+import ToursGridClient from '@/components/tours/ToursGridClient';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -14,112 +18,100 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildPageMetadata({
     locale,
     path: '/kerala-experience',
-    title: isAr ? 'تجربة السياحة في كيرلا والتعافي | علاج في كيرلا' : 'Kerala Tourism & Rejuvenation | TreatInKerala',
+    title: isAr
+      ? 'جولات كيرلا المريحة للمرضى والمرافقين | علاج في كيرلا'
+      : 'Kerala Guided Recovery Tours & Companion Stays | TreatInKerala',
     description: isAr
-      ? 'استمتع بالاستشفاء في أحضان الطبيعة الاستوائية بكيرلا. جولات قوارب هادئة، منتجعات صحية وتلال خضراء تساعدك على التعافي السريع.'
-      : 'Combine world-class healthcare with serene nature. Explore Kerala houseboats, hill stations, and tropical climates optimized for healing.',
+      ? 'استكشف جولات كيرلا الهادئة المنسقة عبر شركاء مرخصين: المياه الخلفية، مونار، كوتشين، تيكادي، واياناد، وفاركالا. مقترح مخصص حسب التواريخ والراحة الحركية.'
+      : 'Private, gentle Kerala tours coordinated with licensed local partners for family companions and cleared recovery stays: Alleppey houseboats, Munnar, Kochi, Thekkady, Wayanad & Varkala.',
   });
 }
 
 export default async function KeralaExperiencePage({ params }: Props) {
   const { locale } = await params;
-  const tCommon = await getTranslations({ locale, namespace: 'Common' });
   const isRtl = locale === 'ar';
 
-  const tours = [
-    {
-      titleEn: 'Backwater houseboat cruise',
-      titleAr: 'جولة قوارب في المياه الخلفية',
-      locEn: 'Alleppey / Kumarakom',
-      locAr: 'ألباي / كوماراكوم',
-      durationEn: '1 day, overnight',
-      durationAr: 'يوم واحد مع مبيت',
-      descEn: 'A traditional wooden houseboat through Kerala’s palm-lined canals, with meals cooked on board.',
-      descAr: 'قارب خشبي تقليدي في قنوات كيرلا، مع وجبات تُعد على متنه.',
-    },
-    {
-      titleEn: 'Munnar tea gardens and spice farms',
-      titleAr: 'شاي مونار ومزارع البهارات',
-      locEn: 'Munnar / Thekkady',
-      locAr: 'مونار / تيكادي',
-      durationEn: '2 days, one night',
-      durationAr: 'يومان مع ليلة',
-      descEn: 'Tea-covered valleys and farms growing cardamom, pepper and vanilla.',
-      descAr: 'تلال الشاي ومزارع الهيل والفلفل والفانيليا.',
-    },
-    {
-      titleEn: 'Kappad beach',
-      titleAr: 'شاطئ كاباد',
-      locEn: 'Kappad, Calicut',
-      locAr: 'كاباد، كاليكوت',
-      durationEn: 'Half day',
-      durationAr: 'نصف يوم',
-      descEn: 'Quiet sands where Vasco da Gama landed in 1498, suited to evening walks during recovery.',
-      descAr: 'شاطئ هادئ حيث رسا فاسكو دا غاما عام ١٤٩٨، مناسب للمشي المسائي أثناء التعافي.',
-    },
-  ];
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: isRtl ? 'الرئيسية' : 'Home', url: `https://www.treatinkerala.com/${locale}` },
+    { name: isRtl ? 'جولات كيرلا' : 'Kerala Tours', url: `https://www.treatinkerala.com/${locale}/kerala-experience` },
+  ]);
+
+  const itemListSchema = getItemListSchema(
+    isRtl ? 'جولات كيرلا الموجهة والمريحة' : 'Kerala Guided Recovery & Companion Tours',
+    KERALA_TOURS.map((tour) => ({
+      name: isRtl ? tour.titleAr : tour.titleEn,
+      url: `https://www.treatinkerala.com/${locale}/kerala-experience/${tour.slug}`,
+    }))
+  );
 
   return (
     <div className="page-top border-b border-dotted border-[#1B4332]/25 bg-[#FAF7F2] pb-16 lg:pb-24">
-      <div className="container-site">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      />
+
+      <div className="container-site space-y-12">
         {/* Header */}
-        <div className="mb-10 max-w-2xl space-y-4">
-          <span className="eyebrow block">{isRtl ? 'بين المواعيد' : 'Between appointments'}</span>
+        <div className="max-w-3xl space-y-4">
+          <span className="eyebrow block">
+            {isRtl ? 'جولات وإقامات هادئة' : 'Guided tours & recovery stays'}
+          </span>
           <h1 className="type-hero">
-            {isRtl ? 'كيرلا بين المواعيد.' : 'Kerala between appointments.'}
+            {isRtl ? 'اكتشف كيرلا بإيقاع هادئ ومريح.' : 'Experience Kerala at a gentle pace.'}
           </h1>
-          <p className="copy">
+          <p className="copy max-w-2xl">
             {isRtl
-              ? 'المياه الخلفية والتلال والشواطئ للمرضى ومرافقيهم.'
-              : 'Backwaters, hills and beaches for recovering patients and their companions.'}
+              ? 'رحلات خاصة ومنسقة بالتعاون مع شركاء سياحة وضيافة مرخصين في كيرلا، مصممة لمرافقي المرضى أو للضيوف بعد موافقة الطبيب المعالج. نرسل عرضاً مكتوباً مخصصاً حسب التواريخ وعدد المسافرين.'
+              : 'Private, unhurried journeys coordinated with licensed Kerala hospitality and tour partners — designed for family companions, pre-treatment stays, and guests cleared for travel by their doctor. Every itinerary is quoted in a custom written proposal.'}
           </p>
         </div>
 
-        {/* Tours */}
-        <ul className="grid grid-cols-1 border-s border-t border-dotted border-[#1B4332]/25 sm:grid-cols-2 lg:grid-cols-3">
-          {tours.map((tour) => (
-            <li key={tour.titleEn} className="flex">
-              <div className="flex flex-1 flex-col justify-between gap-6 border-e border-b border-dotted border-[#1B4332]/25 p-5 sm:p-6">
-                <div className="space-y-2">
-                  <h2 className="type-h4">{isRtl ? tour.titleAr : tour.titleEn}</h2>
-                  <p className="text-sm leading-relaxed text-[#4A5C52]">
-                    {isRtl ? tour.descAr : tour.descEn}
-                  </p>
-                </div>
-                <p className="text-xs font-medium text-[#5D6B64]">
-                  {isRtl ? tour.locAr : tour.locEn}
-                  <span aria-hidden="true" className="mx-1.5 text-[#1B4332]/25">·</span>
-                  {isRtl ? tour.durationAr : tour.durationEn}
-                </p>
+        {/* Filterable Tour Cards */}
+        <ToursGridClient tours={KERALA_TOURS} locale={locale} />
+
+        {/* Transparency & Safety Note */}
+        <div className="rounded-2xl border border-[#1B4332]/15 bg-white p-6 sm:p-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl space-y-2">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#1B4332]">
+                <ShieldCheck className="h-4.5 w-4.5 text-[#2D6A4F]" aria-hidden="true" />
+                <span>
+                  {isRtl ? 'ملاحظة السلامة والتنسيق المرخص' : 'Safety & licensed partner note'}
+                </span>
               </div>
-            </li>
-          ))}
-        </ul>
+              <p className="text-sm leading-relaxed text-[#3D4A43]">
+                {isRtl
+                  ? 'تُنفَّذ الإقامات والرحلات الليلية بالتعاون مع مشغلي سياحة وضيافة مرخصين محلياً في كيرلا. بالنسبة للمرضى بعد الجراحة، يرجى عدم حجز أي جولة برية أو بحرية إلا بعد الحصول على موافقة الطبيب المعالج، مع إبلاغنا مسبقاً بأي احتياجات حركية أو غذائية حلال.'
+                  : 'Overnight stays and transport are operated by licensed local Kerala hospitality and tour partners. Recovering patients should always confirm fit-to-travel clearance with their treating physician before booking road or boat excursions. Share any wheelchair or Halal dining needs upfront so we plan accordingly.'}
+              </p>
+            </div>
 
-        {/* Companions */}
-        <div className="mt-16 max-w-3xl space-y-5 border-t border-dotted border-[#1B4332]/25 pt-10">
-          <span className="eyebrow block">{isRtl ? 'لمرافقيك' : 'For companions'}</span>
-          <h2 className="type-title">
-            {isRtl ? 'دعم يرافقك.' : 'Support for companions.'}
-          </h2>
-          <p className="max-w-xl text-base leading-relaxed text-[#4A5C52]">
-            {isRtl
-              ? 'بينما يكون المريض في المستشفى، نرتب للمرافق جولة وتنقلات وفندقاً قريباً.'
-              : 'While the patient is at the hospital, we arrange sightseeing, shopping and a hotel nearby.'}
-          </p>
-
-          <ul className="divide-y divide-dotted divide-[#1B4332]/25 border-y border-dotted border-[#1B4332]/25 text-sm leading-relaxed text-[#3D4A43]">
-            <li className="py-2.5">{isRtl ? 'إقامة مريحة قريبة من المريض' : 'A comfortable stay close to the patient'}</li>
-            <li className="py-2.5">{isRtl ? 'دعم متاح على مدار الساعة' : 'A support desk available around the clock'}</li>
-          </ul>
-
-          <div className="pt-1">
-            <Link
-              href="/get-estimate"
-              className="btn-primary min-h-12 px-7 py-3.5 text-base"
-            >
-              {tCommon('getEstimate')}
-            </Link>
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch shrink-0">
+              <a
+                href={`https://wa.me/${SITE_CONFIG.whatsappRaw}?text=${encodeURIComponent(
+                  isRtl
+                    ? 'مرحباً علاج في كيرلا، أود عرضاً مخصصاً لجولة مريحة في كيرلا لعائلتي.'
+                    : 'Hello TreatInKerala, I would like a custom proposal for a gentle Kerala tour for my family.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary min-h-12 justify-center gap-2 px-6 py-3 text-sm"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{isRtl ? 'اطلب عرض جولة عبر واتساب' : 'Request tour proposal'}</span>
+              </a>
+              <Link
+                href="/packages"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#1B4332]/25 px-5 py-2.5 text-sm font-semibold text-[#1B4332] transition-colors hover:bg-[#FAF7F2]"
+              >
+                {isRtl ? 'عرض باقات التنسيق الطبي' : 'View concierge packages'}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

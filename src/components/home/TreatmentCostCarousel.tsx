@@ -4,6 +4,7 @@ import React from 'react';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { ArrowRight } from 'lucide-react';
+import { INDICATIVE_PRICING, PRICING_DISCLAIMER, formatUsdRange, formatAedRange } from '@/lib/pricing';
 
 interface TreatmentItem {
   id: string;
@@ -23,8 +24,8 @@ const TREATMENTS: TreatmentItem[] = [
     id: 'cardiac',
     titleEn: 'Cardiac Surgery & Valve Repair',
     titleAr: 'جراحة القلب المفتوح واستبدال الصمامات',
-    keralaPriceUsd: '$5,500 – $8,500',
-    keralaPriceAed: '20,000 – 31,000 د.إ',
+    keralaPriceUsd: formatUsdRange(INDICATIVE_PRICING.cardiac.keralaMin, INDICATIVE_PRICING.cardiac.keralaMax),
+    keralaPriceAed: formatAedRange(INDICATIVE_PRICING.cardiac.keralaMin, INDICATIVE_PRICING.cardiac.keralaMax),
     typicalStayEn: '10–14 days stay',
     typicalStayAr: 'إقامة ١٠–١٤ يوماً',
     hospitalEn: 'Aster MIMS & Meitra',
@@ -35,8 +36,8 @@ const TREATMENTS: TreatmentItem[] = [
     id: 'ortho',
     titleEn: 'Knee & Hip Joint Replacement',
     titleAr: 'استبدال مفصل الركبة والحوض',
-    keralaPriceUsd: '$4,200 – $6,500',
-    keralaPriceAed: '15,500 – 24,000 د.إ',
+    keralaPriceUsd: formatUsdRange(INDICATIVE_PRICING.orthopaedics.keralaMin, INDICATIVE_PRICING.orthopaedics.keralaMax),
+    keralaPriceAed: formatAedRange(INDICATIVE_PRICING.orthopaedics.keralaMin, INDICATIVE_PRICING.orthopaedics.keralaMax),
     typicalStayEn: '7–12 days stay',
     typicalStayAr: 'إقامة ٧–١٢ يوماً',
     hospitalEn: 'Baby Memorial & Aster',
@@ -47,8 +48,8 @@ const TREATMENTS: TreatmentItem[] = [
     id: 'ayurveda',
     titleEn: 'Ayurveda Panchakarma & Detox',
     titleAr: 'الأيورفيدا والبانشاكارما والاستشفاء',
-    keralaPriceUsd: '$1,200 – $2,800',
-    keralaPriceAed: '4,400 – 10,200 د.إ',
+    keralaPriceUsd: formatUsdRange(INDICATIVE_PRICING.ayurveda.keralaMin, INDICATIVE_PRICING.ayurveda.keralaMax),
+    keralaPriceAed: formatAedRange(INDICATIVE_PRICING.ayurveda.keralaMin, INDICATIVE_PRICING.ayurveda.keralaMax),
     typicalStayEn: '14–21 days retreat',
     typicalStayAr: 'إقامة ١٤–٢١ يوماً',
     hospitalEn: 'Kottakkal Arya Vaidya Partners',
@@ -57,10 +58,10 @@ const TREATMENTS: TreatmentItem[] = [
   },
   {
     id: 'oncology',
-    titleEn: 'Oncology & Precision CyberKnife',
-    titleAr: 'علاج الأورام وجراحة سايبر نايف',
-    keralaPriceUsd: '$5,000 – $9,000',
-    keralaPriceAed: '18,500 – 33,000 د.إ',
+    titleEn: 'Oncology & Precision Radiotherapy',
+    titleAr: 'علاج الأورام والعلاج الإشعاعي الدقيق',
+    keralaPriceUsd: formatUsdRange(INDICATIVE_PRICING.oncology.keralaMin, INDICATIVE_PRICING.oncology.keralaMax),
+    keralaPriceAed: formatAedRange(INDICATIVE_PRICING.oncology.keralaMin, INDICATIVE_PRICING.oncology.keralaMax),
     typicalStayEn: '14–20 days care',
     typicalStayAr: 'رعاية ١٤–٢٠ يوماً',
     hospitalEn: 'MVR Cancer Centre & Aster',
@@ -71,8 +72,8 @@ const TREATMENTS: TreatmentItem[] = [
     id: 'dental',
     titleEn: 'Full Mouth Dental Implants',
     titleAr: 'زراعة الأسنان وتجميل الابتسامة',
-    keralaPriceUsd: '$600 – $2,500',
-    keralaPriceAed: '2,200 – 9,200 د.إ',
+    keralaPriceUsd: formatUsdRange(INDICATIVE_PRICING.dental.keralaMin, INDICATIVE_PRICING.dental.keralaMax),
+    keralaPriceAed: formatAedRange(INDICATIVE_PRICING.dental.keralaMin, INDICATIVE_PRICING.dental.keralaMax),
     typicalStayEn: '3–7 days stay',
     typicalStayAr: 'إقامة ٣–٧ أيام',
     hospitalEn: 'NABH Dental Centres',
@@ -137,6 +138,10 @@ export default function TreatmentCostCarousel() {
             </Link>
           </li>
         </ul>
+
+        <p className="mt-4 text-xs leading-relaxed text-[#5D6B64]">
+          {isRtl ? PRICING_DISCLAIMER.ar : PRICING_DISCLAIMER.en}
+        </p>
       </div>
     </section>
   );

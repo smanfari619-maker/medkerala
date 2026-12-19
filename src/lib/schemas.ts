@@ -294,3 +294,37 @@ export function getItemListSchema(name: string, items: { name: string; url: stri
     }))
   };
 }
+
+export function getTouristTripSchema(locale: string, tour: {
+  slug: string;
+  titleEn: string;
+  titleAr: string;
+  descriptionEn: string;
+  descriptionAr: string;
+  image: string;
+  bestForEn: string;
+  bestForAr: string;
+  itinerary: { titleEn: string; titleAr: string; descEn: string; descAr: string }[];
+}) {
+  const isAr = locale === 'ar';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    'name': isAr ? tour.titleAr : tour.titleEn,
+    'description': isAr ? tour.descriptionAr : tour.descriptionEn,
+    'url': `${BASE_URL}/${locale}/kerala-experience/${tour.slug}`,
+    'image': `${BASE_URL}${tour.image}`,
+    'touristType': isAr ? tour.bestForAr : tour.bestForEn,
+    'provider': { '@id': ORG_ID },
+    'itinerary': {
+      '@type': 'ItemList',
+      'numberOfItems': tour.itinerary.length,
+      'itemListElement': tour.itinerary.map((day, idx) => ({
+        '@type': 'ListItem',
+        'position': idx + 1,
+        'name': isAr ? day.titleAr : day.titleEn,
+        'description': isAr ? day.descAr : day.descEn,
+      })),
+    },
+  };
+}

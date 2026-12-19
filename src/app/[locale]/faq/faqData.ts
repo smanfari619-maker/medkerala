@@ -46,8 +46,8 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: 'costs',
     qEn: 'Are there any hidden coordination fees or markups when using TreatInKerala?',
     qAr: 'هل توجد أي رسوم خفية أو زيادات في الأسعار عند التعامل مع خدمة علاج في كيرلا؟',
-    aEn: 'No. TreatInKerala guarantees 100% financial transparency. Our coordination, Arabic translator support, airport pick-up, and medical estimate reviews are completely complimentary to the patient. You pay partner hospitals directly at their official institutional rates with zero agent commissions or hidden markups.',
-    aAr: 'لا، نضمن لك الشفافية المالية التامة بنسبة 100%. فخدمات التنسيق الطبي، والمترجم العربي المرافق، والاستقبال من المطار، ومراجعة التقارير الطبية الأولية مجانية بالكامل للمريض. ويدفع المريض تكاليف العلاج للمستشفى مباشرة وفق الفواتير الرسمية المعتمدة دون أي عمولات إضافية أو رسوم خفية.',
+    aEn: 'No hidden markups are added to your hospital bill. You pay partner hospitals directly against their official itemised invoice. Optional coordination and travel concierge services (airport transfers, Arabic interpreter support, accommodation, visa coordination) are quoted transparently upfront and agreed in writing before you travel.',
+    aAr: 'لا نضيف أي زيادات أو عمولات مخفية على فاتورة المستشفى؛ إذ تدفع مباشرة للمستشفى مقابل فاتورته الرسمية المفصلة. أما خدمات التنسيق والكونسيرج الاختيارية (الاستقبال من المطار، المترجم العربي، الإقامة، تنسيق التأشيرة) فتُقدَّم بأسعار واضحة ومتفق عليها كتابياً قبل السفر.',
   },
   {
     id: 'payment-insurance',

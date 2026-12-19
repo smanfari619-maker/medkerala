@@ -156,15 +156,15 @@ export default async function PatientStoriesPage({ params }: Props) {
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-[#4A5C52]">
             {isRtl
-              ? 'نرسل تقاريرك إلى رؤساء الأقسام في هذه المراكز لمراجعة مجانية.'
-              : 'We route your reports to the clinical heads at these hospitals for a free review.'}
+              ? 'ننسق عرض تقاريرك على رؤساء الأقسام في هذه المراكز للحصول على خطة علاجية واضحة.'
+              : 'We route your reports to the clinical heads at these hospitals for a written treatment plan.'}
           </p>
           <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:gap-7">
             <Link
               href="/get-estimate"
               className="btn-primary min-h-12 px-7 py-3.5 text-base"
             >
-              {isRtl ? 'اطلب تقديراً مجانياً' : 'Get a free estimate'}
+              {isRtl ? 'اطلب تقدير التكلفة' : 'Request an estimate'}
             </Link>
             <a
               href={`https://wa.me/${SITE_CONFIG.whatsappRaw}`}

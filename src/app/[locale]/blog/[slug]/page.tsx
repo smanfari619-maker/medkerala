@@ -500,7 +500,7 @@ export default async function BlogPostPage({ params }: Props) {
     howToSchema = getHowToSchema(
       isRtl ? 'كيفية التخطيط لرحلتك العلاجية إلى كالكوت' : 'How to Plan Your Medical Journey to Calicut',
       isRtl ? [
-        { name: 'الخطوة الأولى: أرسل التقارير للاستشارة', text: 'شارك تقاريرك الطبية الحالية عبر بوابتنا الإلكترونية أو واتساب للحصول على استشارة مجانية.' },
+        { name: 'الخطوة الأولى: أرسل التقارير للتقييم', text: 'شارك تقاريرك الطبية الحالية عبر نموذجنا أو واتساب لتنسيق مراجعتها لدى المستشفيات الشريكة.' },
         { name: 'الخطوة الثانية: استلم تقدير التكلفة', text: 'احصل على عرض أسعار وخطة علاج متكاملة مخصصة لحالتك خلال 48 ساعة.' },
         { name: 'الخطوة الثالثة: اطلب خطاب التأشيرة', text: 'اختر المستشفى المفضل وسنصدر لك خطاب دعوة التأشيرة فوراً.' },
         { name: 'الخطوة الرابعة: قدم على التأشيرة الإلكترونية', text: 'املأ نموذج التأشيرة الطبية للهند عبر الإنترنت بـ 5 دقائق.' },
@@ -551,13 +551,13 @@ export default async function BlogPostPage({ params }: Props) {
     howToSchema = getHowToSchema(
       isRtl ? 'كيف تخطط لاستبدال مفصل الركبة بالروبوت في كيرلا' : 'How to Plan Robotic Knee Replacement in Kerala',
       isRtl ? [
-        { name: 'الاستشارة والتقييم', text: 'أرسل أشعة X-ray أو الرنين للركبة لتقييم الحالة مجاناً وبناء النموذج ثلاثي الأبعاد.' },
+        { name: 'الاستشارة والتقييم', text: 'أرسل أشعة X-ray أو الرنين للركبة لتنسيق مراجعتها لدى جراحي العظام في المستشفيات الشريكة.' },
         { name: 'اختيار الغرسات الطبية', text: 'يستخدم جراحونا غرسات التيتانيوم والسيراميك المعتمدة من FDA الأمريكية.' },
         { name: 'السفر والإقامة', text: 'رحلات مباشرة قصيرة (3.5 ساعات من الخليج) وإقامات ملائمة للثقافة الخليجية.' },
         { name: 'العملية الجراحية بالروبوت', text: 'تتم الجراحة بدقة 0.5 ملم في مستشفيات كيرلا المعتمدة دولياً JCI.' },
         { name: 'التأهيل والمشي في 24 ساعة', text: 'المشي في اليوم الأول وجلسات علاج طبيعي يومية لاستعادة الحركة قبل السفر.' }
       ] : [
-        { name: 'Initial Consultation', text: 'Share your X-rays or MRI scans for free 3D virtual modeling by our orthopedic surgeons.' },
+        { name: 'Initial Consultation', text: 'Share your X-rays or MRI scans for review by orthopedic surgeons at our partner hospitals.' },
         { name: 'Implant Selection', text: 'We exclusively use US FDA-approved titanium/ceramic implants for long-lasting performance.' },
         { name: 'Travel & Accommodation', text: 'Enjoy short 3.5-hour direct flights from GCC and culturally customized Halal stays.' },
         { name: 'Robotic Surgical Procedure', text: 'Surgery is executed with sub-millimeter precision at a JCI-accredited facility.' },
@@ -568,13 +568,13 @@ export default async function BlogPostPage({ params }: Props) {
     howToSchema = getHowToSchema(
       isRtl ? 'خطوات رحلة علاج أطفال الأنابيب في كيرلا' : 'Step-by-Step IVF Journey in Kerala',
       isRtl ? [
-        { name: 'المراجعة الطبية الأولية', text: 'إرسال الفحوصات الهرمونية الحالية للحصول على خطة علاج مجانية مخصصة.' },
+        { name: 'المراجعة الطبية الأولية', text: 'إرسال الفحوصات الهرمونية الحالية لتنسيق خطة علاج مخصصة من مركز الخصوبة الشريك.' },
         { name: 'إصدار التأشيرة والسفر', text: 'استخراج التأشيرة الطبية الإلكترونية خلال 24 ساعة والوصول في اليوم الثاني من الدورة.' },
         { name: 'تنشيط المبيض ومتابعة السونار', text: 'إعطاء بروتوكول التنشيط ومتابعة نمو البويضات بدقة كل 48 ساعة.' },
         { name: 'سحب البويضات والتلقيح المجهري', text: 'سحب البويضات بدون ألم والتلقيح بتقنية الحقن المجهري ICSI وفحص الأجنة PGT.' },
         { name: 'إرجاع الجنين والعودة للوطن', text: 'نقل الجنين عالي الجودة في اليوم الخامس، والسفر للوطن بعد 24-48 ساعة.' }
       ] : [
-        { name: 'Initial Medical Evaluation', text: 'Share current hormonal profiles for a free customized treatment blueprint.' },
+        { name: 'Initial Medical Evaluation', text: 'Share current hormonal profiles to coordinate a customized treatment blueprint from a partner fertility centre.' },
         { name: 'E-Visa & Travel', text: 'Receive hospital invitation letter within 24 hours and arrive on Day 2 of menstrual cycle.' },
         { name: 'Ovarian Stimulation & Monitoring', text: 'Targeted gonadotropin injections and ultrasound tracking every 48 hours.' },
         { name: 'Painless Egg Retrieval & ICSI', text: 'Egg collection under mild sedation, ICSI fertilization, and PGT embryo screening.' },
@@ -612,20 +612,20 @@ export default async function BlogPostPage({ params }: Props) {
         { name: 'Flapless Guided Implant Placement', text: 'Minimally invasive titanium implant placement under local anesthesia on Day 2.' },
         { name: 'In-House CAD/CAM Milling', text: 'Monolithic zirconia bridge milled with precision while you tour Kerala.' },
         { name: 'Trial Fitting & Occlusion Check', text: 'Verifying bite alignment and esthetic smile line in the dental suite.' },
-        { name: 'Permanent Cementation & Lifetime Warranty', text: 'Fixing your permanent radiant smile and issuing your international implant passport.' }
+        { name: 'Final Prosthetic Placement & Manufacturer Warranty', text: 'Securing your final ceramic bridge and issuing your implant documentation and manufacturer warranty.' }
       ]
     );
   } else if (slug === 'cancer-treatment-oncology-kerala-costs-guide') {
     howToSchema = getHowToSchema(
       isRtl ? 'كيف يتم التخطيط لعلاج السرطان في كيرلا' : 'How Cancer Treatment is Planned in Kerala',
       isRtl ? [
-        { name: 'التقييم المجاني من لجنة الأورام', text: 'إرسال تقارير الخزعة والأشعة المقطعية لمراجعتها من قِبل لجنة الأورام المشتركة خلال 48 ساعة.' },
+        { name: 'تقييم لجنة الأورام بالمستشفى الشريك', text: 'إرسال تقارير الخزعة والأشعة المقطعية لتنسيق مراجعتها من قِبل لجنة الأورام في المستشفى الشريك.' },
         { name: 'إصدار التأشيرة الطبية الإلكترونية', text: 'استلام خطاب دعوة المستشفى الرسمي لاستخراج التأشيرة الطبية للهند خلال 24 ساعة.' },
         { name: 'فحص PET-CT الرقمي وإعادة التقييم', text: 'إجراء الفحوصات والمسح البوزيتروني في اليوم الأول لتحديد مرحلة الورم بدقة.' },
         { name: 'تنفيذ البروتوكول العلاجي', text: 'بدء الجلسات الإشعاعية الموجهة بتروبيم أو الكيماوي أو الجراحة بالروبوت في بيئة معقمة.' },
         { name: 'الرعاية التأهيلية الداعمة', text: 'برامج التغذية وجلسات الأيورفيدا الطبية لتخفيف الإجهاد واستعادة القوة قبل السفر.' }
       ] : [
-        { name: 'Free Tumor Board Evaluation', text: 'Submit biopsy reports and scans for joint review by senior oncologists within 48 hours.' },
+        { name: 'Tumor Board Evaluation', text: 'Submit biopsy reports and scans to coordinate review by senior oncologists at a partner hospital.' },
         { name: 'E-Medical Visa Invitation', text: 'Receive official hospital visa invitation letter for fast-track processing within 24 hours.' },
         { name: 'Digital PET-CT Restaging', text: 'Complete day-one diagnostic restaging to pinpoint tumor margins with sub-millimeter precision.' },
         { name: 'Therapy Administration', text: 'Commence targeted TrueBeam radiotherapy, chemotherapy cycles, or robotic surgery.' },
@@ -636,13 +636,13 @@ export default async function BlogPostPage({ params }: Props) {
     howToSchema = getHowToSchema(
       isRtl ? 'خطوات عملية تكميم المعدة بالمنظار في كيرلا' : 'Step-by-Step Laparoscopic Sleeve Gastrectomy in Kerala',
       isRtl ? [
-        { name: 'التقييم الأيضي الأولي', text: 'إرسال الوزن والطول والتاريخ المرضي للتقييم المجاني من قِبل جراح السمنة.' },
+        { name: 'التقييم الأيضي الأولي', text: 'إرسال الوزن والطول والتاريخ المرضي لتنسيق التقييم مع جراح السمنة في المستشفى الشريك.' },
         { name: 'الوصول والفحوصات الشاملة', text: 'إجراء فحوصات الدم، وتخطيط القلب، ومنظار المعدة التشخيصي في اليوم الأول.' },
         { name: 'العملية بالمنظار والدباسات الأمريكية', text: 'إجراء التكميم خلال 60 دقيقة بدباسات FDA ثلاثية وفحص التسريب المباشر.' },
         { name: 'المشي وبدء مرحلة السوائل', text: 'المشي بعد 4 ساعات وبدء شرب السوائل الشفافة بعد أشعة الصبغة في اليوم الثاني.' },
         { name: 'الخروج وجدول التغذية', text: 'استلام الخطة الغذائية للأشهر القادمة وشهادة اللياقة للسفر والعودة للوطن بأمان.' }
       ] : [
-        { name: 'Initial Metabolic Assessment', text: 'Submit your BMI and medical history for free review by our bariatric surgical team.' },
+        { name: 'Initial Metabolic Assessment', text: 'Submit your BMI and medical history for review by a bariatric surgical team at a partner hospital.' },
         { name: 'Arrival & Pre-Op Diagnostics', text: 'Complete comprehensive blood panels, cardiology clearance, and endoscopy on Day 1.' },
         { name: 'Laparoscopic Keyhole Surgery', text: '60-minute procedure utilizing US FDA endoscopic tri-staplers with intraoperative leak test.' },
         { name: 'Early Walking & Liquid Diet', text: 'Walk within 4 hours and transition to clear liquids following contrast scan verification.' },
@@ -704,13 +704,13 @@ export default async function BlogPostPage({ params }: Props) {
     howToSchema = getHowToSchema(
       isRtl ? 'خطوات تجاوز قوائم انتظار NHS وإجراء الجراحة في كيرلا' : 'How UK & European Patients Schedule Surgery in Kerala',
       isRtl ? [
-        { name: 'إرسال التقارير الطبية والأشعة', text: 'مشاركة ملفات وأشعة NHS عبر بوابتنا الآمنة للتقييم المجاني من قِبل كبار الجراحين.' },
+        { name: 'إرسال التقارير الطبية والأشعة', text: 'مشاركة ملفات وأشعة NHS لتنسيق مراجعتها مع كبار الجراحين في المستشفيات الشريكة.' },
         { name: 'استلام خطة الأسعار الثابتة', text: 'الحصول على عرض سعر شفاف شامل كافة تكاليف الجراحة والإقامة والنقاهة خلال 48 ساعة.' },
         { name: 'إصدار التأشيرة الطبية السريعة', text: 'استخراج التأشيرة الطبية الإلكترونية للهند عبر الإنترنت خلال 3 إلى 4 أيام بخطاب دعوة معتمد.' },
         { name: 'الوصول والفحوصات في 24 ساعة', text: 'استقبال خاص من المطار وإتمام فحوصات ما قبل الجراحة في اليوم الأول من الوصول.' },
         { name: 'إجراء العملية والنقاهة التأهيلية', text: 'إجراء الجراحة بأحدث الروبوتات الطبية وبدء التأهيل الطبيعي قبل العودة للوطن بتصريح السفر.' }
       ] : [
-        { name: 'Submit NHS Medical Reports & Scans', text: 'Share your diagnostic imaging and clinical records for free review by our senior consultant panel.' },
+        { name: 'Submit NHS Medical Reports & Scans', text: 'Share your diagnostic imaging and clinical records for review by senior consultants at partner hospitals.' },
         { name: 'Receive Fixed-Price Treatment Plan', text: 'Get an all-inclusive binding package estimate covering surgery, private suite, and rehab within 48 hours.' },
         { name: 'Fast-Track e-Medical Visa', text: 'Receive our official hospital invitation letter and obtain your Indian e-visa online within 3 to 4 days.' },
         { name: 'Arrival & Pre-Op Diagnostics', text: 'Direct airport reception, pre-anesthesia health screening, and surgical consultation on Day 1.' },
@@ -806,13 +806,13 @@ export default async function BlogPostPage({ params }: Props) {
     howToSchema = getHowToSchema(
       isRtl ? 'خطوات برنامج تأهيل السكتة الدماغية واستعادة الحركة في كيرلا' : 'How Integrative Stroke Rehabilitation Works in Kerala',
       isRtl ? [
-        { name: 'التقييم الطبي ومراجعة أشعة الرنين مجاناً', text: 'أرسل تقارير الأشعة المقطعية والرنين المغناطيسي وفيديو لحركة المريض ليراجعها كبار أطباء الأعصاب.' },
+        { name: 'تقييم ومراجعة أشعة الرنين بالمستشفى الشريك', text: 'أرسل تقارير الأشعة المقطعية والرنين المغناطيسي وفيديو لحركة المريض لتنسيق مراجعتها مع أطباء الأعصاب الشركاء.' },
         { name: 'استلام الخطة التأهيلية وعرض السعر الشامل', text: 'احصل على جدول زمني مخصص (28 أو 42 يوماً) وعرض سعر شفاف شامل الإقامة والعلاجات للمريض والمرافق.' },
         { name: 'إصدار التأشيرة وترتيبات السفر والكراسي المتحركة', text: 'نصدر خطاب التأشيرة الطبية وننسق خدمة الكراسي المتحركة من باب الطائرة بمطار كوزيكود أو كوتشين.' },
         { name: 'بدء البرنامج المكثف (العلاج الطبيعي والأيورفيدا)', text: 'تلقي 4 إلى 6 ساعات يومياً من أجهزة المشي الروبوتية، وعلاج النطق، والكمادات الحليبية (نافاراكيزي).' },
         { name: 'استعادة الحركة والتوازن والعودة ببرنامج منزلي', text: 'تحقيق استقلالية المشي والاعتماد على النفس، واستلام برنامج التمارين والمقويات العصبية للمنزل.' }
       ] : [
-        { name: 'Free Neuro-Consultation & MRI Scan Review', text: 'Submit brain MRI/CT scans and mobility video for multidisciplinary review by neurologists and Ayurvedic Vaidyas.' },
+        { name: 'Neuro-Consultation & MRI Scan Review', text: 'Submit brain MRI/CT scans and mobility video for multidisciplinary review coordinated with partner neurologists and Ayurvedic Vaidyas.' },
         { name: 'Receive Structured Roadmap & All-Inclusive Quote', text: 'Receive a personalized 28-to-42 day recovery plan and fixed binding quote covering private suite and companion care.' },
         { name: 'Fast-Track Medical Visa & Wheelchair Airport Care', text: 'Obtain e-Medical Visas with our invitation letter, accompanied by specialized tarmac wheelchair airport transfer.' },
         { name: 'Daily 4–6 Hour Intensive Dual-Modality Therapy', text: 'Engage in robotic gait training, speech therapy, and neuromuscular Navarakkizhi herbal milk therapies daily.' },
@@ -997,8 +997,8 @@ export default async function BlogPostPage({ params }: Props) {
                 </h4>
                 <p className="text-sm text-text-muted leading-relaxed max-w-sm">
                   {locale === 'ar'
-                    ? 'أرسل لنا تقاريرك الطبية وسنعد لك تقرير الأسعار المناسب لحالتك مجاناً وبدون التزام.'
-                    : 'Share your records with our panel doctors and receive a free estimate within 48 hours.'}
+                    ? 'أرسل لنا تقاريرك الطبية وسننسق مع المستشفيات الشريكة لإعداد خطة وتقدير تكلفة مناسب لحالتك.'
+                    : 'Share your records so we can coordinate a hospital estimate from partner specialists within 48 hours.'}
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">

@@ -28,7 +28,7 @@ export default async function PrivacyPage({ params }: Props) {
 
   const content = isRtl ? {
     title: 'سياسة الخصوصية',
-    subtitle: 'آخر تحديث: يونيو ٢٠٢٦',
+    subtitle: 'آخر تحديث: ديسمبر ٢٠٢٦',
     intro: 'في علاج في كيرلا، نلتزم بحماية خصوصيتك وسرية بياناتك الطبية والشخصية. توضح هذه السياسة كيفية جمع واستخدام وحماية معلوماتك عند استخدام نموذج التقدير والخدمات التابعة لنا.',
     sections: [
       {
@@ -60,7 +60,7 @@ export default async function PrivacyPage({ params }: Props) {
     footer: 'إذا كانت لديك أي استفسارات حول سياسة الخصوصية الخاصة بنا، يرجى التواصل مع فريق الخصوصية لدينا.'
   } : {
     title: 'Privacy Policy',
-    subtitle: 'Last Updated: June 2026',
+    subtitle: 'Last Updated: December 2026',
     intro: 'At TreatInKerala, we are committed to protecting your privacy and the confidentiality of your medical and personal details. This policy describes how we collect, use, and safeguard your information when using our estimate forms and concierge services.',
     sections: [
       {

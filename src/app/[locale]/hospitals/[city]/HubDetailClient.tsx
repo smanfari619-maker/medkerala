@@ -129,7 +129,7 @@ export default function HubDetailClient({ hub, allHubs }: Props) {
                   href="/get-estimate"
                   className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1B4332] underline decoration-[#1B4332]/30 underline-offset-4 transition-colors hover:decoration-[#1B4332]"
                 >
-                  {isRtl ? 'اطلب تقديراً طبياً' : 'Request a free estimate'}
+                  {isRtl ? 'اطلب تقديراً طبياً' : 'Request an estimate'}
                 </Link>
               </div>
             </div>
@@ -152,7 +152,7 @@ export default function HubDetailClient({ hub, allHubs }: Props) {
               </ul>
 
               <p className="text-xs font-semibold text-[#2D6A4F]">
-                {isRtl ? 'خدمة تنسيق مجانية · صفر عمولات' : 'Free concierge service · Zero markup'}
+                {isRtl ? 'تسعير تنسيق واضح · فوترة مباشرة للمستشفى' : 'Upfront concierge fees · Direct hospital billing'}
               </p>
             </div>
 
@@ -181,7 +181,7 @@ export default function HubDetailClient({ hub, allHubs }: Props) {
               {isRtl ? 'استقبال عند البوابة ومساعدة بالكراسي المتحركة والأمتعة.' : 'Gate-side greeting, wheelchair assistance and luggage handling.'}
             </li>
             <li className="py-3">
-              {isRtl ? 'شريحة اتصال هندية مجانية مع إنترنت.' : 'Complimentary Indian SIM card with mobile data.'}
+              {isRtl ? 'المساعدة في شريحة اتصال هندية عند الوصول.' : 'Assistance arranging a local Indian SIM card on arrival.'}
             </li>
             <li className="py-3">
               {isRtl ? 'نقل مباشر إلى المستشفى أو السكن.' : 'Direct transfer to your hospital room or accommodation.'}

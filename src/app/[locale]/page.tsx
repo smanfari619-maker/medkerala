@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : 'Treatment in Kerala | JCI Hospitals & Costs | TreatInKerala';
 
   const description = isAr
-    ? 'تربطك علاج في كيرلا بأفضل مستشفيات كيرلا المعتمدة دولياً، وكبار الجراحين، ومراكز الأيورفيدا الأصلية. خدمات استقبال وتنسيق طبي وتأشيرات واستشارة مجانية.'
-    : 'TreatInKerala connects international patients to Kerala\'s best JCI-accredited hospitals, renowned surgeons, and authentic Ayurveda centres. Complete medical concierge with zero markup.';
+    ? 'تربطك علاج في كيرلا بأفضل مستشفيات كيرلا المعتمدة دولياً، وكبار الجراحين، ومراكز الأيورفيدا الأصلية. خدمات استقبال وتنسيق طبي وتأشيرات بتسعير واضح وفوترة مباشرة للمستشفى.'
+    : 'TreatInKerala connects international patients to Kerala\'s best JCI-accredited hospitals, renowned surgeons, and authentic Ayurveda centres. Direct hospital billing with transparent concierge fees.';
 
   return buildPageMetadata({
     locale,
@@ -75,7 +75,7 @@ export default async function HomePage({ params }: Props) {
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#06120C]/85 via-[#06120C]/25 to-transparent sm:h-2/3 sm:via-[#06120C]/30" />
 
         <div className="relative z-10 container-site pb-28 pt-32 sm:pb-16 sm:pt-36 lg:pb-20 lg:pt-40">
-          <div className="max-w-xl space-y-5 text-start sm:space-y-6">
+          <div className="max-w-xl space-y-2.5 text-start sm:space-y-3">
             <h1 className="type-hero text-white">
               {isRtl ? 'العلاج في كيرلا.' : 'Treatment in Kerala.'}
             </h1>
@@ -212,8 +212,8 @@ export default async function HomePage({ params }: Props) {
               </dt>
               <dd className="mt-2 text-sm leading-relaxed text-[#4A5C52]">
                 {isRtl
-                  ? 'التنسيق مجاني؛ تدفع للمستشفى مباشرة.'
-                  : 'Coordination is free; you pay the hospital directly.'}
+                  ? 'تدفع للمستشفى مباشرة؛ وتُحدَّد رسوم التنسيق بوضوح مسبقاً.'
+                  : 'You pay the hospital directly; coordination fees are quoted upfront.'}
               </dd>
             </div>
 
@@ -283,8 +283,8 @@ export default async function HomePage({ params }: Props) {
 
             <p className="max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
               {isRtl
-                ? 'نراجع تقاريرك مجاناً ونرسل خطة علاج من المستشفى خلال ٢٤ ساعة.'
-                : 'We review your reports for free and send a hospital treatment plan within 24 hours.'}
+                ? 'ننسق عرض تقاريرك على المستشفيات الشريكة ونرسل خطة علاجية واضحة.'
+                : 'We share your reports with partner hospitals and send a written treatment plan.'}
             </p>
 
             <div className="pt-1">

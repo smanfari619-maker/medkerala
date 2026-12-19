@@ -218,13 +218,13 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
         'برامج الأيورفيدا والتنقية',
         'جراحة العظام واستبدال المفاصل',
         'طلب تقدير التكلفة',
-        'استشارة طبية مجانية',
+        'طلب تقدير تكلفة العلاج',
       ]
     : [
         'Ayurveda & Panchakarma',
         'Joint & Orthopedic Surgery',
         'Get a cost estimate',
-        'Free medical consultation',
+        'Request treatment estimate',
       ];
 
   return (
@@ -292,7 +292,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
           <div className="bg-[#1B4332]/5 border-b border-[#1B4332]/8 px-4 py-2 text-[11px] text-[#4A5C52] flex items-center justify-between">
             <span className="flex min-w-0 items-center gap-1 font-medium">
               <Sparkles className="w-3 h-3 text-[#D4A96A] shrink-0" />
-              <span className="truncate">{isRtl ? 'تنسيق مجاني 100% بدون عمولات' : '100% Free Facilitation & Direct Rates'}</span>
+              <span className="truncate">{isRtl ? 'فوترة مباشرة · باقات تنسيق واضحة' : 'Direct Hospital Billing · Upfront Fees'}</span>
             </span>
 
             {!showLeadForm && !leadSubmitted && (
@@ -368,7 +368,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
                 <div className="flex items-center justify-between text-[#1B4332] font-semibold mb-2">
                   <div className="flex items-center gap-2">
                     <Mail className="w-4 h-4 text-[#D4A96A]" />
-                    <span>{isRtl ? 'احصل على عرض الأسعار المخصص' : 'Get Free Custom Hospital Quote'}</span>
+                    <span>{isRtl ? 'احصل على عرض الأسعار المخصص' : 'Request Custom Hospital Quote'}</span>
                   </div>
                   <button
                     type="button"
@@ -381,7 +381,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
                 </div>
                 <p className="text-xs text-[#5D6B64] mb-3">
                   {isRtl
-                    ? 'أدخل بياناتك لتصلك عروض الأسعار الرسمية من مستشفيات كيرلا المعتمدة مجاناً:'
+                    ? 'أدخل بياناتك لتنسيق عروض الأسعار الرسمية من مستشفيات كيرلا المعتمدة:'
                     : 'Share your details to receive custom hospital quotations & package options directly to your inbox:'}
                 </p>
 
@@ -448,7 +448,7 @@ export default function LiveChatWidget({ initialOpen = false }: { initialOpen?: 
                     ) : (
                       <>
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#BAD7B0]" />
-                        <span>{isRtl ? 'إرسال واستلام العروض' : 'Send & Get Free Consultation'}</span>
+                        <span>{isRtl ? 'إرسال طلب التقدير' : 'Send & Request Quote'}</span>
                       </>
                     )}
                   </button>

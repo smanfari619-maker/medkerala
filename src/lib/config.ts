@@ -15,8 +15,8 @@ export const SITE_CONFIG = {
   email: 'treatinkerala@gmail.com',
 
   // Pricing policies
-  coordinationFeeEn: 'COMPLIMENTARY',
-  coordinationFeeAr: 'مجاني ✓',
+  coordinationFeeEn: 'QUOTED UPFRONT',
+  coordinationFeeAr: 'تُحدد مسبقاً بوضوح',
 
   // Staging / Dev contact details
   officeAddressEn: 'Hilite Business Park, Near Bypass Junction, Calicut (Kozhikode), Kerala, India',

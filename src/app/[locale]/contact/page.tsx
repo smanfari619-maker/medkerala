@@ -16,9 +16,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: '/contact',
     title: isAr
       ? 'اتصل بنا | ابدأ رحلتك العلاجية في كيرلا'
-      : 'Contact TreatInKerala | Free Medical Coordination',
+      : 'Contact TreatInKerala | Medical Travel Coordination',
     description: isAr
-      ? 'تواصل مع سلمان أبو وفريق التنسيق الطبي لعلاج في كيرلا. أرسل استفساراتك حول تكاليف الجراحة، خطابات التأشيرة والاستقبال المجاني من المطار.'
+      ? 'تواصل مع سلمان أبو وفريق التنسيق الطبي لعلاج في كيرلا. أرسل استفساراتك حول تكاليف الجراحة وخطابات التأشيرة وباقات التنسيق.'
       : 'Get in touch with our team of personal care coordinators. Ask any questions about treatment costs, e-Medical visa letters, or Calicut airport arrivals.',
   });
 }

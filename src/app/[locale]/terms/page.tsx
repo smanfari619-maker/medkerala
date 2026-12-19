@@ -28,7 +28,7 @@ export default async function TermsPage({ params }: Props) {
 
   const content = isRtl ? {
     title: 'شروط الخدمة',
-    subtitle: 'آخر تحديث: يونيو ٢٠٢٦',
+    subtitle: 'آخر تحديث: ديسمبر ٢٠٢٦',
     intro: 'يرجى قراءة شروط الخدمة هذه بعناية. باستخدامك لموقع علاج في كيرلا وطلب تقدير التكلفة، فإنك توافق على الالتزام بهذه الشروط والأحكام.',
     sections: [
       {
@@ -44,7 +44,7 @@ export default async function TermsPage({ params }: Props) {
       {
         title: '٣. الدفع والتعامل المالي الشفاف',
         icon: Landmark,
-        text: 'يلتزم المريض بدفع تكاليف العلاج الطبي وغرفة الإقامة مباشرة إلى المستشفى المعالج وفقاً لسياسات الدفع الخاصة بهم وبدون أي رسوم خفية أو إضافية من علاج في كيرلا. خدمات التنسيق الأساسية التي نقدمها (الاستقبال، المترجم، خطاب التأشيرة) مجانية أو مشمولة في الباقات المحددة صراحة.'
+        text: 'يلتزم المريض بدفع تكاليف العلاج الطبي وغرفة الإقامة مباشرة إلى المستشفى المعالج وفقاً لسياسات الدفع الخاصة بهم وبدون أي رسوم مخفية على فواتير المستشفى. أما خدمات التنسيق والكونسيرج (الاستقبال، المترجم، تنسيق خطاب التأشيرة، حجوزات الإقامة) فتُقدَّم مقابل رسوم باقة واضحة يتم الاتفاق عليها مسبقاً كتابياً قبل السفر.'
       },
       {
         title: '٤. الخدمات اللوجستية والسفر',
@@ -60,7 +60,7 @@ export default async function TermsPage({ params }: Props) {
     footer: 'لأي استفسارات قانونية أو توضيحات إضافية حول شروط الخدمة، يرجى التواصل معنا.'
   } : {
     title: 'Terms of Service',
-    subtitle: 'Last Updated: June 2026',
+    subtitle: 'Last Updated: December 2026',
     intro: 'Please read these Terms of Service carefully. By using the TreatInKerala website, submitting an estimate request, or engaging our concierge services, you agree to comply with and be bound by the following terms.',
     sections: [
       {
@@ -76,7 +76,7 @@ export default async function TermsPage({ params }: Props) {
       {
         title: '3. Direct Hospital Payments',
         icon: Landmark,
-        text: 'Patients pay all clinical and hospital room bills directly to the treating hospital. TreatInKerala does not charge hidden markups or clinical commission fees to the patient. Basic coordination services (airport transfers, translation, invitation letters) are complimentary unless explicitly stated otherwise.'
+        text: 'Patients pay all clinical and hospital room bills directly to the treating hospital against its official invoice, with no hidden markups from TreatInKerala. Coordination and concierge services (airport transfers, interpretation, visa invitation letter coordination, accommodation bookings) are billed transparently under an upfront package fee agreed in writing before travel.'
       },
       {
         title: '4. Travel, Accommodation, & Visas',

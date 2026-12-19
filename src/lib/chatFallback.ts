@@ -49,12 +49,12 @@ const intents: Array<{
     keywords: ['cost', 'price', 'how much', 'quote', 'fee', 'charges', 'affordable', 'cheap', 'تكلفة', 'سعر', 'كم', 'رسوم', 'تسعيرة'],
     responses: {
       en: [
-        `Treatment costs in Kerala are 60–80% lower than the US, UK, or Gulf — with no compromise on quality. Our team prepares a free, itemized custom quotation from top accredited hospitals. Which treatment are you exploring? Share your WhatsApp or email and we'll send your quote within 24 hours.`,
-        "Kerala offers some of the most affordable medical care in the world. We'll collect your medical details and send you a free, transparent cost breakdown from our partner JCI/NABH hospitals — no hidden fees. What procedure do you need a quote for?",
+        `Treatment costs in Kerala are 60–80% lower than the US, UK, or Gulf — with no compromise on quality. Our team coordinates itemized custom quotations directly from accredited partner hospitals, and optional concierge packages are quoted upfront. Which treatment are you exploring?`,
+        "Kerala offers some of the most affordable medical care in the world. We'll collect your details and coordinate a transparent cost breakdown from our partner JCI/NABH hospitals, with direct hospital billing. What procedure do you need a quote for?",
       ],
       ar: [
-        'تكاليف العلاج في كيرلا أقل بنسبة 60-80% من الدول الغربية ودول الخليج مع نفس مستوى الجودة. فريقنا يُعد لك عرض أسعار مجاني ومفصّل من أفضل المستشفيات المعتمدة. ما هو العلاج الذي تبحث عنه؟',
-        'يسعد فريقنا بإرسال عرض أسعار تفصيلي ومجاني خلال 24 ساعة. ما هو الإجراء أو العلاج المطلوب؟',
+        'تكاليف العلاج في كيرلا أقل بنسبة 60-80% من الدول الغربية ودول الخليج مع نفس مستوى الجودة. ينسق فريقنا لك عرض أسعار مفصّل من المستشفيات المعتمدة، وتُحدَّد رسوم باقات الكونسيرج مسبقاً. ما هو العلاج الذي تبحث عنه؟',
+        'يسعد فريقنا بتنسيق عرض أسعار تفصيلي من المستشفيات الشريكة. ما هو الإجراء أو العلاج المطلوب؟',
       ],
     },
   },
@@ -105,11 +105,11 @@ const intents: Array<{
     keywords: ['heart', 'cardiac', 'bypass', 'angioplasty', 'valve', 'cardiolog', 'قلب', 'قسطرة', 'صمام'],
     responses: {
       en: [
-        "Kerala has internationally accredited cardiac centres performing bypass surgeries, valve replacements, and angioplasties at 70–80% less cost than the US or UK, with excellent outcomes. Share your cardiac reports and we'll connect you with a leading cardiologist for a free opinion.",
+        "Kerala has internationally accredited cardiac centres performing bypass surgeries, valve replacements, and angioplasties at 70–80% less cost than the US or UK, with excellent outcomes. Share your cardiac reports and we'll coordinate a review with a leading cardiologist at a partner hospital.",
         "Cardiac procedures in Kerala — bypass, CABG, valve repair, pacemakers — are performed by highly experienced cardiac surgeons. We'll get you a full cost breakdown and surgeon profile from top cardiac hospitals. What procedure or consultation do you need?",
       ],
       ar: [
-        'مستشفيات كيرلا تُجري عمليات القلب المفتوح واستبدال الصمامات والقسطرة بتكاليف أقل بـ70% من الدول الغربية مع نتائج ممتازة. هل يمكنك مشاركة التقارير الطبية للحصول على رأي متخصص مجاني؟',
+        'مستشفيات كيرلا تُجري عمليات القلب المفتوح واستبدال الصمامات والقسطرة بتكاليف أقل بـ70% من الدول الغربية مع نتائج ممتازة. هل يمكنك مشاركة التقارير الطبية لننسق عرضها على استشاري قلب في مستشفى شريك؟',
         'لدينا شراكات مع أفضل مراكز القلب في كيرلا. ما هو الإجراء أو الاستشارة القلبية المطلوبة؟',
       ],
     },
@@ -119,11 +119,11 @@ const intents: Array<{
     keywords: ['ivf', 'fertility', 'infertility', 'baby', 'pregnancy', 'egg', 'sperm', 'حمل', 'إخصاب', 'أطفال الأنابيب', 'عقم'],
     responses: {
       en: [
-        "Kerala has some of India's best fertility clinics offering IVF, IUI, ICSI, and egg donation at 40–60% less than the UK or US, with high success rates. Our team can arrange a free consultation with a fertility specialist. How can I help you further?",
+        "Kerala has some of India's best fertility clinics offering IVF, IUI, ICSI, and egg donation at 40–60% less than the UK or US, with high success rates. Our team can coordinate a consultation with a fertility specialist at a partner centre. How can I help you further?",
         "IVF and fertility treatments in Kerala are affordable and handled by experienced reproductive specialists. Packages typically include all diagnostics, medication, and procedures. Would you like us to send you detailed options from top fertility centres?",
       ],
       ar: [
-        'توفر كيرلا أفضل عيادات الخصوبة في الهند لعلاجات IVF وICSI بتكاليف أقل بـ50% مع معدلات نجاح عالية. هل تودّ الحصول على استشارة مجانية مع متخصص في الخصوبة؟',
+        'توفر كيرلا أفضل عيادات الخصوبة في الهند لعلاجات IVF وICSI بتكاليف أقل بـ50% مع معدلات نجاح عالية. هل تودّ تنسيق استشارة مع متخصص في الخصوبة بأحد المراكز الشريكة؟',
         'علاجات الخصوبة في كيرلا متاحة بأسعار معقولة جداً. ما هي الحالة تحديداً وكيف يمكنني مساعدتك؟',
       ],
     },
@@ -138,7 +138,7 @@ const intents: Array<{
       ],
       ar: [
         'مستشفيات العيون في كيرلا تقدم خدمات ليزك، إزالة الماء الأبيض، وجراحات الشبكية بتكاليف منخفضة جداً. ما هو القلق أو الإجراء العيني المطلوب؟',
-        'جراحة الليزك في كيرلا تبدأ من 25,000 روبية للعين الواحدة. هل يمكنني مساعدتك في ترتيب استشارة تقييمية مجانية؟',
+        'جراحة الليزك في كيرلا تبدأ من 25,000 روبية للعين الواحدة. هل يمكنني مساعدتك في تنسيق استشارة تقييمية مع مستشفى شريك؟',
       ],
     },
   },
@@ -194,7 +194,7 @@ const intents: Array<{
       ],
       ar: [
         `يمكنك التواصل مع فريقنا على واتساب ${SITE_CONFIG.phone} متاح 7 أيام في الأسبوع، أو عبر البريد الإلكتروني ${SITE_CONFIG.email}. هل تودّ ترك بياناتك هنا ليتواصل معك منسقنا مباشرة؟`,
-        `فريقنا متاح دائماً على واتساب ${SITE_CONFIG.phone}. هل يمكنني الحصول على رقم تواصلك لترتيب استشارة مجانية؟`,
+        `فريقنا متاح دائماً على واتساب ${SITE_CONFIG.phone}. هل يمكنني الحصول على رقم تواصلك لتنسيق طلبك؟`,
       ],
     },
   },
@@ -203,12 +203,12 @@ const intents: Array<{
     keywords: ['second opinion', 'opinion', 'consult', 'review report', 'رأي ثان', 'استشارة', 'مراجعة تقرير'],
     responses: {
       en: [
-        "We can arrange a free online second medical opinion from a senior Kerala specialist — often within 48 hours. Just share your medical reports (scan, lab results, discharge summary) and we'll get a specialist to review them. Would you like to proceed?",
-        "Getting a second opinion from Kerala's leading specialists is easy and often free through our network. Upload your reports and our team will have a senior doctor review your case confidentially. What condition or report do you need reviewed?",
+        "We can coordinate an online second medical opinion from a senior Kerala specialist at one of our partner hospitals. Share your medical reports (scan, lab results, discharge summary) and our team will help arrange a review. Would you like to proceed?",
+        "Getting a second opinion from Kerala's leading partner hospitals is straightforward through our desk. Share your details and we'll coordinate a confidential review with an accredited specialist. What condition or report do you need reviewed?",
       ],
       ar: [
-        'يمكننا ترتيب رأي طبي ثانٍ مجاني من أحد المتخصصين البارزين في كيرلا خلال 48 ساعة. فقط شارك تقاريرك الطبية وسنتعامل معها بسرية تامة. هل تودّ المضي قدماً؟',
-        'الحصول على رأي طبي ثانٍ من كيرلا سريع ومجاني. ما هي الحالة أو التقرير الذي تحتاج مراجعته؟',
+        'يمكننا تنسيق رأي طبي ثانٍ من متخصص بارز في أحد مستشفيات كيرلا الشريكة. شارك تقاريرك الطبية وسنساعدك في ترتيب المراجعة. هل تودّ المضي قدماً؟',
+        'تنسيق رأي طبي ثانٍ من مستشفيات كيرلا الشريكة يتم بخطوات واضحة عبر مكتبنا. ما هي الحالة أو التقرير الذي تحتاج مراجعته؟',
       ],
     },
   },
@@ -230,14 +230,14 @@ const intents: Array<{
 
 const defaultResponses: FallbackResponse = {
   en: [
-    'Great question! TreatInKerala helps international patients access top hospitals, Ayurveda centres, and specialists in Kerala — completely free of charge. Our team will coordinate, negotiate, and send you a custom quotation. Could you tell me more about the treatment or health concern you have in mind?',
+    'Great question! TreatInKerala helps international patients access accredited hospitals, Ayurveda centres, and specialists in Kerala — with direct hospital billing and transparent upfront concierge packages. Could you tell me more about the treatment or health concern you have in mind?',
     "I'd love to help! Kerala is one of the world's leading medical tourism destinations with world-class hospitals and authentic Ayurveda. Could you share what treatment or condition you're exploring so I can give you the most relevant information?",
     'Thanks for reaching out to TreatInKerala! We facilitate everything — from hospital selection and doctor appointments to visa letters and accommodation. What specific treatment or health question can I assist you with?',
   ],
   ar: [
     'شكراً لتواصلك مع TreatInKerala! نُسهّل كل شيء — من اختيار المستشفى وتحديد مواعيد الأطباء إلى تنظيم الإقامة والتأشيرة. ما هو العلاج أو الاستفسار الطبي الذي يمكنني مساعدتك فيه؟',
     'يسعدنا مساعدتك! كيرلا وجهة طبية رائدة عالمياً. ما هو العلاج أو الحالة الصحية التي تستفسر عنها؟',
-    'أهلاً! فريق TreatInKerala يساعدك مجاناً في الوصول لأفضل مستشفيات كيرلا. كيف يمكنني مساعدتك؟',
+    'أهلاً! فريق TreatInKerala ينسق لك الوصول لأفضل مستشفيات كيرلا المعتمدة بفوترة مباشرة وباقات تنسيق واضحة مسبقاً. كيف يمكنني مساعدتك؟',
   ],
 };
 

@@ -37,9 +37,9 @@ export default function BlogQuickFacts({ locale, category }: BlogQuickFactsProps
     {
       icon: HeartHandshake,
       titleEn: 'Coordination Fee',
-      titleAr: 'رسوم التنسيق والترجمة',
-      descEn: '100% Free • Arabic Liaison Included',
-      descAr: 'مجاناً ١٠٠٪ • مترجم عربي واستقبال بالمطار',
+      titleAr: 'رسوم التنسيق والكونسيرج',
+      descEn: 'Quoted Upfront • Direct Hospital Billing',
+      descAr: 'تُحدد مسبقاً • فوترة مباشرة للمستشفى',
       highlight: true,
     },
   ];

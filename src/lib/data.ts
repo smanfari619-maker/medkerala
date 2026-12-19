@@ -1,3 +1,5 @@
+import { INDICATIVE_PRICING } from './pricing';
+
 export interface Treatment {
   slug: string;
   name: string;
@@ -73,13 +75,7 @@ export const TREATMENTS: Treatment[] = [
       'فترة نقاهة واستشفاء في بيئة استوائية خضراء هادئة ومحفزة لصحة القلب.',
       'تتضمن برامج تأهيل متكاملة للقلب بعد الجراحة.'
     ],
-    costTable: {
-      keralaMin: 6000,
-      keralaMax: 10000,
-      uk: 40000,
-      usa: 120000,
-      uae: 28000
-    },
+    costTable: { ...INDICATIVE_PRICING.cardiac },
     faqs: [
       {
         q: 'How long do I need to stay in Kerala for heart bypass surgery?',
@@ -118,13 +114,7 @@ export const TREATMENTS: Treatment[] = [
       'لا توجد قوائم انتظار — احصل على العلاج فور وصولك مباشرة.',
       'غرسات ممتازة ومضمونة لمدة تصل إلى 15-20 عاماً.'
     ],
-    costTable: {
-      keralaMin: 4500,
-      keralaMax: 8000,
-      uk: 19000,
-      usa: 45000,
-      uae: 20000
-    },
+    costTable: { ...INDICATIVE_PRICING.orthopaedics },
     faqs: [
       {
         q: 'When can I start walking after joint replacement?',
@@ -157,13 +147,7 @@ export const TREATMENTS: Treatment[] = [
       'مواد تيتانيوم وزركونيا متوافقة حيوياً وعالية الجودة.',
       'علاجات خالية من الألم مع خيارات التخدير الواعي.'
     ],
-    costTable: {
-      keralaMin: 500,
-      keralaMax: 4500,
-      uk: 2800,
-      usa: 4500,
-      uae: 2200
-    },
+    costTable: { ...INDICATIVE_PRICING.dental },
     faqs: [
       {
         q: 'Can I get my implants done in a single visit?',
@@ -196,13 +180,7 @@ export const TREATMENTS: Treatment[] = [
       'مختبرات أجنة حديثة مزودة بأنظمة متطورة لتنقية الهواء وحاضنات متقدمة.',
       'تكاليف أقل بكثير لدورات الأدوية والفحوصات المخبرية.'
     ],
-    costTable: {
-      keralaMin: 2500,
-      keralaMax: 5500,
-      uk: 9000,
-      usa: 16500,
-      uae: 9500
-    },
+    costTable: { ...INDICATIVE_PRICING.fertility },
     faqs: [
       {
         q: 'What is the duration of one IVF cycle?',
@@ -235,13 +213,7 @@ export const TREATMENTS: Treatment[] = [
       'جلسات البانشاكارما (التطهير الخماسي) المصممة خصيصاً لنوع جسمك وطبيعته.',
       'أعشاب طبية يتم الحصول عليها مباشرة من مزارع عضوية في غاتس الغربية.'
     ],
-    costTable: {
-      keralaMin: 1500,
-      keralaMax: 3500,
-      uk: 5500,
-      usa: 8500,
-      uae: 4200
-    },
+    costTable: { ...INDICATIVE_PRICING.ayurveda },
     faqs: [
       {
         q: 'What is Panchakarma?',
@@ -274,13 +246,7 @@ export const TREATMENTS: Treatment[] = [
       'تتضمن برامج رعاية تلطيفية ودعم غذائي ونفسي متكامل.',
       'توفير أكثر من 75% مقارنة بعلاجات الأورام في الغرب والشرق الأوسط.'
     ],
-    costTable: {
-      keralaMin: 8000,
-      keralaMax: 35000,
-      uk: 65000,
-      usa: 150000,
-      uae: 38000
-    },
+    costTable: { ...INDICATIVE_PRICING.oncology },
     faqs: [
       {
         q: 'What is a Tumour Board and why is it important?',
@@ -319,13 +285,7 @@ export const TREATMENTS: Treatment[] = [
       'أطباء أعصاب معروفون تلقوا تدريباً وزمالات مكثفة في الخارج.',
       'تأهيل عصبي متكامل وعلاج طبيعي بعد الجراحة.'
     ],
-    costTable: {
-      keralaMin: 6500,
-      keralaMax: 18000,
-      uk: 38000,
-      usa: 95000,
-      uae: 28000
-    },
+    costTable: { ...INDICATIVE_PRICING.neurosurgery },
     faqs: [
       {
         q: 'What is minimally invasive spine surgery?',
@@ -358,13 +318,7 @@ export const TREATMENTS: Treatment[] = [
       'زراعة كبد من متبرع حي ميسورة التكلفة بنحو 1/10 من التكاليف الغربية.',
       'غرف عناية مركزة متقدمة وأجنحة عزل بعد الزراعة لمنع العدوى.'
     ],
-    costTable: {
-      keralaMin: 25000,
-      keralaMax: 55000,
-      uk: 130000,
-      usa: 290000,
-      uae: 105000
-    },
+    costTable: { ...INDICATIVE_PRICING.gastroenterology },
     faqs: [
       {
         q: 'Can international patients undergo liver transplantation in India?',
@@ -397,13 +351,7 @@ export const TREATMENTS: Treatment[] = [
       'أجهزة تشخيص متطورة للغاية لعلاجات مخصصة موجهة بخرائط القرنية.',
       'توفير كبير جداً في خدمات وجراحات العيون الراقية.'
     ],
-    costTable: {
-      keralaMin: 800,
-      keralaMax: 3500,
-      uk: 8500,
-      usa: 16000,
-      uae: 5500
-    },
+    costTable: { ...INDICATIVE_PRICING.ophthalmology },
     faqs: [
       {
         q: 'How long is the recovery time after LASIK surgery?',
@@ -1323,7 +1271,7 @@ Ensure you also pack sufficient supplies of your regular medications to last the
 
 - **Short Travel Time:** Calicut is just a 3.5-hour direct flight from Muscat and Salalah via Oman Air and Air India Express.
 - **Halal Standards:** Hospital rooms and city hotels serve certified Halal food options.
-- **Language Support:** TreatInKerala provides dedicated Arabic medical translators free of charge.
+- **Language Support:** Dedicated Arabic medical translators can be arranged as part of your TreatInKerala coordination package.
 - **Comprehensive Rehabilitation:** A typical knee replacement stay requires 10 to 14 days, including custom physical therapy.
 
 This customized approach ensures you restore complete, pain-free mobility before you fly back.`,
@@ -1333,7 +1281,7 @@ This customized approach ensures you restore complete, pain-free mobility before
 
 - **رحلات طيران قصيرة:** كوزيكود تبعد حوالي ٣ ساعات ونصف فقط من مسقط وصلالة برحلات مباشرة.
 - **الأطعمة الحلال:** الفنادق وأجنحة المشافي توفر وجبات حلال معتمدة بالكامل.
-- **المترجم الطبي:** تقدم تريت إن كيرلا مترجمين طبيين يتحدثون العربية بطلاقة مجاناً.
+- **المترجم الطبي:** يمكن ترتيب مترجمين طبيين يتحدثون العربية بطلاقة ضمن باقة التنسيق الخاصة بك.
 - **علاج طبيعي مكثف:** تتطلب الرحلة عادةً إقامة لمدة ١٠ إلى ١٤ يوماً تشمل جلسات تأهيل لضمان الحركة السهلة قبل السفر.
 
 يضمن هذا البرنامج المتكامل عودتك إلى وطنك متمتعاً بالحركة السهلة والخالية من الآلام.`,
@@ -1890,7 +1838,7 @@ TreatInKerala provides complete end-to-end medical logistics:
 
 ## 5. كيف تساعدك منصة "علاج في كيرلا"؟
 
-- مراجعة استشارية مجانية لتقاريركم الطبية مع كبار أطباء الإخصاب.
+- تنسيق عرض تقاريركم الطبية مع أطباء الإخصاب في المراكز الشريكة.
 - إصدار خطاب الدعوة الطبية للحصول على التأشيرة الإلكترونية السريعة خلال 24 ساعة.
 - استقبال خاص في المطار وتوفير شريحة اتصال وسيارة خاصة.
 - حجز شقق فندقية راقية ومريحة قريبة من المركز الطبي.
@@ -2082,9 +2030,9 @@ Unsure which path is clinically indicated for your spine condition? You can uplo
 | **باقة علاج الديسك بالأيورفيدا (21 يوماً)** | **1,500 – 2,500 دولار** | غير متوفر بأصالته | 6,000 – 9,000 دولار |
 | **جراحة الديسك المجهرية بالمنظار** | **3,500 – 5,500 دولار** | 14,000 – 22,000 دولار | 18,000 – 40,000 دولار |
 
-## 5. استشارة طبية مجانية لتقاريرك
+## 5. تنسيق تقييم تقاريرك لدى المستشفيات الشريكة
 
-إذا كنت محتاراً في اختيار الطريقة الأنسب لحالتك، يمكنك إرسال صورة الرنين المغناطيسي (MRI) لأسفل الظهر والتقارير الطبية إلى فريق "علاج في كيرلا". سنعرض تقاريرك بالتوازي على **استشاري جراحة المخ والأعصاب** و**كبير أطباء الأيورفيدا للعمود الفقري** لنقدم لك خطة علاجية متوازنة ودقيقة ومجانية خلال 48 ساعة.`
+إذا كنت محتاراً في اختيار الطريقة الأنسب لحالتك، يمكنك إرسال صورة الرنين المغناطيسي (MRI) لأسفل الظهر والتقارير الطبية إلى فريق "علاج في كيرلا". سننسق عرض تقاريرك بالتوازي على **استشاري جراحة المخ والأعصاب** و**طبيب الأيورفيدا للعمود الفقري** في مراكزنا الشريكة لتقديم خطة علاجية وتقدير تكلفة واضح.`
   },
   {
     slug: 'dental-tourism-kerala-implants-smile-makeover',
@@ -2127,7 +2075,7 @@ As a result, Kerala has become a primary global dental tourism destination. Inte
 - **Days 3–4 (Kerala Sightseeing & Relaxation):** While your custom monolithic zirconia bridge is milled and glazed, enjoy relaxing backwater cruises, traditional spice market tours, or Ayurvedic rejuvenating massages.
 - **Day 5 (Trial Fitting & Occlusion Check):** Trial fitting in the clinic to verify bite alignment, esthetics, and gum contouring.
 - **Day 6 (Final Cementation & Smile Reveal):** Permanent fixation of your custom radiant smile. Final clinical photography and bite verification.
-- **Day 7 (Return Flight):** Complimentary drop-off at Kozhikode Airport with your warranty card, international implant passport, and oral hygiene care kit.
+- **Day 7 (Return Flight):** Scheduled drop-off at Kozhikode Airport (per your package) with your implant documentation and oral hygiene care kit.
 
 ## 4. How TreatInKerala Takes Care of Everything
 
@@ -2227,7 +2175,7 @@ Kerala is internationally renowned as the birthplace of authentic Ayurveda. In o
 
 ## 5. Step-by-Step International Patient Journey
 
-1. **Complimentary Tumor Board Review:** Submit your histopathology reports, biopsy slides, and CT/MRI scans securely through TreatInKerala. Our chief oncologists provide a written preliminary roadmap within 48 hours.
+1. **Tumor Board Review Coordination:** Submit your histopathology reports, biopsy slides, and CT/MRI scans so TreatInKerala can coordinate review with senior oncologists at our partner hospitals.
 2. **Medical E-Visa Within 24 Hours:** We issue an official hospital invitation letter for express e-Medical Visa processing.
 3. **Airport Arrival & Private Coordination:** Meet your dedicated personal medical coordinator at Calicut (CCJ) or Kochi (COK) airport with hotel transfers and local connectivity.
 4. **Day 1 Re-evaluation & Scans:** Blood work, digital PET-CT staging, and detailed in-person consultation with your chief oncologist.
@@ -2271,7 +2219,7 @@ Kerala is internationally renowned as the birthplace of authentic Ayurveda. In o
 
 ## 5. خطوات رحلة العلاج للمرضى الدوليين
 
-1. **التقييم الأولي للتقارير والخزعات:** أرسل تقارير الخزعة والأشعة المقطعية عبر واتساب لعرضها مجاناً على لجنة الأورام واستلام خطة العلاج والتكلفة خلال 48 ساعة.
+1. **التقييم الأولي للتقارير والخزعات:** أرسل تقارير الخزعة والأشعة المقطعية عبر واتساب لتنسيق عرضها على لجنة الأورام في المستشفى الشريك واستلام خطة العلاج والتقدير.
 2. **إصدار التأشيرة الطبية الإلكترونية:** نرسل خطاب الدعوة الرسمي من المستشفى لإنهاء التأشيرة خلال 24 ساعة.
 3. **الاستقبال بمطار كالكوت أو كوتشي:** سائق خاص ومترجم مرافق باللغة العربية طوال فترة إقامتك.
 4. **اليوم الأول (الفحوصات والمطابقة):** إجراء فحص PET-CT والتحاليل المخبرية ولقاء رئيس قسم الأورام.
@@ -2401,8 +2349,8 @@ Patient safety is paramount. Our partner hospitals adhere to strict clinical saf
       {
         q: 'Who qualifies for bariatric surgery in Kerala?',
         qAr: 'من هو المؤهل لإجراء عملية السمنة والتكميم في كيرلا؟',
-        a: 'Candidates typically have a Body Mass Index (BMI) of 35 or higher, or a BMI of 32.5+ accompanied by obesity-related health conditions such as Type 2 diabetes, severe hypertension, or joint degeneration. Our surgical team reviews your height, weight, and medical history free of charge.',
-        aAr: 'المرشحون للعملية عادة هم من يملكون مؤشر كتلة جسم (BMI) يبلغ 35 فأكثر، أو 32.5 فأكثر مع وجود أمراض مصاحبة كمرض السكري أو ضغط الدم أو مشاكل المفاصل. يراجع فريقنا الجراحي بياناتك مجاناً لتحديد أهليتك للعملية.'
+        a: 'Candidates typically have a Body Mass Index (BMI) of 35 or higher, or a BMI of 32.5+ accompanied by obesity-related health conditions such as Type 2 diabetes, severe hypertension, or joint degeneration. Partner hospital bariatric teams review your height, weight, and medical history to confirm eligibility.',
+        aAr: 'المرشحون للعملية عادة هم من يملكون مؤشر كتلة جسم (BMI) يبلغ 35 فأكثر، أو 32.5 فأكثر مع وجود أمراض مصاحبة كمرض السكري أو ضغط الدم أو مشاكل المفاصل. تراجع فرق جراحة السمنة في المستشفيات الشريكة بياناتك لتحديد أهليتك للعملية.'
       },
       {
         q: 'How long do I need to stay in Kerala for gastric sleeve surgery?',
@@ -2501,7 +2449,7 @@ Modern cataract surgery is no longer just about removing cloudiness; it is a ref
 | **عملية سمايل بدون شفرة للعينين** | **1,100 – 1,500 دولار** | 3,600 – 5,200 دولار | 4,200 – 5,800 دولار | 5,000 – 7,200 دولار |
 | **مياه بيضاء + عدسة أحادية (للعين)** | **380 – 550 دولار** | 1,800 – 2,800 دولار | 2,500 – 3,800 دولار | 3,500 – 5,000 دولار |
 | **مياه بيضاء + عدسة بان أوبتيكس ثلاثية** | **750 – 1,150 دولار** | 3,400 – 5,000 دولار | 4,000 – 5,600 دولار | 5,500 – 7,800 دولار |
-| **الفحوصات وتصوير القرنية بالبنتاكام** | **مشمولة مجاناً** | 400 – 700 دولار | 500 – 800 دولار | 800 – 1,200 دولار |
+| **الفحوصات وتصوير القرنية بالبنتاكام** | **مشمولة في الباقة** | 400 – 700 دولار | 500 – 800 دولار | 800 – 1,200 دولار |
 
 ## 4. جدول رحلة تصحيح النظر في كيرلا (3 أيام)
 
@@ -2741,7 +2689,7 @@ TreatInKerala arranges seamless medical journeys for patients traveling from Sau
 2. **Customized 14 or 21-Day Package:** Receive a transparent package proposal covering private eco-resort or hospital accommodation, daily two-therapist treatments, organic Ayurvedic meals, and doctor consultations.
 3. **Fast e-Medical Visa:** We provide the official institutional medical visa invitation letter, ensuring e-visa approval within 72 to 96 hours.
 4. **Airport Concierge in Calicut (CCJ) or Cochin (COK):** Our chauffeur and patient coordinator meet you at the terminal with private transport directly to the certified wellness resort.
-5. **Ongoing Telemedicine Support:** Upon returning home, our doctors provide monthly video follow-ups and ship continuing herbal formulations directly to your doorstep.`,
+5. **Ongoing Telemedicine Support:** Upon returning home, follow-up video consultations can be coordinated with your treating physician and herbal formulations shipped where legally permitted.`,
     contentAr: `تعتبر الثعلبة البقعية (Alopecia Areata) من أكثر الأمراض المناعية الذاتية إرهاقاً للمريض من الناحية النفسية والمعنوية؛ حيث تتميز بظهور بقع دائرية ملساء خالية تماماً من الشعر في فروة الرأس أو اللحية أو الحواجب، نتيجة مهاجمة الجهاز المناعي لبصيلات الشعر عن طريق الخطأ.
 
 في الطب الغربي التقليدي، تنحصر خيارات العلاج عادة في الحقن الموضعي المتكرر للكورتيزون، أو مستحضرات المينوكسيديل، أو مثبطات المناعة ومثبطات JAK (مثل باريسيتينيب). ورغم أن هذه العلاجات قد تثبط الالتهاب مؤقتاً، إلا أنها نادراً ما تعالج الخلل المناعي الجذري؛ فبمجرد إيقاف الحقن أو تخفيف الجرعات، غالباً ما يعود تساقط الشعر للظهور مجدداً، فضلاً عن الآثار الجانبية المتمثلة في ترقق الجلد وضمور فروة الرأس.
@@ -2809,7 +2757,7 @@ TreatInKerala arranges seamless medical journeys for patients traveling from Sau
 
 ## 6. خطوات ترتيب رحلتك العلاجية إلى كيرلا مع تريت إن كيرلا
 
-1. **الاستشارة الأولية المجانية:** أرسل صوراً واضحة لبقع الثعلبة مع تقاريرك الطبية عبر موقعنا أو واتساب لمراجعتها من قِبل كبار أطباء الأيورفيدا في كيرلا خلال 24 ساعة.
+1. **إرسال التقارير الأولية:** أرسل صوراً واضحة لبقع الثعلبة مع تقاريرك الطبية عبر موقعنا أو واتساب لتنسيق عرضها على أطباء الأيورفيدا في المراكز الشريكة.
 2. **استلام الخطة والتكلفة المحددة:** نوفر لك عرضاً شاملاً يغطي الإقامة في منتجع استشفائي معتمد، والعلاجات اليومية، والوجبات الصحية، والأدوية.
 3. **إصدار التأشيرة الطبية:** نزودك بخطاب الدعوة الرسمي لاستخراج التأشيرة الطبية الإلكترونية خلال 3 إلى 4 أيام.
 4. **الاستقبال والتنقلات:** يستقبلك مندوبنا وسائقنا الخاص في مطار كالكوت (CCJ) أو كوتشين (COK) وينقلك مباشرة إلى مقر الإقامة العلاجية.
@@ -2906,7 +2854,7 @@ Traveling from the UK or Europe to Kerala is straightforward and comfortable:
 
 ## 5. Step-by-Step Patient Pathway
 
-1. **Complimentary Case Review:** Send your NHS scans (X-rays, MRI reports, blood work) via our secure encrypted platform. A senior specialist evaluates your file and conducts a video consultation within 48 hours.
+1. **Case Review Coordination:** Send your NHS scans (X-rays, MRI reports, blood work) so we can coordinate evaluation with a senior specialist at our partner hospitals.
 2. **Fixed-Price Treatment Blueprint:** You receive an itemized, transparent cost estimate with no hidden surprises.
 3. **Flight & Visa Booking:** We issue the hospital visa letter. You book your preferred flights with assistance from our logistics desk.
 4. **Day 1 (Arrival & Pre-Op Clearance):** Arrive in Kerala, meet your surgical team, and complete pre-anesthesia health screening.
@@ -3345,7 +3293,7 @@ One of the greatest comforts for Maldivians traveling to Kerala is the establish
 
 ## 6. How to Start: The 4-Step Journey
 
-1. **Free Case Review:** Send your current Maldivian medical summaries, lab results, and diagnostic scans to TreatInKerala via WhatsApp (+91 94005 28836) or our online estimate portal.
+1. **Case Review Coordination:** Send your current Maldivian medical summaries, lab results, and diagnostic scans to TreatInKerala via WhatsApp (+91 94005 28836) or our online estimate form.
 2. **Written Treatment Plan & Quote:** Within 24 hours, receive a comprehensive clinical proposal with estimated length of stay and transparent cost breakdown in USD and MVR.
 3. **Flight Booking & Appointment Letter:** Book your 75-minute flight to Trivandrum or Kochi. We issue the official hospital invitation letter for smooth immigration entry.
 4. **Arrival & Care:** Our airport coordinator welcomes you at the terminal, assists with local SIM cards and transportation, and escorts you to your first specialist consultation.`,
@@ -3403,7 +3351,7 @@ One of the greatest comforts for Maldivians traveling to Kerala is the establish
 
 ## 6. خطوات بدء العلاج عبر TreatInKerala
 
-1. **التقييم الأولي المجاني:** أرسل التقارير وصور الأشعة عبر الواتساب (+91 94005 28836) أو نموذج الموقع.
+1. **التقييم الأولي للتقارير:** أرسل التقارير وصور الأشعة عبر الواتساب (+91 94005 28836) أو نموذج الموقع لتنسيق مراجعتها لدى المستشفى الشريك.
 2. **الخطة العلاجية والتكلفة:** تتلقى خلال 24 ساعة تقريراً طبياً مفصلاً يحدد مدة الإقامة المقترحة والتكلفة الصافية بالدولار الأمريكي والروفية.
 3. **حجز الرحلة وإصدار خطاب الموعد:** احجز تذكرتك المباشرة لمدة 75 دقيقة، ونرسل لك فوراً خطاب الدعوة الطبي لتقديمه عند الوصول.
 4. **الاستقبال والرعاية المتكاملة:** يستقبلك منسقنا في المطار بسيارة خاصة ويوفر لك شريحة اتصال محلية ويرافقك في كافة مواعيد الاستشارة والفحوصات.`,
@@ -3716,13 +3664,13 @@ Ready to explore treatment options for yourself or a family member? [Request a p
 ## 6. خدماتنا الشاملة لك ولعائلتك
 
 يتكفل فريق علاج في كيرلا بكافة التفاصيل من لحظة تواصلك الأول:
-- **رأي طبي ثانٍ مجاني** من كبار رؤساء الأقسام الجراحية.
-- **عروض أسعار ثابتة ومضمونة** دون أي تكاليف خفية.
-- **استقبال VIP وتوفير شرائح الاتصال المحلية** فور الوصول.
+- **تنسيق رأي طبي ثانٍ** مع رؤساء الأقسام الجراحية في المستشفيات الشريكة.
+- **عروض أسعار مفصلة وواضحة** من المستشفى مباشرة، مع تسعير مسبق لباقة التنسيق.
+- **استقبال المطار والمساعدة في شرائح الاتصال المحلية** ضمن باقة الكونسيرج.
 - **مرافقة شخصية طوال فترة العلاج** بواسطة منسقين يتحدثون العربية.
-- **متابعة دورية عبر الاتصال المرئي** مع طبيبك المعالج بعد عودتك إلى الرياض أو جدة أو الدمام.
+- **متابعة دورية عبر الاتصال المرئي** مع طبيبك المعالج في المستشفى بعد عودتك إلى الرياض أو جدة أو الدمام.
 
-هل ترغب في معرفة الخطة المناسبة لحالتك أو لحالة أحد أفراد أسرتك؟ [احصل على تقدير تكلفة مجاني](/get-estimate) الآن وتواصل مباشرة مع أطبائنا المتخصصين.`,
+هل ترغب في معرفة الخطة المناسبة لحالتك أو لحالة أحد أفراد أسرتك؟ [اطلب تقدير التكلفة](/get-estimate) الآن لننسق لك خطة علاجية مع أطباء المستشفيات الشريكة.`,
     faqs: [
       {
         q: 'How much do Saudi patients save on robotic surgeries in Kerala compared to private hospitals in the Kingdom?',
@@ -3831,7 +3779,7 @@ Integrative neuro-rehabilitation in Kerala is particularly beneficial for:
 
 ## 6. How to Plan Your Medical Journey with TreatInKerala
 
-1. **Complimentary Scan & Record Review:** Submit recent brain MRI/CT scans, discharge summaries, and a brief video of the patient current mobility via our secure portal or [WhatsApp Concierge](https://wa.me/919400528836).
+1. **Scan & Record Review Coordination:** Submit recent brain MRI/CT scans, discharge summaries, and a brief video of the patient current mobility via our form or [WhatsApp Concierge](https://wa.me/919400528836).
 2. **Personalized Multidisciplinary Roadmap:** Our panel of senior neuro-consultants and Ayurvedic physicians outlines expected functional goals, recommended duration of stay (e.g., 28 or 42 days), and a fixed transparent cost estimate.
 3. **Official Hospital Invitation & e-Medical Visa:** We provide stamped visa documentation for both the patient and family caregivers to secure fast online approval within 24 to 48 hours.
 4. **Wheelchair Airport Transfer & Full Concierge:** We arrange non-stop flights, specialized tarmac wheelchair assistance, and private medical transport directly to the rehabilitation facility in Kozhikode (Calicut) or Kochi.
@@ -3906,7 +3854,7 @@ Give your loved one the best opportunity for neurological recovery. [Request a p
 
 ## 6. خطوات تنظيم رحلة علاج الجلطة مع TreatInKerala
 
-1. **مراجعة الأشعة والتقارير مجاناً:** أرسل تقارير الأشعة المقطعية أو الرنين المغناطيسي مع فيديو قصير يوضح حركة المريض الحالية عبر موقعنا أو عبر [واتساب المنسق الطبي](https://wa.me/919400528836).
+1. **مراجعة الأشعة والتقارير:** أرسل تقارير الأشعة المقطعية أو الرنين المغناطيسي مع فيديو قصير يوضح حركة المريض الحالية عبر موقعنا أو عبر [واتساب المنسق الطبي](https://wa.me/919400528836).
 2. **استلام الخطة التأهيلية وعرض السعر الشامل:** يحدد فريقنا أهداف التحسن المتوقعة، ومدة الإقامة الموصى بها (28 أو 42 يوماً)، والتكلفة الثابتة الشاملة.
 3. **خطاب الدعوة والتأشيرة الطبية الإلكترونية:** نصدر خطاب المستشفى الرسمي المعتمد خلال 24 ساعة لاستخراج التأشيرة الطبية للمريض وتأشيرات المرافقين عبر الإنترنت بكل سهولة.
 4. **استقبال خاص بالكراسي المتحركة وسيارات مجهزة:** نوفر خدمة النقل الطبي المجهز بسيارة خاصة من مطار كوزيكود (CCJ) أو كوتشين (COK) مباشرة إلى المركز التأهيلي.
@@ -4098,7 +4046,7 @@ Kottakkal Arya Vaidya Sala represents the pinnacle of holistic health and natura
 | **نظام العيادات الخارجية المتكامل (OP)** | في حال عدم توفر غرف تنويم فورية بالمستشفى، نرتب لك خطة العلاج اليومي بالعيادات الخارجية؛ حيث تتلقى جلساتك في كوتاكال يومياً ثم تعود لراحتك في فيلا أو شقة فندقية فاخرة خاصة بك. |
 | **سكن مخصص للعائلات بجوار المستشفى** | فلل مستقلة، شقق فندقية حديثة، ومنتجعات هادئة تبعد 5 إلى 10 دقائق فقط عن المستشفى، مزودة بمطابخ ومصاعد ومداخل ملائمة للكراسي المتحركة. |
 | **وجبات صحية وطعام حلال حسب الحمية** | ترتيب وجبات صحية مطابقة لتوجيهات طبيب الأيورفيدا مع خيارات طعام عربية وحلال ونباتية طازجة. |
-| **مترجمون عرب مرافقون مجاناً** | يرافقك منسق طبي يتحدث العربية بطلاقة في كافة الاستشارات لشرح التاريخ المرضي وفهم تعليمات الأدوية بدقة. |
+| **مترجمون عرب مرافقون** | يمكن ترتيب منسق طبي يتحدث العربية بطلاقة ضمن باقة التنسيق لمرافقتك في الاستشارات وشرح تعليمات الأدوية بدقة. |
 | **استقبال وتوديع من مطار كوزيكود (CCJ)** | سيارة خاصة مكيفة أو سيارة مجهزة للكراسي المتحركة تستقبلك فور خروجك من صالة الوصول إلى مقر سكنك بكوتاكال. |
 | **شحن الأدوية الأصلية لجميع دول العالم** | نشتري أدويتك وزيوتك العلاجية الموصوفة مباشرة من صيدلية مصنع كوتاكال الرسمية ونشحنها جواً حتى باب بيتك في السعودية، الإمارات، عمان، قطر، الكويت، أو أي دولة أخرى. |
 | **فحوصات الطب الحديث المرافقة** | إذا احتجت لأشعة رنين مغناطيسي (MRI)، أو تحاليل دم، أو استشارة طبيب باطني أو قلب، ننقلك مباشرة لمستشفى أستر ميمز كوتاكال المجاور. |
@@ -4123,7 +4071,7 @@ Kottakkal Arya Vaidya Sala represents the pinnacle of holistic health and natura
 ## 5. خطوات تنظيم رحلتك مع TreatInKerala
 
 1. **إرسال التقارير الطبية:** أرسل تقرير الرنين المغناطيسي أو الفحوصات عبر [نموذج الاتصال](/contact) أو مباشرة عبر [واتساب المنسق الطبي (+91 94005 28836)](https://wa.me/919400528836).
-2. **دراسة الحالة مجاناً:** يراجع أطباؤنا الاستشاريون في كوتاكال تقاريرك ويحددون مدة البرنامج المتوقعة ونسبة الاستجابة.
+2. **دراسة الحالة:** ننسق عرض تقاريرك على الأطباء الاستشاريين في المركز الشريك بكوتاكال لتحديد مدة البرنامج المقترحة.
 3. **استلام خطة السفر وخيارات السكن:** نرسل لك ملفاً كاملاً بالبروتوكول العلاجي المقترح، وصور الفلل والشقق المتاحة بالقرب من كوتاكال.
 4. **إصدار التأشيرة الطبية الإلكترونية:** نصدر لك خطاب الدعوة الطبي الرسمي المعتمد خلال 24 ساعة لاستخراج التأشيرة لك ولمرافقيك عبر الإنترنت.
 5. **الوصول وبدء العلاج:** يستقبلك فريقنا في مطار كوزيكود وينقلك إلى كوتاكال للراحة ثم بدء الاستشارة الأولى وبدء جلسات الشفاء.
@@ -4134,7 +4082,7 @@ Kottakkal Arya Vaidya Sala represents the pinnacle of holistic health and natura
 
 تعتبر مؤسسة كوتاكال آريا فايديا شالا قمة الطب الطبيعي في العالم. وبفضل وجود فريقنا المتخصص في كوتاكال، ستحصل على أرقى مستويات العلاج براحة وأمان واطمئنان تام.
 
-[تواصل مع منسق كوتاكال الآن](/contact) أو [اطلب خطة علاجية مخصصة](/get-estimate) وتحدث مباشرة مع أطبائنا المتخصصين.`,
+[تواصل مع منسق كوتاكال الآن](/contact) أو [اطلب خطة علاجية مخصصة](/get-estimate) لتنسيق موعدك مع الأطباء المختصين في المراكز الشريكة.`,
     faqs: [
       {
         q: 'How far is Kottakkal Arya Vaidya Sala from Calicut International Airport (CCJ)?',
@@ -4362,7 +4310,7 @@ Take the first step toward world-class healthcare without the financial burden. 
 ## 5. كيف تحصل على عرض سعر ملزم وثابت قبل حجز الطيران؟
 
 1. **إرسال التقارير الطبية:** شارك أحدث صور الأشعة السينية أو الرنين المغناطيسي أو التقارير عبر بوابتنا الآمنة أو عبر [واتساب المنسق الطبي (+91 94005 28836)](https://wa.me/919400528836).
-2. **دراسة الحالة مجاناً:** يراجع كبار الاستشاريين ورؤساء الأقسام ملفك الطبي خلال 24 إلى 48 ساعة لتحديد الخطة الجراحية.
+2. **دراسة الحالة:** ننسق مراجعة ملفك الطبي مع الاستشاريين ورؤساء الأقسام في المستشفيات الشريكة لتحديد الخطة الجراحية.
 3. **استلام عرض السعر المكتوب:** تتلقى وثيقة تفصيلية واضحة تشمل تكلفة العملية، وفئة الغرفة، ومدة الإقامة، ونوع الغرسات، والتكلفة الإجمالية الثابتة.
 4. **إصدار خطاب الدعوة للتأشيرة:** نصدر خطاب المستشفى الرسمي المعتمد فوراً لتسهيل استخراج التأشيرة الطبية لك ولمرافقيك.
 
@@ -4388,7 +4336,7 @@ Take the first step toward world-class healthcare without the financial burden. 
       },
       {
         q: 'How quickly can I receive a free medical evaluation and binding cost estimate?',
-        qAr: 'ما مدى سرعة استلام التقييم الطبي المجاني وعرض السعر الملزم؟',
+        qAr: 'ما مدى سرعة استلام التقييم الطبي الأولي وعرض السعر؟',
         a: 'Once you submit your diagnostic scans and medical reports via our website or WhatsApp (+91 94005 28836), our senior clinical directors review your case and provide an itemized treatment proposal and binding cost estimate within 24 to 48 hours.',
         aAr: 'بمجرد إرسال التقارير الطبية وصور الأشعة عبر الموقع أو عبر الواتساب (+91 94005 28836)، يقوم كبار الاستشاريين بمراجعة الحالة وتقديم خطة علاجية تفصيلية وعرض سعر رسمي خلال 24 إلى 48 ساعة فقط.'
       }
@@ -4558,7 +4506,7 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
 
 ## 6. كيف يرتب فريق TreatInKerala كافة تفاصيل رحلتك؟
 
-- استشارة ثانية مجانية من رؤساء الأقسام الطبية.
+- تنسيق رأي طبي ثانٍ من رؤساء الأقسام الطبية بالمستشفيات الشريكة.
 - باقات أسعار واضحة وثابتة بالدينار الكويتي دون أي تكاليف مخفية.
 - استقبال VIP من المطار وسيارات خاصة مجهزة.
 - منسق طبي يتحدث العربية مرافق لك في كافة المواعيد.
@@ -4606,8 +4554,8 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
   "categoryAr": "التكاليف والتخطيط",
   "readTime": "9 min read",
   "image": "/images/blog_medical_cost_benchmark_2027.png",
-  "content": "As international patients look ahead to planning elective surgery, organ restoration, and specialized medical treatments for 2027, global healthcare inflation presents a significant challenge. Private healthcare fees across the United States, the United Kingdom (facing persistent NHS waiting lists), and the Arabian Gulf continue to rise by 8% to 14% annually.\n\nAgainst this backdrop, Kerala has consolidated its status as Asia's premier high-value medical travel destination. Combining JCI (Joint Commission International) and NABH (National Accreditation Board for Hospitals) certified tertiary centers with world-class clinical specialists trained in the UK, US, and Europe, Kerala delivers outcomes matching western teaching hospitals at a fraction of the cost.\n\nThis benchmark report outlines projected 2027 procedure costs across Kerala’s leading surgical hubs (Kochi, Kozhikode, and Trivandrum) compared with private healthcare benchmarks in the UK, USA, UAE, and Saudi Arabia.\n\n## 1. 2027 Master Procedure Cost Benchmark Table\n\nThe following table reflects fully itemized institutional pricing projections for 2027, encompassing pre-operative evaluations, surgeon and anaesthetist fees, operating room charges, standard ICU/ward stays, routine medications, and primary implants.\n\n| Medical Procedure | Kerala, India (USD) | United Kingdom (Private £ / $) | United States (Private USD) | UAE / Dubai (USD) | Saudi Arabia (USD) |\n|---|---|---|---|---|---|\n| **Coronary Artery Bypass (CABG)** | $5,200 – $7,500 | $26,000 – $34,000 (£20k–£26k) | $110,000 – $145,000 | $22,000 – $32,000 | $20,000 – $28,000 |\n| **Robotic Total Knee Replacement** | $4,800 – $6,200 | $19,000 – $24,000 (£15k–£18k) | $45,000 – $65,000 | $18,000 – $24,000 | $16,000 – $22,000 |\n| **Total Hip Replacement (Bilateral)** | $7,500 – $9,800 | $28,000 – $36,000 (£22k–£28k) | $75,000 – $95,000 | $28,000 – $38,000 | $25,000 – $34,000 |\n| **Minimally Invasive Spine Fusion (TLIF)** | $4,500 – $6,500 | $22,000 – $29,000 (£17k–£23k) | $60,000 – $85,000 | $20,000 – $28,000 | $18,000 – $25,000 |\n| **Endoscopic Lumbar Discectomy** | $2,800 – $3,800 | $12,000 – $16,000 (£9k–£12k) | $32,000 – $48,000 | $12,000 – $17,000 | $11,000 – $15,000 |\n| **IVF Cycle with ICSI & Blastocyst** | $2,600 – $3,600 | $9,000 – $13,000 (£7k–£10k) | $20,000 – $28,000 | $9,500 – $14,000 | $8,500 – $12,500 |\n| **Full Mouth Dental Implants (All-on-4/6)** | $3,500 – $5,200 | $16,000 – $22,000 (£12k–£17k) | $35,000 – $50,000 | $14,000 – $20,000 | $12,000 – $18,000 |\n| **Bariatric Laparoscopic Sleeve Gastrectomy** | $3,800 – $5,200 | $14,000 – $18,000 (£11k–£14k) | $25,000 – $38,000 | $13,000 – $19,000 | $12,000 – $17,000 |\n| **Laser Kidney Stone Surgery (RIRS / PCNL)** | $1,800 – $2,800 | $8,500 – $11,500 (£6k–£9k) | $18,000 – $26,000 | $7,500 – $11,000 | $6,500 – $9,500 |\n| **LASIK / Custom Wavefront (Both Eyes)** | $800 – $1,200 | $3,800 – $5,200 (£3k–£4k) | $4,500 – $6,500 | $2,800 – $4,200 | $2,500 – $3,800 |\n\n*Note: Figures represent institutional hospital ranges. Complex comorbidities, extended ICU stays, or custom implant specifications may modify final quotes.*\n\n## 2. Why Are Kerala Healthcare Costs 70% to 80% Lower?\n\nPatients evaluating treatment in India often wonder whether reduced costs signify compromises in quality. In Kerala, the economic advantages stem from institutional efficiency rather than clinical compromises:\n\n1. **Lower Operating Overheads & Living Costs:** Real estate costs, administrative expenditures, and healthcare staff living expenses in Kerala are substantially lower than in London, New York, or Dubai.\n2. **Domestic Manufacturing of Consumables:** India is a global leader in high-grade generic pharmaceuticals and surgical consumables, reducing intermediate markups.\n3. **High Surgical Volumes:** Kerala's senior surgical teams perform 3x to 5x more complex interventions annually than western peers, achieving economies of scale and heightened surgical dexterity.\n4. **FDA & CE Approved Implants:** Hospitals like Aster MIMS, Meitra Hospital, and VPS Lakeshore utilize identical international implant brands (Stryker, DePuy Synthes, Zimmer Biomet, Medtronic) used in Harley Street and Mayo Clinic.\n5. **Zero Middleman Markups with TreatInKerala:** International patients working with TreatInKerala pay direct hospital cash desk rates without inflated facilitator commissions.\n\n## 3. Comprehensive Breakdown: What Is Included in a Treatment Package?\n\nWhen you receive a 2027 confirmed estimate through TreatInKerala, our quotes are transparent and itemized before you board your flight:\n\n- **Pre-Operative Diagnostics:** Routine blood panels, cardiac evaluation (ECG, 2D Echo), high-resolution CT/MRI scans, and anaesthesia clearances.\n- **Surgical & Medical Fees:** Primary surgeon fees, assistant surgical team, anaesthesiologist charges, and nursing care.\n- **Hospital Infrastructure:** Operating theater hire, standard ICU stay (1–2 days as indicated), and private en-suite room for patient and companion (4–7 days).\n- **Implants & Prosthetics:** US FDA-approved titanium implants, cardiac stents, or biological meshes.\n- **Ground Facilitation:** Complimentary airport reception at Cochin International Airport (COK) or Calicut International Airport (CCJ), private transport to the hospital, dedicated Arabic or English speaking patient liaison, and Indian SIM cards.\n\n## 4. Financial Planning & Payment Logistics for 2027\n\nTo ensure a stress-free financial experience, hospitals in Kerala offer streamlined payment options:\n- **Direct Wire Transfer (SWIFT):** Advance transfer directly into the hospital's verified foreign exchange account.\n- **International Credit/Debit Cards:** Visa, Mastercard, and American Express are accepted at hospital cash desks (subject to your bank's international transaction limits).\n- **Cash Payments:** Foreign currencies (USD, GBP, EUR, AED, SAR, OMR) can be exchanged at authorized in-hospital foreign exchange desks with official receipts.\n- **Insurance Coverage:** For patients with international private medical insurance (Cigna Global, Bupa International, Allianz Worldwide Care), our coordinators facilitate direct billing arrangements and documentation for reimbursement.\n\n## 5. Next Steps for Planning Your 2027 Treatment\n\nPlanning your treatment 2 to 6 months in advance allows for complete clinical file reviews, physician second opinions, and convenient flight scheduling. Send your latest diagnostic scans (MRI, CT, angiograms, or blood reports) via our encrypted portal or WhatsApp desk to receive an itemized treatment proposal from top Kerala department chairs within 24 to 48 hours.",
-  "contentAr": "مع تزايد أعداد المرضى الدوليين الراغبين في التخطيط المسبق للعمليات الجراحية والعلاجات المتخصصة لعام 2027، يبرز التضخم الطبي العالمي كأحد أكبر التحديات الاقتصادية. تشهد تكاليف الرعاية الصحية الخاصة في المملكة المتحدة والولايات المتحدة ودول الخليج العربي ارتفاعات سنوية تتراوح بين 8% و14%.\n\nفي هذا السياق، تواصل ولاية كيرلا الهندية ترسيخ مكانتها كأفضل وجهة عالمية للسياحة العلاجية فائقة الجودة والقيمة. من خلال مستشفياتها المعتمدة دولياً بشهادة اللجنة المشتركة الدولية (JCI) والمجلس الوطني لاعتماد المستشفيات (NABH)، ونخبة من كبار الجراحين والاستشاريين المؤهلين في بريطانيا وأمريكا، تقدم كيرلا رعاية طبية تضاهي كبرى المراكز الغربية بأسعار تقل بنسبة تصل إلى 80%.\n\nيوضح هذا الدليل المقارن التكاليف المتوقعة للعمليات الجراحية في كيرلا لعام 2027 مقارنة بالأسعار المعمول بها في بريطانيا، وأمريكا، والإمارات العربية المتحدة، والمملكة العربية السعودية.\n\n## 1. جدول مقارنة تكاليف العمليات الجراحية لعام 2027\n\nيوضح الجدول التالي التكاليف المؤسسية المتوقعة لعام 2027، شاملة الفحوصات الأولية، وأتعاب الجراح وطاقم التخدير، وغرف العمليات، والإقامة في العناية المركزة والغرف الخاصة، والأدوية الأساسية والغرسات الطبية المعتمدة.\n\n| الإجراء الجراحي | كيرلا، الهند (دولار) | بريطانيا (خاص جنيه / دولار) | أمريكا (خاص دولار) | الإمارات / دبي (دولار) | السعودية (دولار) |\n|---|---|---|---|---|---|\n| **جراحة القلب المفتوح (CABG)** | $5,200 – $7,500 | $26,000 – $34,000 | $110,000 – $145,000 | $22,000 – $32,000 | $20,000 – $28,000 |\n| **استبدال مفصل الركبة بالروبوت** | $4,800 – $6,200 | $19,000 – $24,000 | $45,000 – $65,000 | $18,000 – $24,000 | $16,000 – $22,000 |\n| **استبدال مفصل الورك (الجهتين)** | $7,500 – $9,800 | $28,000 – $36,000 | $75,000 – $95,000 | $28,000 – $38,000 | $25,000 – $34,000 |\n| **تثبيت الفقرات طفيف التوغل (TLIF)** | $4,500 – $6,500 | $22,000 – $29,000 | $60,000 – $85,000 | $20,000 – $28,000 | $18,000 – $25,000 |\n| **استئصال الغضروف بالمنظار** | $2,800 – $3,800 | $12,000 – $16,000 | $32,000 – $48,000 | $12,000 – $17,000 | $11,000 – $15,000 |\n| **أطفال الأنابيب مع الحقن المجهري** | $2,600 – $3,600 | $9,000 – $13,000 | $20,000 – $28,000 | $9,500 – $14,000 | $8,500 – $12,500 |\n| **زراعة الأسنان الكاملة (All-on-4/6)** | $3,500 – $5,200 | $16,000 – $22,000 | $35,000 – $50,000 | $14,000 – $20,000 | $12,000 – $18,000 |\n| **تكميم المعدة بالمنظار** | $3,800 – $5,200 | $14,000 – $18,000 | $25,000 – $38,000 | $13,000 – $19,000 | $12,000 – $17,000 |\n| **تفتيت حصوات الكلى بالليزر (RIRS)** | $1,800 – $2,800 | $8,500 – $11,500 | $18,000 – $26,000 | $7,500 – $11,000 | $6,500 – $9,500 |\n| **تصحيح النظر بالليزك (للعينين)** | $800 – $1,200 | $3,800 – $5,200 | $4,500 – $6,500 | $2,800 – $4,200 | $2,500 – $3,800 |\n\n## 2. لماذا تقل تكاليف العلاج في كيرلا بنسبة 70% إلى 80%؟\n\nيتساءل الكثير من المرضى عما إذا كانت هذه التكلفة المنخفضة تعني تنازلاً عن جودة الرعاية. في كيرلا، تعود أسباب انخفاض الأسعار إلى كفاءة المنظومة المؤسسية:\n1. **انخفاض التكاليف التشغيلية:** تكاليف العقارات، والخدمات الإدارية، وتكاليف المعيشة للكوادر الطبية في كيرلا أقل بكثير مقارنة بلندن أو نيويورك أو دبي.\n2. **التصنيع الدوائي المحلي المتقدم:** الهند هي المصنّع الأكبر عالمياً للأدوية الجنيسة المعتمدة والمستلزمات الطبية الجراحية، مما يلغي هوامش الربح الوسيطة.\n3. **الكثافة والخبرة الجراحية:** يجري الجراحون في كيرلا أضعاف العمليات الجراحية المعقدة سنوياً مقارنة بنظرائهم في الغرب، مما يعزز دقتهم المهنية ويقلل تكاليف الوحدة الجراحية.\n4. **غرسات طبية معتمدة من FDA وCE:** تستخدم مستشفيات كيرلا الكبرى نفس الغرسات والمفاصل والدعامات الأمريكية والأوروبية (مثل Stryker وZimmer Biomet وMedtronic).\n5. **التعامل المالي المباشر مع المستشفى:** عبر منصة علاج في كيرلا، يدفع المريض مباشرة لخزينة المستشفى المعتمدة دون أي عمولات وسيطة أو أسعار مضخمة.\n\n## 3. ماذا تشمل باقات العلاج الطبي الشاملة؟\n\nعند طلب خطة علاجية لعام 2027، تكون التكلفة محددة وبنودها واضحة قبل السفر:\n- **فحوصات ما قبل الجراحة:** تحاليل الدم الشاملة، وفحوصات القلب، والأشعة المقطعية وأشعة الرنين، واستشارات التخدير.\n- **الأتعاب الطبية والجراحية:** أتعاب الجراح الرئيسي، والطاقم الجراحي المساعد، وأطباء التخدير والتمريض التخصصي.\n- **الإقامة السريرية:** استخدام غرف العمليات الحديثة، والإقامة بالعناية المركزة، وجناح خاص فندقي للمريض والمرافق (شامل الوجبات).\n- **المستلزمات والغرسات:** المفاصل الاصطناعية، أو دعامات القلب، أو الشبكات الجراحية المعتمدة عالمياً.\n- **الخدمات اللوجستية المرافقة:** استقبال مجاني من مطار كوتشين (COK) أو مطار كوزيكود (CCJ)، وسيارة خاصة، ومترجم عربي مرافق طوال فترة الإقامة، وشرائح اتصال محلية.\n\n## 4. ترتيبات الدفع المالي لعام 2027\n\nتوفر المستشفيات في كيرلا تسهيلات دفع مريحة وآمنة:\n- **التحويل المصرفي الدولي (سويفت):** تحويل مباشر إلى الحساب البنكي الرسمي للمستشفى.\n- **البطاقات الائتمانية الدولية:** قبول بطاقات فيزا وماستركارد في مكاتب المحاسبة.\n- **الدفع النقدي:** مكاتب صرافة معتمدة داخل المستشفيات لصرف العملات الخليجية والدولية (ريال سعودي، درهم إماراتي، ريال عماني، دولار) بإيصالات رسمية.\n- **التأمين الصحي الدولي:** تسهيل المطالبات والفوترة المباشرة لحاملي وثائق التأمين العالمية (مثل Bupa وCigna وAllianz).\n\n## 5. ابدأ التخطيط لرحلتك العلاجية الآن\n\nيمنحك التخطيط المبكر قبل 2 إلى 6 أشهر فرصة دراسة التقارير الطبية مع رؤساء الأقسام، واختيار توقيت السفر المناسب. أرسل تقاريرك الطبية الحديثة عبر بوابتنا الآمنة أو عبر الواتساب لتحصل على تقييم طبي وعرض سعر رسمي معتمد خلال 24 إلى 48 ساعة.",
+  "content": "As international patients look ahead to planning elective surgery, organ restoration, and specialized medical treatments for 2027, global healthcare inflation presents a significant challenge. Private healthcare fees across the United States, the United Kingdom (facing persistent NHS waiting lists), and the Arabian Gulf continue to rise by 8% to 14% annually.\n\nAgainst this backdrop, Kerala has consolidated its status as Asia's premier high-value medical travel destination. Combining JCI (Joint Commission International) and NABH (National Accreditation Board for Hospitals) certified tertiary centers with world-class clinical specialists trained in the UK, US, and Europe, Kerala delivers outcomes matching western teaching hospitals at a fraction of the cost.\n\nThis benchmark report outlines projected 2027 procedure costs across Kerala’s leading surgical hubs (Kochi, Kozhikode, and Trivandrum) compared with private healthcare benchmarks in the UK, USA, UAE, and Saudi Arabia.\n\n## 1. 2027 Master Procedure Cost Benchmark Table\n\nThe following table reflects fully itemized institutional pricing projections for 2027, encompassing pre-operative evaluations, surgeon and anaesthetist fees, operating room charges, standard ICU/ward stays, routine medications, and primary implants.\n\n| Medical Procedure | Kerala, India (USD) | United Kingdom (Private £ / $) | United States (Private USD) | UAE / Dubai (USD) | Saudi Arabia (USD) |\n|---|---|---|---|---|---|\n| **Coronary Artery Bypass (CABG)** | $5,200 – $7,500 | $26,000 – $34,000 (£20k–£26k) | $110,000 – $145,000 | $22,000 – $32,000 | $20,000 – $28,000 |\n| **Robotic Total Knee Replacement** | $4,800 – $6,200 | $19,000 – $24,000 (£15k–£18k) | $45,000 – $65,000 | $18,000 – $24,000 | $16,000 – $22,000 |\n| **Total Hip Replacement (Bilateral)** | $7,500 – $9,800 | $28,000 – $36,000 (£22k–£28k) | $75,000 – $95,000 | $28,000 – $38,000 | $25,000 – $34,000 |\n| **Minimally Invasive Spine Fusion (TLIF)** | $4,500 – $6,500 | $22,000 – $29,000 (£17k–£23k) | $60,000 – $85,000 | $20,000 – $28,000 | $18,000 – $25,000 |\n| **Endoscopic Lumbar Discectomy** | $2,800 – $3,800 | $12,000 – $16,000 (£9k–£12k) | $32,000 – $48,000 | $12,000 – $17,000 | $11,000 – $15,000 |\n| **IVF Cycle with ICSI & Blastocyst** | $2,600 – $3,600 | $9,000 – $13,000 (£7k–£10k) | $20,000 – $28,000 | $9,500 – $14,000 | $8,500 – $12,500 |\n| **Full Mouth Dental Implants (All-on-4/6)** | $3,500 – $5,200 | $16,000 – $22,000 (£12k–£17k) | $35,000 – $50,000 | $14,000 – $20,000 | $12,000 – $18,000 |\n| **Bariatric Laparoscopic Sleeve Gastrectomy** | $3,800 – $5,200 | $14,000 – $18,000 (£11k–£14k) | $25,000 – $38,000 | $13,000 – $19,000 | $12,000 – $17,000 |\n| **Laser Kidney Stone Surgery (RIRS / PCNL)** | $1,800 – $2,800 | $8,500 – $11,500 (£6k–£9k) | $18,000 – $26,000 | $7,500 – $11,000 | $6,500 – $9,500 |\n| **LASIK / Custom Wavefront (Both Eyes)** | $800 – $1,200 | $3,800 – $5,200 (£3k–£4k) | $4,500 – $6,500 | $2,800 – $4,200 | $2,500 – $3,800 |\n\n*Note: Figures represent institutional hospital ranges. Complex comorbidities, extended ICU stays, or custom implant specifications may modify final quotes.*\n\n## 2. Why Are Kerala Healthcare Costs 70% to 80% Lower?\n\nPatients evaluating treatment in India often wonder whether reduced costs signify compromises in quality. In Kerala, the economic advantages stem from institutional efficiency rather than clinical compromises:\n\n1. **Lower Operating Overheads & Living Costs:** Real estate costs, administrative expenditures, and healthcare staff living expenses in Kerala are substantially lower than in London, New York, or Dubai.\n2. **Domestic Manufacturing of Consumables:** India is a global leader in high-grade generic pharmaceuticals and surgical consumables, reducing intermediate markups.\n3. **High Surgical Volumes:** Kerala's senior surgical teams perform 3x to 5x more complex interventions annually than western peers, achieving economies of scale and heightened surgical dexterity.\n4. **FDA & CE Approved Implants:** Hospitals like Aster MIMS, Meitra Hospital, and VPS Lakeshore utilize identical international implant brands (Stryker, DePuy Synthes, Zimmer Biomet, Medtronic) used in Harley Street and Mayo Clinic.\n5. **Zero Middleman Markups with TreatInKerala:** International patients working with TreatInKerala pay direct hospital cash desk rates without inflated facilitator commissions.\n\n## 3. Comprehensive Breakdown: What Is Included in a Treatment Package?\n\nWhen you receive a 2027 confirmed estimate through TreatInKerala, our quotes are transparent and itemized before you board your flight:\n\n- **Pre-Operative Diagnostics:** Routine blood panels, cardiac evaluation (ECG, 2D Echo), high-resolution CT/MRI scans, and anaesthesia clearances.\n- **Surgical & Medical Fees:** Primary surgeon fees, assistant surgical team, anaesthesiologist charges, and nursing care.\n- **Hospital Infrastructure:** Operating theater hire, standard ICU stay (1–2 days as indicated), and private en-suite room for patient and companion (4–7 days).\n- **Implants & Prosthetics:** US FDA-approved titanium implants, cardiac stents, or biological meshes.\n- **Ground Facilitation:** Airport reception at Cochin International Airport (COK) or Calicut International Airport (CCJ), private transport to the hospital, dedicated Arabic or English speaking patient liaison, and Indian SIM cards.\n\n## 4. Financial Planning & Payment Logistics for 2027\n\nTo ensure a stress-free financial experience, hospitals in Kerala offer streamlined payment options:\n- **Direct Wire Transfer (SWIFT):** Advance transfer directly into the hospital's verified foreign exchange account.\n- **International Credit/Debit Cards:** Visa, Mastercard, and American Express are accepted at hospital cash desks (subject to your bank's international transaction limits).\n- **Cash Payments:** Foreign currencies (USD, GBP, EUR, AED, SAR, OMR) can be exchanged at authorized in-hospital foreign exchange desks with official receipts.\n- **Insurance Coverage:** For patients with international private medical insurance (Cigna Global, Bupa International, Allianz Worldwide Care), our coordinators facilitate direct billing arrangements and documentation for reimbursement.\n\n## 5. Next Steps for Planning Your 2027 Treatment\n\nPlanning your treatment 2 to 6 months in advance allows for complete clinical file reviews, physician second opinions, and convenient flight scheduling. Send your latest diagnostic scans (MRI, CT, angiograms, or blood reports) via our encrypted portal or WhatsApp desk to receive an itemized treatment proposal from top Kerala department chairs within 24 to 48 hours.",
+  "contentAr": "مع تزايد أعداد المرضى الدوليين الراغبين في التخطيط المسبق للعمليات الجراحية والعلاجات المتخصصة لعام 2027، يبرز التضخم الطبي العالمي كأحد أكبر التحديات الاقتصادية. تشهد تكاليف الرعاية الصحية الخاصة في المملكة المتحدة والولايات المتحدة ودول الخليج العربي ارتفاعات سنوية تتراوح بين 8% و14%.\n\nفي هذا السياق، تواصل ولاية كيرلا الهندية ترسيخ مكانتها كأفضل وجهة عالمية للسياحة العلاجية فائقة الجودة والقيمة. من خلال مستشفياتها المعتمدة دولياً بشهادة اللجنة المشتركة الدولية (JCI) والمجلس الوطني لاعتماد المستشفيات (NABH)، ونخبة من كبار الجراحين والاستشاريين المؤهلين في بريطانيا وأمريكا، تقدم كيرلا رعاية طبية تضاهي كبرى المراكز الغربية بأسعار تقل بنسبة تصل إلى 80%.\n\nيوضح هذا الدليل المقارن التكاليف المتوقعة للعمليات الجراحية في كيرلا لعام 2027 مقارنة بالأسعار المعمول بها في بريطانيا، وأمريكا، والإمارات العربية المتحدة، والمملكة العربية السعودية.\n\n## 1. جدول مقارنة تكاليف العمليات الجراحية لعام 2027\n\nيوضح الجدول التالي التكاليف المؤسسية المتوقعة لعام 2027، شاملة الفحوصات الأولية، وأتعاب الجراح وطاقم التخدير، وغرف العمليات، والإقامة في العناية المركزة والغرف الخاصة، والأدوية الأساسية والغرسات الطبية المعتمدة.\n\n| الإجراء الجراحي | كيرلا، الهند (دولار) | بريطانيا (خاص جنيه / دولار) | أمريكا (خاص دولار) | الإمارات / دبي (دولار) | السعودية (دولار) |\n|---|---|---|---|---|---|\n| **جراحة القلب المفتوح (CABG)** | $5,200 – $7,500 | $26,000 – $34,000 | $110,000 – $145,000 | $22,000 – $32,000 | $20,000 – $28,000 |\n| **استبدال مفصل الركبة بالروبوت** | $4,800 – $6,200 | $19,000 – $24,000 | $45,000 – $65,000 | $18,000 – $24,000 | $16,000 – $22,000 |\n| **استبدال مفصل الورك (الجهتين)** | $7,500 – $9,800 | $28,000 – $36,000 | $75,000 – $95,000 | $28,000 – $38,000 | $25,000 – $34,000 |\n| **تثبيت الفقرات طفيف التوغل (TLIF)** | $4,500 – $6,500 | $22,000 – $29,000 | $60,000 – $85,000 | $20,000 – $28,000 | $18,000 – $25,000 |\n| **استئصال الغضروف بالمنظار** | $2,800 – $3,800 | $12,000 – $16,000 | $32,000 – $48,000 | $12,000 – $17,000 | $11,000 – $15,000 |\n| **أطفال الأنابيب مع الحقن المجهري** | $2,600 – $3,600 | $9,000 – $13,000 | $20,000 – $28,000 | $9,500 – $14,000 | $8,500 – $12,500 |\n| **زراعة الأسنان الكاملة (All-on-4/6)** | $3,500 – $5,200 | $16,000 – $22,000 | $35,000 – $50,000 | $14,000 – $20,000 | $12,000 – $18,000 |\n| **تكميم المعدة بالمنظار** | $3,800 – $5,200 | $14,000 – $18,000 | $25,000 – $38,000 | $13,000 – $19,000 | $12,000 – $17,000 |\n| **تفتيت حصوات الكلى بالليزر (RIRS)** | $1,800 – $2,800 | $8,500 – $11,500 | $18,000 – $26,000 | $7,500 – $11,000 | $6,500 – $9,500 |\n| **تصحيح النظر بالليزك (للعينين)** | $800 – $1,200 | $3,800 – $5,200 | $4,500 – $6,500 | $2,800 – $4,200 | $2,500 – $3,800 |\n\n## 2. لماذا تقل تكاليف العلاج في كيرلا بنسبة 70% إلى 80%؟\n\nيتساءل الكثير من المرضى عما إذا كانت هذه التكلفة المنخفضة تعني تنازلاً عن جودة الرعاية. في كيرلا، تعود أسباب انخفاض الأسعار إلى كفاءة المنظومة المؤسسية:\n1. **انخفاض التكاليف التشغيلية:** تكاليف العقارات، والخدمات الإدارية، وتكاليف المعيشة للكوادر الطبية في كيرلا أقل بكثير مقارنة بلندن أو نيويورك أو دبي.\n2. **التصنيع الدوائي المحلي المتقدم:** الهند هي المصنّع الأكبر عالمياً للأدوية الجنيسة المعتمدة والمستلزمات الطبية الجراحية، مما يلغي هوامش الربح الوسيطة.\n3. **الكثافة والخبرة الجراحية:** يجري الجراحون في كيرلا أضعاف العمليات الجراحية المعقدة سنوياً مقارنة بنظرائهم في الغرب، مما يعزز دقتهم المهنية ويقلل تكاليف الوحدة الجراحية.\n4. **غرسات طبية معتمدة من FDA وCE:** تستخدم مستشفيات كيرلا الكبرى نفس الغرسات والمفاصل والدعامات الأمريكية والأوروبية (مثل Stryker وZimmer Biomet وMedtronic).\n5. **التعامل المالي المباشر مع المستشفى:** عبر منصة علاج في كيرلا، يدفع المريض مباشرة لخزينة المستشفى المعتمدة دون أي عمولات وسيطة أو أسعار مضخمة.\n\n## 3. ماذا تشمل باقات العلاج الطبي الشاملة؟\n\nعند طلب خطة علاجية لعام 2027، تكون التكلفة محددة وبنودها واضحة قبل السفر:\n- **فحوصات ما قبل الجراحة:** تحاليل الدم الشاملة، وفحوصات القلب، والأشعة المقطعية وأشعة الرنين، واستشارات التخدير.\n- **الأتعاب الطبية والجراحية:** أتعاب الجراح الرئيسي، والطاقم الجراحي المساعد، وأطباء التخدير والتمريض التخصصي.\n- **الإقامة السريرية:** استخدام غرف العمليات الحديثة، والإقامة بالعناية المركزة، وجناح خاص فندقي للمريض والمرافق (شامل الوجبات).\n- **المستلزمات والغرسات:** المفاصل الاصطناعية، أو دعامات القلب، أو الشبكات الجراحية المعتمدة عالمياً.\n- **الخدمات اللوجستية المرافقة:** استقبال من مطار كوتشين (COK) أو مطار كوزيكود (CCJ)، وسيارة خاصة، ومترجم عربي مرافق طوال فترة الإقامة، وشرائح اتصال محلية.\n\n## 4. ترتيبات الدفع المالي لعام 2027\n\nتوفر المستشفيات في كيرلا تسهيلات دفع مريحة وآمنة:\n- **التحويل المصرفي الدولي (سويفت):** تحويل مباشر إلى الحساب البنكي الرسمي للمستشفى.\n- **البطاقات الائتمانية الدولية:** قبول بطاقات فيزا وماستركارد في مكاتب المحاسبة.\n- **الدفع النقدي:** مكاتب صرافة معتمدة داخل المستشفيات لصرف العملات الخليجية والدولية (ريال سعودي، درهم إماراتي، ريال عماني، دولار) بإيصالات رسمية.\n- **التأمين الصحي الدولي:** تسهيل المطالبات والفوترة المباشرة لحاملي وثائق التأمين العالمية (مثل Bupa وCigna وAllianz).\n\n## 5. ابدأ التخطيط لرحلتك العلاجية الآن\n\nيمنحك التخطيط المبكر قبل 2 إلى 6 أشهر فرصة دراسة التقارير الطبية مع رؤساء الأقسام، واختيار توقيت السفر المناسب. أرسل تقاريرك الطبية الحديثة عبر بوابتنا الآمنة أو عبر الواتساب لتحصل على تقييم طبي وعرض سعر رسمي معتمد خلال 24 إلى 48 ساعة.",
   "faqs": [
     {
       "q": "Are hospital prices in Kerala fixed, or can they change upon arrival?",
@@ -4622,10 +4570,10 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
       "aAr": "تُعرض تقديرات الأسعار بالدولار الأمريكي لتوحيد المعايير الدولية. يمكنك السداد عبر تحويل بنكي بالدولار، أو الدفع في خزينة المستشفى بالروبية الهندية أو الدولار أو العملات الخليجية (ريال سعودي، درهم إماراتي، ريال عماني) عبر مكاتب الصرافة المعتمدة بالمستشفى."
     },
     {
-      "q": "How does TreatInKerala provide complimentary coordination without adding fees?",
-      "qAr": "كيف تقدم علاج في كيرلا خدمات التنسيق المجاني دون فرض رسوم على المريض؟",
-      "a": "TreatInKerala operates as an authorized medical facilitation desk supported directly through institutional hospital partnerships. Patients pay exact hospital billing rates with zero commission markup, receiving complimentary airport transfers, Arabic translation, and coordinator liaison.",
-      "aAr": "تعمل علاج في كيرلا كمكتب تنسيق طبي معتمد ومدعوم مباشرة من خلال الشراكات المؤسسية مع المستشفيات. يدفع المريض نفس تسعيرة المستشفى الرسمية تماماً دون أي زيادة، ويحصل مجاناً على خدمات الاستقبال والترجمة العربية والمتابعة اللوجستية."
+      "q": "How does TreatInKerala structure hospital billing and coordination fees?",
+      "qAr": "كيف تنظم علاج في كيرلا فواتير المستشفى ورسوم التنسيق؟",
+      "a": "Patients pay medical treatment and room charges directly to the partner hospital against its official itemised invoice, with no hidden markups. Optional travel, interpreter, and on-ground concierge services are quoted transparently upfront under a written package agreement before arrival.",
+      "aAr": "يدفع المريض تكاليف العلاج والإقامة مباشرة إلى المستشفى الشريك مقابل فاتورته الرسمية المفصلة بدون أي زيادات مخفية. أما خدمات التنسيق والاستقبال والترجمة العربية والكونسيرج فتُقدَّم ضمن باقات واضحة ومتفق عليها كتابياً قبل السفر."
     }
   ]
 },
@@ -4714,8 +4662,8 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
   "categoryAr": "السفر واللوجستيات",
   "readTime": "8 min read",
   "image": "/images/blog_international_patient_roadmap_2027.png",
-  "content": "Traveling to a foreign country for surgery, cardiac care, or holistic healing can feel daunting. However, Kerala has developed one of the world’s most streamlined, patient-centric hospitality ecosystems.\n\nEvery year, tens of thousands of patients from the GCC (Oman, UAE, Saudi Arabia, Kuwait, Qatar, Bahrain), the Maldives, the United Kingdom, Europe, and East Africa travel to Kerala for tertiary medical care.\n\nEntering 2027, the Indian government and Kerala’s healthcare providers have further modernized travel procedures. This complete roadmap provides step-by-step guidance on visas, flights, companion logistics, currency exchange, and on-ground coordination.\n\n## 1. Step-by-Step Indian Medical Visa (e-Medical Visa) Guide\n\nFor non-emergency planned treatments, the online Indian e-Medical Visa is the fastest and most convenient entry route:\n\n1. **Category:** Select **e-Medical Visa (Triple Entry)** for the patient, and **e-Medical Attendant Visa (MED X)** for up to two accompanying family members.\n2. **Key Prerequisite — Official Visa Invitation Letter:** You must obtain a formal Medical Visa Invitation Letter issued by your chosen accredited hospital in Kerala on official letterhead, stating the patient's passport details, preliminary diagnosis, and proposed treatment plan. TreatInKerala coordinates this letter within 24 hours of receiving your medical files.\n3. **Application Portal:** Apply exclusively through the official Government of India portal (`indianvisaonline.gov.in`). Avoid third-party commercial intermediaries charging excessive processing markups.\n4. **Processing Time & Validity:** Approval typically takes 48 to 72 hours. The visa is valid for 60 days from arrival and permits up to three entries into India, allowing for pre-consultations and follow-ups.\n\n## 2. Flight Connections to Kerala's International Airports\n\nKerala is exceptionally well-connected with three primary international airports:\n- **Cochin International Airport (COK):** The primary hub for Central Kerala. Direct non-stop daily flights from Dubai, Abu Dhabi, Muscat, Doha, Riyadh, Jeddah, Kuwait, and Singapore. European and UK travelers connect seamlessly with short layovers in the Gulf.\n- **Calicut International Airport (CCJ):** The healthcare gateway for North Kerala (Kozhikode and Malappuram), home to Meitra Hospital, Aster MIMS, and Kottakkal Arya Vaidya Sala. Extensive direct flights from across Saudi Arabia, Oman, UAE, and Qatar.\n- **Trivandrum International Airport (TRV):** Ideal for coastal Ayurvedic retreats in Kovalam and South Kerala tertiary care.\n\n| Origin Region | Direct Airlines / Routes | Typical Flight Duration |\n|---|---|---|\n| **Oman (Muscat / Salalah)** | Oman Air, SalamAir, Air India Express to CCJ & COK | 3 hrs 30 mins (Non-stop) |\n| **UAE (Dubai / Abu Dhabi / Sharjah)** | Emirates, flydubai, Etihad, Air Arabia, IndiGo | 3 hrs 45 mins (Non-stop) |\n| **Saudi Arabia (Riyadh / Jeddah / Dammam)** | Saudia, Flynas, Air India Express | 4 hrs 30 mins – 5 hrs 15 mins |\n| **United Kingdom (London LHR/LGW)** | Emirates, Qatar Airways, Etihad, Gulf Air | 10 – 12 hrs (1 brief Gulf layover) |\n| **Europe (Frankfurt / Zurich / Paris)** | Lufthansa, Emirates, Qatar Airways, Etihad | 10 – 13 hrs (1 connection) |\n| **Maldives (Malé MLE)** | Maldivian, IndiGo to COK and TRV | 1 hr 15 mins (Direct non-stop) |\n\n## 3. Companion Accommodation & Patient Comfort\n\nFamily support plays an indispensable role in patient healing. Kerala’s hospital infrastructure is purposefully designed to accommodate loved ones:\n- **Hospital Inpatient Suites:** Private executive rooms and deluxe suites feature a dedicated companion bed/sofa, private bathroom, high-speed Wi-Fi, and custom meal options.\n- **Serviced Recovery Apartments:** For post-discharge rehabilitation (7–14 days), TreatInKerala arranges furnished 1- and 2-bedroom apartments near the hospital featuring kitchen facilities, 24/7 security, elevator access, and grocery delivery.\n- **Halal & International Dining:** All partner hospitals and surrounding restaurants provide certified Halal dining, continental options, and tailored therapeutic diets.\n\n## 4. On-Ground Coordination Workflow with TreatInKerala\n\nFrom the moment you touch down to your return home, our concierge desk ensures seamless care:\n1. **Airport Reception:** Our coordinator and private air-conditioned vehicle receive you at the arrival terminal with customized name paging.\n2. **Direct Admission or Hotel Check-in:** Immediate transfer to your pre-booked hospital suite or recovery lodging.\n3. **Dedicated Language Liaison:** Fluent Arabic and English speaking coordinators accompany you to all doctor consultations, diagnostic tests, and financial discussions.\n4. **Local Connectivity & Currency:** Complimentary Indian SIM card setup and assistance with currency exchange at institutional rates.\n5. **Post-Discharge Follow-Up:** Organizing teleconsultation schedules with your surgeon and full digital archiving of your treatment records.\n\n## 5. Begin Planning Your Medical Journey Today\n\nPreparation is the key to peace of mind. Contact TreatInKerala today to obtain your official hospital estimate and Medical Visa Invitation Letter.",
-  "contentAr": "قد يبدو السفر إلى بلد آخر لإجراء عملية جراحية دقيقة أو تلقي علاج تخصصي أمراً معقداً ومثيراً للقلق. إلا أن ولاية كيرلا الهندية استطاعت تطوير واحدة من أكثر المنظومات الطبية واللوجستية ترحيباً وسلاسة في العالم للمرضى الدوليين.\n\nفي كل عام، يتوافد عشرات الآلاف من المرضى من دول الخليج العربي (سلطنة عمان، الإمارات، السعودية، الكويت، قطر، البحرين) وجزر المالديف والمملكة المتحدة وأوروبا وشرق إفريقيا لتلقي الرعاية الطبية في مستشفيات كيرلا المعتمدة.\n\nمع حلول عام 2027، واصلت الحكومة الهندية وإدارات المستشفيات في كيرلا تحديث وتسهيل إجراءات السفر والتأشيرة. يقدم هذا الدليل خارطة طريق واضحة خطوة بخطوة لكل ما يتعلق بالتأشيرة، والرحلات الجوية، وسكن المرافقين، والترجمة، والرعاية على الأرض.\n\n## 1. خطوات استخراج التأشيرة الطبية الهندية الإلكترونية (e-Medical Visa)\n\nللعلاجات المجدولة، تُعد التأشيرة الطبية الإلكترونية الطريق الأسرع والأسهل لدخول الهند:\n\n1. **نوع التأشيرة:** اختر **التأشيرة الطبية الإلكترونية (e-Medical Visa)** للمريض، وتأشيرة **مرافق طبي (e-Medical Attendant Visa - MED X)** للمرافقين (يُسمح باصطحاب مرافقَين اثنين لكل مريض).\n2. **الشرط الأساسي — خطاب الدعوة الطبي:** يلزم توفير خطاب دعوة رسمي صادر من المستشفى المعتمد في كيرلا ومطبوع على أوراقه الرسمية، يوضح بيانات جواز سفر المريض والتشخيص المبدئي وخطة العلاج المقررة. يتولى فريق \"علاج في كيرلا\" استخراج هذا الخطاب مجاناً خلال 24 ساعة من استلام تقاريرك.\n3. **بوابة التقديم الرسمية:** يتم التقديم حصرياً عبر البوابة الرسمية للحكومة الهندية (`indianvisaonline.gov.in`). تجنب المواقع الوسيطة غير الرسمية التي تفرض رسوماً باهظة.\n4. **المدة والصلاحية:** تصدر الموافقة عادة خلال 48 إلى 72 ساعة عبر البريد الإلكتروني. تكون التأشيرة صالحة لمدة 60 يوماً من تاريخ الوصول وتمنح حق الدخول لثلاث مرات.\n\n## 2. الرحلات الجوية المباشرة إلى مطارات كيرلا\n\nترتبط كيرلا بشبكة طيران دولية كثيفة عبر ثلاثة مطارات رئيسية:\n- **مطار كوتشين الدولي (COK):** المطار الأكبر في وسط كيرلا. رحلات مباشرة يومية من دبي، وأبوظبي، ومسقط، والدوحة، والرياض، وجدة، والكويت. كما يوفر رحلات ترانزيت مريحة جداً للمسافرين من بريطانيا وأوروبا عبر مطارات الخليج.\n- **مطار كوزيكود / كالكوت الدولي (CCJ):** بوابة الرعاية الطبية لشمال كيرلا ومستشفيات النخبة (مستشفى ميترا، ومستشفى أستر ميمز، وكوتاكال آريا فايديا شالا). رحلات مباشرة منتظمة من كافة أنحاء السعودية وسلطنة عمان والإمارات وقطر.\n- **مطار تريفاندروم الدولي (TRV):** مثالي للراغبين في منتجعات الأيورفيدا الساحلية في كوفالام ومستشفيات جنوب كيرلا.\n\n| جهة القدوم | خطوط الطيران والمسارات | مدة الرحلة التقريبية |\n|---|---|---|\n| **سلطنة عمان (مسقط / صلالة)** | الطيران العماني، طيران السلام، إنديا إكسبريس (إلى كوزيكود وكوتشين) | 3 ساعات و30 دقيقة (مباشر) |\n| **الإمارات (دبي / أبوظبي / الشارقة)** | طيران الإمارات، فلاي دبي، الاتحاد، العربية للطيران، إنديجو | 3 ساعات و45 دقيقة (مباشر) |\n| **السعودية (الرياض / جدة / الدمام)** | الخطوط السعودية، طيران ناس، إنديا إكسبريس | 4 ساعات و30 دقيقة – 5 ساعات و15 دقيقة |\n| **بريطانيا وأوروبا (لندن / فرانكفورت / باريس)** | طيران الإمارات، الخطوط القطرية، طيران الاتحاد | 10 – 12 ساعة (ترانزيت قصير بالخليج) |\n| **جزر المالديف (ماليه)** | الخطوط المالديفية، إنديجو (إلى كوتشين وتريفاندروم) | ساعة و15 دقيقة (مباشر) |\n\n## 3. راحة المرافقين والإقامة الفندقية\n\nيلعب الدعم الأسري دوراً محورياً في سرعة شفاء المريض. لذلك تم تجهيز منظومة المستشفيات في كيرلا لتوفير أقصى درجات الراحة للمرافقين:\n- **أجنحة المستشفيات الخاصة:** تحتوي الأجنحة التنفيذية على سرير مخصص للمرافق، وحمام خاص، وإنترنت فائق السرعة، وخدمة تقديم الوجبات.\n- **الشقق الفندقية المفروشة:** لفترة النقاهة بعد الخروج من المستشفى (7–14 يوماً)، توفر علاج في كيرلا شققاً مفروشة حديثة ومكيفة وقريبة جداً من المستشفى مزودة بمطبخ متكامل وأمن على مدار الساعة.\n- **الأطعمة الحلال والخيارات المتنوعة:** تقدم كافة المستشفيات الشريكة وجبات حلال معتمدة ومطابقة للاشتراطات الغذائية الطبية للمريض.\n\n## 4. خطوات التنسيق على الأرض مع \"علاج في كيرلا\"\n\nمنذ لحظة هبوط طائرتك وحتى مغادرتك بسلامة الله، يتولى فريقنا كافة التفاصيل:\n1. **الاستقبال بالمطار:** ينتظرك منسقنا مع سيارة خاصة مكيفة عند صالة الوصول حاملاً لوحة باسمك.\n2. **الدخول المباشر للمستشفى أو الشقة:** التوجه الفوري إلى الجناح المحجوز دون أي تأخير أو انتظار.\n3. **مترجم عربي مرافق:** يرافقك مترجم يتحدث العربية بطلاقة في كافة الاستشارات مع الأطباء وجولات الفحوصات لشرح أدق التفاصيل الطبية.\n4. **شريحة اتصال وصرافة العملات:** توفير شريحة اتصال محلية ومساعدتك في تحويل العملات بأسعار الصرف الرسمية.\n5. **المتابعة بعد العودة:** تزويدك بكافة التقارير باللغة الإنجليزية وترتيب استشارات المتابعة عن بُعد عبر الفيديو مع طبيبك المعالج.\n\n## 5. ابدأ التخطيط لرحلتك العلاجية الآن\n\nالتخطيط السليم هو مفتاح الراحة والاطمئنان. تواصل اليوم مع مكتب تنسيق علاج في كيرلا للحصول على خطاب دعوة التأشيرة الطبية وعرض السعر المعتمد خلال 24 ساعة.",
+  "content": "Traveling to a foreign country for surgery, cardiac care, or holistic healing can feel daunting. However, Kerala has developed one of the world’s most streamlined, patient-centric hospitality ecosystems.\n\nEvery year, tens of thousands of patients from the GCC (Oman, UAE, Saudi Arabia, Kuwait, Qatar, Bahrain), the Maldives, the United Kingdom, Europe, and East Africa travel to Kerala for tertiary medical care.\n\nEntering 2027, the Indian government and Kerala’s healthcare providers have further modernized travel procedures. This complete roadmap provides step-by-step guidance on visas, flights, companion logistics, currency exchange, and on-ground coordination.\n\n## 1. Step-by-Step Indian Medical Visa (e-Medical Visa) Guide\n\nFor non-emergency planned treatments, the online Indian e-Medical Visa is the fastest and most convenient entry route:\n\n1. **Category:** Select **e-Medical Visa (Triple Entry)** for the patient, and **e-Medical Attendant Visa (MED X)** for up to two accompanying family members.\n2. **Key Prerequisite — Official Visa Invitation Letter:** You must obtain a formal Medical Visa Invitation Letter issued by your chosen accredited hospital in Kerala on official letterhead, stating the patient's passport details, preliminary diagnosis, and proposed treatment plan. TreatInKerala coordinates this letter within 24 hours of receiving your medical files.\n3. **Application Portal:** Apply exclusively through the official Government of India portal (`indianvisaonline.gov.in`). Avoid third-party commercial intermediaries charging excessive processing markups.\n4. **Processing Time & Validity:** Approval typically takes 48 to 72 hours. The visa is valid for 60 days from arrival and permits up to three entries into India, allowing for pre-consultations and follow-ups.\n\n## 2. Flight Connections to Kerala's International Airports\n\nKerala is exceptionally well-connected with three primary international airports:\n- **Cochin International Airport (COK):** The primary hub for Central Kerala. Direct non-stop daily flights from Dubai, Abu Dhabi, Muscat, Doha, Riyadh, Jeddah, Kuwait, and Singapore. European and UK travelers connect seamlessly with short layovers in the Gulf.\n- **Calicut International Airport (CCJ):** The healthcare gateway for North Kerala (Kozhikode and Malappuram), home to Meitra Hospital, Aster MIMS, and Kottakkal Arya Vaidya Sala. Extensive direct flights from across Saudi Arabia, Oman, UAE, and Qatar.\n- **Trivandrum International Airport (TRV):** Ideal for coastal Ayurvedic retreats in Kovalam and South Kerala tertiary care.\n\n| Origin Region | Direct Airlines / Routes | Typical Flight Duration |\n|---|---|---|\n| **Oman (Muscat / Salalah)** | Oman Air, SalamAir, Air India Express to CCJ & COK | 3 hrs 30 mins (Non-stop) |\n| **UAE (Dubai / Abu Dhabi / Sharjah)** | Emirates, flydubai, Etihad, Air Arabia, IndiGo | 3 hrs 45 mins (Non-stop) |\n| **Saudi Arabia (Riyadh / Jeddah / Dammam)** | Saudia, Flynas, Air India Express | 4 hrs 30 mins – 5 hrs 15 mins |\n| **United Kingdom (London LHR/LGW)** | Emirates, Qatar Airways, Etihad, Gulf Air | 10 – 12 hrs (1 brief Gulf layover) |\n| **Europe (Frankfurt / Zurich / Paris)** | Lufthansa, Emirates, Qatar Airways, Etihad | 10 – 13 hrs (1 connection) |\n| **Maldives (Malé MLE)** | Maldivian, IndiGo to COK and TRV | 1 hr 15 mins (Direct non-stop) |\n\n## 3. Companion Accommodation & Patient Comfort\n\nFamily support plays an indispensable role in patient healing. Kerala’s hospital infrastructure is purposefully designed to accommodate loved ones:\n- **Hospital Inpatient Suites:** Private executive rooms and deluxe suites feature a dedicated companion bed/sofa, private bathroom, high-speed Wi-Fi, and custom meal options.\n- **Serviced Recovery Apartments:** For post-discharge rehabilitation (7–14 days), TreatInKerala arranges furnished 1- and 2-bedroom apartments near the hospital featuring kitchen facilities, 24/7 security, elevator access, and grocery delivery.\n- **Halal & International Dining:** All partner hospitals and surrounding restaurants provide certified Halal dining, continental options, and tailored therapeutic diets.\n\n## 4. On-Ground Coordination Workflow with TreatInKerala\n\nFrom the moment you touch down to your return home, our concierge desk ensures seamless care:\n1. **Airport Reception:** Our coordinator and private air-conditioned vehicle receive you at the arrival terminal with customized name paging.\n2. **Direct Admission or Hotel Check-in:** Immediate transfer to your pre-booked hospital suite or recovery lodging.\n3. **Dedicated Language Liaison:** Fluent Arabic and English speaking coordinators accompany you to all doctor consultations, diagnostic tests, and financial discussions.\n4. **Local Connectivity & Currency:** Indian SIM card setup assistance and support with currency exchange at institutional rates.\n5. **Post-Discharge Follow-Up:** Organizing teleconsultation schedules with your surgeon and full digital archiving of your treatment records.\n\n## 5. Begin Planning Your Medical Journey Today\n\nPreparation is the key to peace of mind. Contact TreatInKerala today to obtain your official hospital estimate and Medical Visa Invitation Letter.",
+  "contentAr": "قد يبدو السفر إلى بلد آخر لإجراء عملية جراحية دقيقة أو تلقي علاج تخصصي أمراً معقداً ومثيراً للقلق. إلا أن ولاية كيرلا الهندية استطاعت تطوير واحدة من أكثر المنظومات الطبية واللوجستية ترحيباً وسلاسة في العالم للمرضى الدوليين.\n\nفي كل عام، يتوافد عشرات الآلاف من المرضى من دول الخليج العربي (سلطنة عمان، الإمارات، السعودية، الكويت، قطر، البحرين) وجزر المالديف والمملكة المتحدة وأوروبا وشرق إفريقيا لتلقي الرعاية الطبية في مستشفيات كيرلا المعتمدة.\n\nمع حلول عام 2027، واصلت الحكومة الهندية وإدارات المستشفيات في كيرلا تحديث وتسهيل إجراءات السفر والتأشيرة. يقدم هذا الدليل خارطة طريق واضحة خطوة بخطوة لكل ما يتعلق بالتأشيرة، والرحلات الجوية، وسكن المرافقين، والترجمة، والرعاية على الأرض.\n\n## 1. خطوات استخراج التأشيرة الطبية الهندية الإلكترونية (e-Medical Visa)\n\nللعلاجات المجدولة، تُعد التأشيرة الطبية الإلكترونية الطريق الأسرع والأسهل لدخول الهند:\n\n1. **نوع التأشيرة:** اختر **التأشيرة الطبية الإلكترونية (e-Medical Visa)** للمريض، وتأشيرة **مرافق طبي (e-Medical Attendant Visa - MED X)** للمرافقين (يُسمح باصطحاب مرافقَين اثنين لكل مريض).\n2. **الشرط الأساسي — خطاب الدعوة الطبي:** يلزم توفير خطاب دعوة رسمي صادر من المستشفى المعتمد في كيرلا ومطبوع على أوراقه الرسمية، يوضح بيانات جواز سفر المريض والتشخيص المبدئي وخطة العلاج المقررة. يتولى فريق \"علاج في كيرلا\" تنسيق استخراج هذا الخطاب من المستشفى الشريك بعد استلام تقاريرك.\n3. **بوابة التقديم الرسمية:** يتم التقديم حصرياً عبر البوابة الرسمية للحكومة الهندية (`indianvisaonline.gov.in`). تجنب المواقع الوسيطة غير الرسمية التي تفرض رسوماً باهظة.\n4. **المدة والصلاحية:** تصدر الموافقة عادة خلال 48 إلى 72 ساعة عبر البريد الإلكتروني. تكون التأشيرة صالحة لمدة 60 يوماً من تاريخ الوصول وتمنح حق الدخول لثلاث مرات.\n\n## 2. الرحلات الجوية المباشرة إلى مطارات كيرلا\n\nترتبط كيرلا بشبكة طيران دولية كثيفة عبر ثلاثة مطارات رئيسية:\n- **مطار كوتشين الدولي (COK):** المطار الأكبر في وسط كيرلا. رحلات مباشرة يومية من دبي، وأبوظبي، ومسقط، والدوحة، والرياض، وجدة، والكويت. كما يوفر رحلات ترانزيت مريحة جداً للمسافرين من بريطانيا وأوروبا عبر مطارات الخليج.\n- **مطار كوزيكود / كالكوت الدولي (CCJ):** بوابة الرعاية الطبية لشمال كيرلا ومستشفيات النخبة (مستشفى ميترا، ومستشفى أستر ميمز، وكوتاكال آريا فايديا شالا). رحلات مباشرة منتظمة من كافة أنحاء السعودية وسلطنة عمان والإمارات وقطر.\n- **مطار تريفاندروم الدولي (TRV):** مثالي للراغبين في منتجعات الأيورفيدا الساحلية في كوفالام ومستشفيات جنوب كيرلا.\n\n| جهة القدوم | خطوط الطيران والمسارات | مدة الرحلة التقريبية |\n|---|---|---|\n| **سلطنة عمان (مسقط / صلالة)** | الطيران العماني، طيران السلام، إنديا إكسبريس (إلى كوزيكود وكوتشين) | 3 ساعات و30 دقيقة (مباشر) |\n| **الإمارات (دبي / أبوظبي / الشارقة)** | طيران الإمارات، فلاي دبي، الاتحاد، العربية للطيران، إنديجو | 3 ساعات و45 دقيقة (مباشر) |\n| **السعودية (الرياض / جدة / الدمام)** | الخطوط السعودية، طيران ناس، إنديا إكسبريس | 4 ساعات و30 دقيقة – 5 ساعات و15 دقيقة |\n| **بريطانيا وأوروبا (لندن / فرانكفورت / باريس)** | طيران الإمارات، الخطوط القطرية، طيران الاتحاد | 10 – 12 ساعة (ترانزيت قصير بالخليج) |\n| **جزر المالديف (ماليه)** | الخطوط المالديفية، إنديجو (إلى كوتشين وتريفاندروم) | ساعة و15 دقيقة (مباشر) |\n\n## 3. راحة المرافقين والإقامة الفندقية\n\nيلعب الدعم الأسري دوراً محورياً في سرعة شفاء المريض. لذلك تم تجهيز منظومة المستشفيات في كيرلا لتوفير أقصى درجات الراحة للمرافقين:\n- **أجنحة المستشفيات الخاصة:** تحتوي الأجنحة التنفيذية على سرير مخصص للمرافق، وحمام خاص، وإنترنت فائق السرعة، وخدمة تقديم الوجبات.\n- **الشقق الفندقية المفروشة:** لفترة النقاهة بعد الخروج من المستشفى (7–14 يوماً)، توفر علاج في كيرلا شققاً مفروشة حديثة ومكيفة وقريبة جداً من المستشفى مزودة بمطبخ متكامل وأمن على مدار الساعة.\n- **الأطعمة الحلال والخيارات المتنوعة:** تقدم كافة المستشفيات الشريكة وجبات حلال معتمدة ومطابقة للاشتراطات الغذائية الطبية للمريض.\n\n## 4. خطوات التنسيق على الأرض مع \"علاج في كيرلا\"\n\nمنذ لحظة هبوط طائرتك وحتى مغادرتك بسلامة الله، يتولى فريقنا كافة التفاصيل:\n1. **الاستقبال بالمطار:** ينتظرك منسقنا مع سيارة خاصة مكيفة عند صالة الوصول حاملاً لوحة باسمك.\n2. **الدخول المباشر للمستشفى أو الشقة:** التوجه الفوري إلى الجناح المحجوز دون أي تأخير أو انتظار.\n3. **مترجم عربي مرافق:** يرافقك مترجم يتحدث العربية بطلاقة في كافة الاستشارات مع الأطباء وجولات الفحوصات لشرح أدق التفاصيل الطبية.\n4. **شريحة اتصال وصرافة العملات:** توفير شريحة اتصال محلية ومساعدتك في تحويل العملات بأسعار الصرف الرسمية.\n5. **المتابعة بعد العودة:** تزويدك بكافة التقارير باللغة الإنجليزية وترتيب استشارات المتابعة عن بُعد عبر الفيديو مع طبيبك المعالج.\n\n## 5. ابدأ التخطيط لرحلتك العلاجية الآن\n\nالتخطيط السليم هو مفتاح الراحة والاطمئنان. تواصل اليوم مع مكتب تنسيق علاج في كيرلا للحصول على خطاب دعوة التأشيرة الطبية وعرض السعر المعتمد خلال 24 ساعة.",
   "faqs": [
     {
       "q": "How far in advance should I apply for an Indian e-Medical Visa?",
@@ -4730,10 +4678,10 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
       "aAr": "نعم بالتأكيد. إذا قرر الطبيب المعالج حاجة المريض لفترة نقاهة أو علاج أطول، يتولى مكتب التنسيق الطبي لدينا تقديم طلب التمديد الرسمي لدى مكتب تسجيل الأجانب الإقليمي (FRRO) في كيرلا بسهولة."
     },
     {
-      "q": "Are airport transfers and Arabic coordinators included free of charge?",
-      "qAr": "هل خدمات الاستقبال من المطار والمترجم العربي مجانية بالكامل؟",
-      "a": "Yes. All international patients coordinating through TreatInKerala receive complimentary airport pickup, roundtrip hospital transfers, and dedicated Arabic/English translation throughout their medical journey with zero hidden costs.",
-      "aAr": "نعم. يحصل جميع المرضى القادمين عبر علاج في كيرلا على خدمة الاستقبال بسيارة خاصة من المطار، والتوصيل، ومترجم عربي مرافق طوال فترة العلاج بشكل مجاني تماماً وبدون أي رسوم خفية."
+      "q": "Are airport transfers and Arabic coordinators included in TreatInKerala packages?",
+      "qAr": "هل تشمل باقات علاج في كيرلا خدمات الاستقبال من المطار والمترجم العربي؟",
+      "a": "Yes, airport transfers, local coordination, and Arabic/English interpretation can be bundled into your agreed TreatInKerala concierge package, quoted clearly upfront before you travel, with no hidden fees on hospital bills.",
+      "aAr": "نعم، يمكن تضمين الاستقبال من المطار، والتنسيق المحلي، والمترجم العربي في باقة الكونسيرج المتفق عليها مسبقاً قبل السفر بتسعير واضح وبدون أي عمولات مخفية على فواتير المستشفى."
     }
   ]
 },
@@ -4811,20 +4759,20 @@ export const TREATMENT_PACKAGES: TreatmentPackage[] = [
       'Pre-surgery Blood Tests & Diagnostics',
       'All Surgeon & Anesthetist Fees',
       '21 Nights Serviced Recovery Apartment for Patient & Companion',
-      'Complimentary Airport Pick-up & Local Travels',
+      'Airport Pick-up & Local Transfers (Package)',
       'Dedicated Arabic / English Medical Translator',
-      'Free e-Medical Visa Invitation Letter support',
-      'Local Indian SIM Card on Arrival'
+      'e-Medical Visa Invitation Letter Coordination',
+      'Local Indian SIM Card Assistance on Arrival'
     ],
     includesAr: [
       'الدخول لمستشفى معتمد من NABH/JCI (غرفة قياسية)',
       'فحوصات الدم والتحاليل الطبية والتشخيص قبل الجراحة',
       'كافة أتعاب الجراح وطاقم التخدير المساعد',
       'إقامة ٢١ ليلة في شقة نقاهة مخصصة للمريض ومرافقه',
-      'استقبال مجاني من المطار وتنقلات محلية شاملة',
+      'استقبال من المطار وتنقلات محلية (ضمن الباقة)',
       'مترجم طبي مرافق يتحدث العربية بطلاقة',
-      'خطاب دعوة التأشيرة الطبية الإلكترونية مجاناً',
-      'شريحة اتصال محلية عند الوصول'
+      'تنسيق خطاب دعوة التأشيرة الطبية الإلكترونية',
+      'المساعدة في شريحة اتصال محلية عند الوصول'
     ]
   },
   {
@@ -4845,7 +4793,7 @@ export const TREATMENT_PACKAGES: TreatmentPackage[] = [
       '3D CBCT Scan & Clinical Diagnostics',
       'All Implantologist Specialist Fees',
       '7 Nights in a Comfortable 3-Star Hotel (Calicut City)',
-      'Complimentary Airport Pick-up & Dropoff',
+      'Airport Pick-up & Dropoff (Package)',
       'Dedicated Arabic / English speaking Coordinator',
       'Local SIM Card & Medical Consultation support'
     ],
@@ -4854,7 +4802,7 @@ export const TREATMENT_PACKAGES: TreatmentPackage[] = [
       'الأشعة المقطعية ثلاثية الأبعاد والتشخيص السريري المتقدم',
       'كافة أتعاب طبيب زراعة الأسنان الاستشاري',
       'إقامة ٧ ليالٍ في فندق ٣ نجوم مريح وسط كالكوت',
-      'استقبال مجاني من المطار وإرجاع للمطار',
+      'استقبال من المطار وإرجاع للمطار (ضمن الباقة)',
       'منسق طبي مرافق يتحدث العربية بطلاقة',
       'شريحة اتصال هندية وتسهيل استشارات المتابعة'
     ]

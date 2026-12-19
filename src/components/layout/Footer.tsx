@@ -35,10 +35,12 @@ export default function Footer() {
     {
       title: isRtl ? 'استكشف' : 'Explore',
       links: [
+        { href: '/get-estimate', label: isRtl ? 'تقدير التكلفة' : 'Cost Estimate' },
+        { href: '/kerala-experience', label: isRtl ? 'جولات كيرلا' : 'Kerala Tours' },
         { href: '/hospitals', label: tNav('hospitals') },
         { href: '/services', label: tNav('services') },
         { href: '/why-kerala', label: tNav('whyKerala') },
-        { href: '/patient-stories', label: isRtl ? 'النتائج السريرية' : 'Clinical Outcomes' },
+        { href: '/patient-stories', label: isRtl ? 'المستشفيات الشريكة' : 'Partner Hospitals' },
         { href: '/blog', label: tNav('blog') },
         { href: '/faq', label: tNav('faq') },
         { href: '/about', label: tNav('about') },

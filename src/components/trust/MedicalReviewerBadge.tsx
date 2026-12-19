@@ -31,8 +31,13 @@ export default function MedicalReviewerBadge({ locale }: Props) {
               </div>
 
               <div className="text-sm font-bold text-[#1B4332]">
-                {isRtl ? 'معلومات إرشادية من فريق التنسيق الطبي' : 'Guidance prepared by our medical coordination team'}
+                {isRtl ? 'إعداد وتنسيق: محسنة تي بي — كبيرة المنسقين الطبيين' : 'Coordinated by Muhsina TP, Chief Medical Coordinator'}
               </div>
+              <p className="text-[11px] text-[#4A5C52]">
+                {isRtl
+                  ? 'معلومات إرشادية وتنسيقية (ليست تشخيصاً طبياً أو بديلاً عن طبيب المستشفى).'
+                  : 'Coordination and planning guide sourced from partner hospitals (not a clinical diagnosis).'}
+              </p>
             </div>
           </div>
 

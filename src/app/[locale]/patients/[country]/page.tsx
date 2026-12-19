@@ -144,10 +144,10 @@ export default async function CountryPatientPage({ params }: Props) {
 
                 <div className="bg-[#FAF7F2] border border-[#1B4332]/8 rounded-2xl p-4 text-start col-span-2 sm:col-span-1">
                   <span className="text-2xl sm:text-3xl font-bold text-[#D4A96A] font-display block">
-                    100%
+                    {isRtl ? 'مباشر' : 'Direct'}
                   </span>
                   <span className="text-xs text-text-muted font-sans font-light block mt-0.5">
-                    {isRtl ? 'تنسيق مجاني ودفع مباشر' : 'Free Coordination'}
+                    {isRtl ? 'فوترة مباشرة للمستشفى' : 'Direct Hospital Billing'}
                   </span>
                 </div>
               </div>
@@ -168,7 +168,7 @@ export default async function CountryPatientPage({ params }: Props) {
                   href="/get-estimate"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1B4332] hover:bg-[#2D6A4F] text-white font-bold px-8 py-4 rounded-lg text-sm  transition-all font-sans"
                 >
-                  <span>{isRtl ? 'طلب خطة علاجية وعرض سعر' : 'Get Free Treatment Plan'}</span>
+                  <span>{isRtl ? 'طلب خطة علاجية وعرض سعر' : 'Request Treatment Plan'}</span>
                   <ArrowRight className={`h-4 w-4 ${isRtl ? 'rotate-180' : ''}`} />
                 </Link>
               </div>

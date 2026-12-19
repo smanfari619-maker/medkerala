@@ -42,11 +42,11 @@ export default function ClinicalQualityMetrics({ locale, isAyurveda = false }: P
     },
     {
       icon: FileCheck,
-      stat: '0% Surcharge',
+      stat: 'Direct Bill',
       labelEn: 'Direct Hospital Billing',
-      labelAr: 'دفع مباشر للمستشفى بدون زيادة',
-      subEn: 'You pay the hospital cashier directly against an official itemised invoice, with no coordinator markup.',
-      subAr: 'تدفع مباشرة في حساب المستشفى مقابل فاتورة رسمية مفصلة، بدون أي عمولة من المنسق.',
+      labelAr: 'فوترة مباشرة للمستشفى',
+      subEn: 'You pay the hospital cashier directly against an official itemised invoice. Optional coordination fees are quoted separately upfront.',
+      subAr: 'تدفع مباشرة في حساب المستشفى مقابل فاتورة رسمية مفصلة، وتُحدَّد رسوم التنسيق الاختيارية بشكل منفصل ومسبق.',
       color: 'text-primary-green',
       bg: 'bg-emerald-50'
     }
@@ -85,11 +85,11 @@ export default function ClinicalQualityMetrics({ locale, isAyurveda = false }: P
     },
     {
       icon: FileCheck,
-      stat: '0% Surcharge',
+      stat: 'Direct Bill',
       labelEn: 'Direct Centre Billing',
       labelAr: 'دفع مباشر للمركز',
-      subEn: 'No agency markup on treatment packages. Your invoice is issued directly by the centre.',
-      subAr: 'بدون أي زيادة من الوكيل على باقات العلاج؛ يصدر المركز الفاتورة مباشرة.',
+      subEn: 'No hidden markup on treatment packages. Your treatment invoice is issued directly by the centre; concierge fees are quoted separately upfront.',
+      subAr: 'بدون أي زيادة مخفية على باقات العلاج؛ يصدر المركز الفاتورة مباشرة وتُحدَّد رسوم الكونسيرج مسبقاً.',
       color: 'text-primary-green',
       bg: 'bg-emerald-50'
     }

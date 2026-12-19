@@ -277,14 +277,14 @@ export const REGIONAL_HUBS: Record<string, RegionalHubData> = {
         '20-minute airport transfers from Calicut Airport (CCJ)',
         'Direct partnerships with Meitra, Aster MIMS, and Baby Memorial Hospital',
         'Special institutional hospital tariffs (15–20% lower than walk-in international rates)',
-        'Free local SIM cards, currency exchange assistance, and companion trips',
+        'Assistance with local SIM cards, currency exchange, and companion trips',
       ],
       featuresAr: [
         'طاقم إدارة ومنسقون ومترجمون عرب استشاريون متواجدون محلياً على مدار الساعة',
         'نقل مريح خلال 20 دقيقة فقط من مطار كوزيكود الدولي (CCJ)',
         'شراكات مباشرة وممتازة مع مستشفى ميترا، أستر ميمز، وبيبي ميموريال',
         'أسعار مؤسسية خاصة ومخفضة (أقل بنسبة 15-20% من أسعار المستشفى المباشرة)',
-        'شرائح اتصال محلية مجانية، تسهيلات صرف العملات، وجولات ترفيهية للمرافقين',
+        'المساعدة في شرائح الاتصال المحلية وصرف العملات وجولات المرافقين',
       ],
     },
     keyAdvantages: [
@@ -461,7 +461,7 @@ export const REGIONAL_HUBS: Record<string, RegionalHubData> = {
         descAr: 'تأسست عام 1902 وتحافظ على أنقى التركيبات الكلاسيكية المستخلصة من أمهات كتب الأيورفيدا مدعومة بأحدث مختبرات الأبحاث الدوائية.',
       },
       {
-        titleEn: 'Permanent Spine & Joint Relief',
+        titleEn: 'Long-Term Spine & Joint Relief',
         titleAr: 'علاج جذري لآلام الديسك والمفاصل بدون جراحة',
         descEn: 'Over 85% of patients with lumbar disc bulges, sciatica, and cervical spondylosis achieve long-term recovery through Kativasthi and herbal oil therapies without surgery.',
         descAr: 'يحقق أكثر من 85% من مرضى الانزلاق الغضروفي (الديسك) وعرق النسا والخشونة شفاءً تاماً دون الحاجة لعمليات تثبيت الفقرات الخطرة.',

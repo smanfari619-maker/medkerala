@@ -14,9 +14,9 @@ export default function HowItWorksStepper() {
       titleEn: 'Send Your Medical Reports',
       titleAr: 'أرسل تقاريرك الطبية',
       descEn:
-        'Share your scans or medical summary on WhatsApp for a free specialist review.',
+        'Share your details via our enquiry form or send scans on WhatsApp so we can coordinate with partner hospital specialists.',
       descAr:
-        'شارك صور الأشعة أو ملخصك الطبي عبر واتساب لمراجعة مجانية من طبيب مختص.',
+        'شارك تفاصيلك عبر النموذج أو أرسل صور الأشعة عبر واتساب لننسق مع أطباء المستشفيات الشريكة.',
     },
     {
       step: '02',
@@ -49,7 +49,7 @@ export default function HowItWorksStepper() {
           </h2>
           <ContactCta
             locale={locale}
-            topic="How It Works: Free Doctor Review"
+            topic="How It Works: Request Hospital Plan"
             waMessage={isRtl
               ? 'مرحباً، أود استشارة منسق طبي ومشاركة تقاريري.'
               : 'Hello, I have my medical reports and would like a doctor review.'}

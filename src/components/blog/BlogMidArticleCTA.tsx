@@ -32,14 +32,14 @@ export default function BlogMidArticleCTA({ locale, postTitle, category }: BlogM
       <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2.5 max-w-xl">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#D4A96A]/20 border border-[#1B4332]/8 text-[#FAF7F2] text-xs font-bold tracking-wide">
-            <span>{isRtl ? 'استشارة وتقييم تقارير مجاناً' : 'Free 24-Hour Scan & Report Review'}</span>
+            <span>{isRtl ? 'تنسيق خطة علاجية وتقدير تكلفة' : 'Hospital Plan & Estimate Request'}</span>
           </div>
 
           <h3 className="type-h3 text-white">
             {isRtl ? (
               <>
                 هل لديك تقارير طبية أو أشعة رنين؟ <br />
-                <span className="text-[#BAD7B0]">احصل على رأي كبار الجراحين وتكلفة العملية مجاناً.</span>
+                <span className="text-[#BAD7B0]">اطلب رأي أطباء المستشفيات الشريكة وتقدير التكلفة.</span>
               </>
             ) : (
               <>
@@ -58,7 +58,7 @@ export default function BlogMidArticleCTA({ locale, postTitle, category }: BlogM
           <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-slate-300">
             <span className="flex items-center gap-1">
               <CheckCircle2 className="h-3 w-3 text-[#25D366]" />
-              <span>{isRtl ? 'خدمة مجانية 100%' : '100% Free Service'}</span>
+              <span>{isRtl ? 'فوترة مباشرة للمستشفى' : 'Direct Hospital Billing'}</span>
             </span>
             <span className="flex items-center gap-1">
               <ShieldCheck className="h-3 w-3 text-[#25D366]" />
@@ -66,7 +66,7 @@ export default function BlogMidArticleCTA({ locale, postTitle, category }: BlogM
             </span>
             <span className="flex items-center gap-1">
               <HeartHandshake className="h-3 w-3 text-[#25D366]" />
-              <span>{isRtl ? 'مترجم عربي مرافق' : 'Arabic Coordinator Included'}</span>
+              <span>{isRtl ? 'دعم الترجمة العربية متاح' : 'Arabic Coordinator Available'}</span>
             </span>
           </div>
         </div>

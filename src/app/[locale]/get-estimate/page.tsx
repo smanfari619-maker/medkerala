@@ -15,11 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale,
     path: '/get-estimate',
     title: isAr
-      ? 'احصل على تقدير تكلفة طبي مجاني | علاج في كيرلا'
-      : 'Get a Free Medical Treatment Estimate | TreatInKerala',
+      ? 'اطلب تقدير تكلفة العلاج | علاج في كيرلا'
+      : 'Request a Medical Treatment Estimate | TreatInKerala',
     description: isAr
-      ? 'اطلب تقدير تكلفة مخصص للعلاج الطبي والسفر من أفضل مستشفيات كيرلا المعتمدة. خدمة مجانية بالكامل وبدون أي التزامات.'
-      : 'Request a personalized medical treatment and travel cost estimate from top JCI and NABH accredited hospitals in Kerala. 100% free with zero obligation.',
+      ? 'اطلب تقدير تكلفة مخصص للعلاج الطبي والسفر من أفضل مستشفيات كيرلا المعتمدة، مع فوترة مباشرة للمستشفى ورسوم تنسيق واضحة مسبقاً.'
+      : 'Request a personalized medical treatment and travel cost estimate from JCI and NABH accredited hospitals in Kerala. Direct hospital billing with upfront concierge pricing.',
   });
 }
 

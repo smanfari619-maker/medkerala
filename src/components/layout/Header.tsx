@@ -24,6 +24,30 @@ export default function Header() {
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearHoverTimer = () => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  };
+
+  const handleNavMouseEnter = (key: string) => {
+    clearHoverTimer();
+    setOpenNav(key);
+  };
+
+  const handleNavMouseLeave = () => {
+    clearHoverTimer();
+    hoverTimerRef.current = setTimeout(() => {
+      setOpenNav(null);
+    }, 140);
+  };
+
+  useEffect(() => {
+    return () => clearHoverTimer();
+  }, []);
 
   const isHome = pathname === '/';
   const onVideo = isHome && !scrolled;
@@ -100,7 +124,9 @@ export default function Header() {
       labelEn: 'Plan',
       labelAr: 'التخطيط',
       links: [
+        { href: '/get-estimate', label: isRtl ? 'تقدير التكلفة' : 'Cost Estimate' },
         { href: '/packages', label: t('packages') },
+        { href: '/kerala-experience', label: isRtl ? 'جولات كيرلا' : 'Kerala Tours' },
         { href: '/why-kerala', label: t('whyKerala') },
         { href: '/patient-stories', label: t('stories') },
       ],
@@ -192,10 +218,18 @@ export default function Header() {
                 const isOpen = openNav === group.key;
                 const groupActive = group.links.some((l) => activeLink(l.href));
                 return (
-                  <div key={group.key} className="relative">
+                  <div
+                    key={group.key}
+                    className="relative"
+                    onMouseEnter={() => handleNavMouseEnter(group.key)}
+                    onMouseLeave={handleNavMouseLeave}
+                  >
                     <button
                       type="button"
-                      onClick={() => setOpenNav(isOpen ? null : group.key)}
+                      onClick={() => {
+                        clearHoverTimer();
+                        setOpenNav(isOpen ? null : group.key);
+                      }}
                       aria-expanded={isOpen}
                       aria-haspopup="true"
                       className={`${labelClass} gap-1.5 ${
@@ -207,30 +241,48 @@ export default function Header() {
                       <span>{isRtl ? group.labelAr : group.labelEn}</span>
                       <ChevronDown
                         aria-hidden="true"
-                        className={`h-3 w-3 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                        className={`h-3 w-3 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? 'rotate-180' : ''}`}
                       />
                     </button>
 
-                    {isOpen && (
-                      <div className="absolute start-0 top-full z-50 mt-3 w-60 border border-dotted border-[#1B4332]/25 bg-[#FAF7F2] p-2 text-[#1B4332]">
-                        {group.links.map((link) => {
+                    <div
+                      aria-hidden={!isOpen}
+                      className={`absolute start-0 top-full z-50 pt-3 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top ${
+                        isOpen
+                          ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
+                          : 'pointer-events-none -translate-y-1.5 scale-[0.98] opacity-0'
+                      }`}
+                    >
+                      <div className="w-60 border border-[#1B4332]/15 bg-[#FAF7F2]/95 p-2 text-[#1B4332] shadow-[0_18px_40px_-12px_rgba(27,67,50,0.18)] backdrop-blur-md">
+                        {group.links.map((link, idx) => {
                           const active = activeLink(link.href);
                           return (
                             <Link
                               key={link.href}
                               href={link.href}
-                              onClick={() => setOpenNav(null)}
+                              tabIndex={isOpen ? 0 : -1}
+                              onClick={() => {
+                                clearHoverTimer();
+                                setOpenNav(null);
+                              }}
                               aria-current={active ? 'page' : undefined}
-                              className={`block px-2 py-2 text-sm transition-colors ${
-                                active ? activeRowClass : idleRowClass
-                              }`}
+                              style={{ transitionDelay: isOpen ? `${idx * 25}ms` : '0ms' }}
+                              className={`group/item flex items-center justify-between px-2.5 py-2 text-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#1B4332]/[0.05] ${
+                                isOpen ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'
+                              } ${active ? activeRowClass : idleRowClass}`}
                             >
-                              {link.label}
+                              <span className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/item:translate-x-1 rtl:group-hover/item:-translate-x-1">
+                                {link.label}
+                              </span>
+                              <ArrowRight
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5 shrink-0 opacity-0 -translate-x-1 text-[#8C6D37] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/item:translate-x-0 group-hover/item:opacity-100 rtl:rotate-180 rtl:translate-x-1"
+                              />
                             </Link>
                           );
                         })}
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

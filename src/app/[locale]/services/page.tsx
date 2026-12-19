@@ -69,22 +69,22 @@ export default async function ServicesPage({ params }: Props) {
 
   const policy = [
     {
-      titleEn: 'Zero fees for patients',
-      titleAr: 'لا رسوم على المريض',
-      descEn: 'Coordination, translation and airport pickup are free.',
-      descAr: 'التنسيق والترجمة والاستقبال من المطار مجانية.',
+      titleEn: 'Upfront package fees',
+      titleAr: 'رسوم باقات واضحة مسبقاً',
+      descEn: 'Coordination, interpreter and transfer packages are quoted in writing before you travel.',
+      descAr: 'تُحدَّد باقات التنسيق والترجمة والتوصيل كتابياً قبل السفر.',
     },
     {
       titleEn: 'Direct hospital billing',
       titleAr: 'فوترة مباشرة من المستشفى',
-      descEn: 'You pay the hospital tariff directly, with no markup from us.',
-      descAr: 'تدفع تسعيرة المستشفى مباشرة دون أي زيادة من طرفنا.',
+      descEn: 'You pay the hospital tariff directly against its official invoice, with no hidden markup.',
+      descAr: 'تدفع تسعيرة المستشفى مباشرة مقابل الفاتورة الرسمية دون أي زيادة مخفية.',
     },
     {
-      titleEn: 'Funded by hospitals',
-      titleAr: 'تمويل من المستشفيات',
-      descEn: 'Partner hospitals fund our desk from their international budgets.',
-      descAr: 'تمول المستشفيات الشريكة مكتبنا من ميزانياتها الدولية.',
+      titleEn: 'Clear scope of work',
+      titleAr: 'نطاق خدمة محدد',
+      descEn: 'Every inclusion and third-party cost is listed clearly so there are no surprises on arrival.',
+      descAr: 'نوضح كل خدمة مشمولة وأي تكاليف طرف ثالث مسبقاً لتفادي أي مفاجآت عند الوصول.',
     },
   ];
 

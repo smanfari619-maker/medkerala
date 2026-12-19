@@ -41,8 +41,8 @@ export default async function AboutPage({ params }: Props) {
     {
       titleEn: 'Direct hospital billing',
       titleAr: 'فوترة مباشرة من المستشفى',
-      descEn: 'You pay the hospital against its own itemised invoice. Our coordination is free.',
-      descAr: 'تدفع للمستشفى مقابل فاتورته المفصلة. تنسيقنا مجاني.',
+      descEn: 'You pay the hospital against its own itemised invoice. Optional coordination packages are quoted upfront before travel.',
+      descAr: 'تدفع للمستشفى مقابل فاتورته المفصلة. وتُحدَّد رسوم باقات التنسيق الاختيارية بوضوح قبل السفر.',
     },
   ];
 
@@ -84,11 +84,30 @@ export default async function AboutPage({ params }: Props) {
             </span>
             <p className="copy">
               {isRtl
-                ? 'أسس سلمان أبو الشركة ليتمكن كل مريض من الحصول على أفضل رعاية دون إنفاق مدخرات حياته. السفر للعلاج مرهق للمرضى وعائلاتهم، لذلك أنشأنا تنسيقاً مجانياً يتولى التأشيرات والإقامة والترجمة والمرافقة.'
-                : 'Salman Abu founded the company so that everyone can reach good medical care without draining their savings. Travel for treatment is stressful for patients and families, so we built a free coordination model that handles visas, stays, interpreters and support.'}
+                ? 'أسس سلمان أبو الشركة ليتمكن كل مريض من الحصول على أفضل رعاية دون إنفاق مدخرات حياته. السفر للعلاج مرهق للمرضى وعائلاتهم، لذلك بنينا نموذج تنسيق شفاف يجمع بين الفوترة المباشرة للمستشفى وباقات كونسيرج واضحة مسبقاً للتأشيرات والإقامة والترجمة والمرافقة.'
+                : 'Salman Abu founded the company so that everyone can reach good medical care without draining their savings. Travel for treatment is stressful for patients and families, so we built a transparent coordination model pairing direct hospital billing with upfront concierge packages for visas, stays, interpreters and support.'}
             </p>
             <p className="text-sm font-semibold text-[#8C6D37]">
               {isRtl ? 'ملتزمون بخدمتك.' : 'Committed to your care.'}
+            </p>
+          </div>
+        </div>
+
+        {/* Leadership / Coordination */}
+        <div className="mt-12 grid gap-10 border-t border-dotted border-[#1B4332]/25 pt-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
+          <div className="space-y-2">
+            <h2 className="type-title">Muhsina TP</h2>
+            <p className="eyebrow">{isRtl ? 'كبيرة المنسقين الطبيين' : 'Chief Medical Coordinator'}</p>
+          </div>
+
+          <div className="max-w-2xl space-y-4">
+            <span className="eyebrow">
+              {isRtl ? 'قيادة التنسيق والمحتوى' : 'Patient coordination lead'}
+            </span>
+            <p className="copy">
+              {isRtl
+                ? 'تقود محسنة تي بي عمليات تنسيق المرضى الدوليين والتواصل مع المستشفيات الشريكة وإعداد الأدلة التوضيحية على الموقع. يعمل فريق التنسيق كحلقة وصل لوجستية وتنظيمية، ولا يقدم تشخيصاً أو علاجاً طبياً بدلاً من الأطباء المرخصين في المستشفيات.'
+                : 'Muhsina TP leads international patient coordination, partner hospital communication, and editorial planning guides across TreatInKerala. Our coordination desk acts as a logistics and facilitation partner — clinical diagnosis and treatment advice are provided exclusively by licensed physicians at partner hospitals.'}
             </p>
           </div>
         </div>
@@ -121,8 +140,8 @@ export default async function AboutPage({ params }: Props) {
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-[#4A5C52]">
             {isRtl
-              ? 'نراجع تقاريرك مجاناً ونرسل خطة علاج من المستشفى خلال ٢٤ ساعة.'
-              : 'We review your reports for free and send a hospital treatment plan within 24 hours.'}
+              ? 'ننسق عرض تقاريرك على المستشفيات الشريكة ونرسل خطة علاجية واضحة.'
+              : 'We share your reports with partner hospitals and send a written treatment plan.'}
           </p>
           <ContactCta
             locale={locale}

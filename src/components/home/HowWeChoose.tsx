@@ -75,9 +75,9 @@ export default function HowWeChoose() {
       titleEn: 'Arabic Translators & International Desks',
       titleAr: 'مترجمون عرب وخدمات المرضى الدوليين',
       descEn:
-        'We select hospitals with dedicated international patient desks, complimentary Arabic interpreters, Halal dining options, and visa invitation letter desks.',
+        'We select hospitals with dedicated international patient desks, Arabic interpreter support, Halal dining options, and visa invitation letter desks.',
       descAr:
-        'نختار مستشفيات مجهزة بمكاتب متخصصة للمرضى الدوليين، مترجمين عرب دائمين، خيارات طعام حلال، ومكتب إصدار خطابات التأشيرة العلاجية.',
+        'نختار مستشفيات مجهزة بمكاتب متخصصة للمرضى الدوليين، دعم الترجمة العربية، خيارات طعام حلال، ومكتب إصدار خطابات التأشيرة العلاجية.',
     },
   ];
 
@@ -163,7 +163,7 @@ export default function HowWeChoose() {
               <ul className="space-y-2.5 text-xs text-white/90 font-light">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-[#D4A96A] shrink-0 mt-0.5" />
-                  <span>{isRtl ? 'خدمات التنسيق مجانية ١٠٠٪ للمريض' : '100% complimentary patient coordination'}</span>
+                  <span>{isRtl ? 'رسوم التنسيق محددة مسبقاً وبوضوح قبل السفر' : 'Upfront, agreed coordination fees before travel'}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-[#D4A96A] shrink-0 mt-0.5" />
