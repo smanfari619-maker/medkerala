@@ -317,6 +317,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? (locale === 'ar' ? override.ar : override.en)
     : withBrand.length <= 60 ? withBrand : seoTitle(title);
   const isoDate = toIsoDate(post.date);
+  const isoModified = toIsoDate(post.updatedDate ?? post.date);
 
   return buildPageMetadata({
     locale,
@@ -326,7 +327,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     exactTitle: true,
     type: 'article',
     publishedTime: isoDate,
-    modifiedTime: isoDate,
+    modifiedTime: isoModified,
     section: locale === 'ar' ? post.categoryAr : post.category,
     authors: ['Muhsina TP'],
     images: post.image
@@ -375,42 +376,56 @@ export default async function BlogPostPage({ params }: Props) {
   // Each entry: { href, labelEn, labelAr, descEn, descAr }
   const INTERNAL_LINK_MAP: Record<string, { href: string; labelEn: string; labelAr: string; descEn: string; descAr: string }[]> = {
     'oman-to-kerala-medical-tourism-guide': [
-      { href: '/treatments/orthopaedics', labelEn: 'Robotic Joint Replacement', labelAr: 'استبدال المفاصل بالروبوت', descEn: 'Stryker Mako & Cuvis robotic systems. Walk within 24 hours.', descAr: 'أنظمة روبوت ستريكر ماكو وكيوفيس. المشي خلال 24 ساعة.' },
-      { href: '/treatments/cardiac', labelEn: 'Cardiac Bypass Surgery (CABG)', labelAr: 'جراحة القلب المفتوح', descEn: 'JCI-accredited coronary bypass. $6,000–$10,000 all-inclusive.', descAr: 'قلب مفتوح معتمد JCI. يشمل الإقامة والغرسات الأمريكية.' },
-      { href: '/treatments/ayurveda', labelEn: 'Ayurvedic Post-Op Rehabilitation', labelAr: 'التعافي التأهيلي بالأيورفيدا', descEn: 'Medically supervised Kizhi & Pizhichil therapies post-surgery.', descAr: 'جلسات الكيشي والبيشيشيل الطبية للتعافي بعد الجراحة.' },
-      { href: '/hospitals', labelEn: 'Partner JCI Hospitals in Calicut', labelAr: 'مستشفياتنا المعتمدة في كالكوت', descEn: 'Aster MIMS, Meitra & Baby Memorial — fully Arabic-capable.', descAr: 'أستر ميمز، ميترا، بيبي ميموريال — طواقم طبية عربية.' },
-      { href: '/patients/oman', labelEn: 'Oman Patient Hub', labelAr: 'مركز المرضى العمانيين', descEn: 'Tailored info: visa, flights, costs and cultural support for Omani patients.', descAr: 'دليل التأشيرة، الرحلات، التكاليف والدعم الثقافي للمرضى العمانيين.' },
+      { href: '/treatments/orthopaedics', labelEn: 'Robotic Joint Replacement', labelAr: 'استبدال المفاصل بالروبوت', descEn: 'Stryker Mako & Cuvis robotic systems at accredited Kerala centres.', descAr: 'أنظمة روبوت ستريكر ماكو وكيوفيس في مراكز كيرلا المعتمدة.' },
+      { href: '/treatments/cardiac', labelEn: 'Cardiac Bypass Surgery (CABG)', labelAr: 'جراحة القلب المفتوح', descEn: 'Indicative Kerala hospital range $5,500–$10,500 (direct billing).', descAr: 'نطاق استرشادي بمستشفيات كيرلا $5,500–$10,500 (فوترة مباشرة).' },
+      { href: '/treatments/ayurveda', labelEn: 'Ayurvedic Post-Op Rehabilitation', labelAr: 'التعافي التأهيلي بالأيورفيدا', descEn: 'Physician-supervised Kizhi & Pizhichil therapies after clearance.', descAr: 'جلسات الكيشي والبيشيشيل بإشراف طبي بعد موافقة الطبيب.' },
+      { href: '/hospitals/calicut', labelEn: 'Partner Hospitals in Calicut', labelAr: 'المستشفيات الشريكة في كاليكوت', descEn: 'Aster MIMS, Meitra & Baby Memorial — Arabic liaison support.', descAr: 'أستر ميمز، ميترا، بيبي ميموريال — دعم تنسيق عربي.' },
+      { href: '/patients/oman', labelEn: 'Oman Patient Hub', labelAr: 'مركز المرضى العمانيين', descEn: 'Tailored info: visa, flights, indicative costs and travel support.', descAr: 'دليل التأشيرة، الرحلات، التكاليف الاسترشادية والدعم اللوجستي.' },
+      { href: '/kerala-experience', labelEn: 'Gentle Kerala Recovery Tours', labelAr: 'جولات كيرلا المريحة للمرافقين', descEn: 'Private outings for companions and cleared recovery stays.', descAr: 'رحلات خاصة للمرافقين أو بعد موافقة الطبيب المعالج.' },
     ],
     'maldives-to-kerala-medical-treatment-guide': [
-      { href: '/treatments/cardiac', labelEn: 'Pediatric & Adult Cardiology', labelAr: 'قلب الأطفال والبالغين', descEn: 'ASD / VSD closures and coronary bypass. Dedicated Pediatric ICU.', descAr: 'إغلاق ثقوب القلب والقلب المفتوح. عناية مركزة متخصصة للأطفال.' },
-      { href: '/treatments/oncology', labelEn: 'Advanced Cancer Treatment', labelAr: 'علاج الأورام المتقدم', descEn: 'TrueBeam radiotherapy, digital PET-CT staging & robotic oncological surgery.', descAr: 'علاج إشعاعي تروبيم وفحص PET-CT الرقمي والجراحة الروبوتية للأورام.' },
-      { href: '/treatments/orthopaedics', labelEn: 'Orthopedic Surgery (Knee & Spine)', labelAr: 'جراحة العظام (الركبة والعمود الفقري)', descEn: 'Robotic knee replacement & endoscopic discectomy — walk within 24 hours.', descAr: 'استبدال الركبة بالروبوت وإزالة الانزلاق الغضروفي بالمنظار.' },
-      { href: '/hospitals', labelEn: 'Top Hospitals in Trivandrum & Kochi', labelAr: 'أفضل مستشفيات تريفاندروم وكوتشين', descEn: 'KIMSHEALTH, Ananthapuri, Aster Medcity — Aasandha-linked facilities.', descAr: 'كيمز هيلث، أنانثابوري، أستر ميدسيتي — مرتبطة ببرنامج اساندا.' },
-      { href: '/patients/maldives', labelEn: 'Maldives Patient Hub', labelAr: 'مركز المرضى المالديفيين', descEn: 'Complete guide: 90-day visa-free entry, Aasandha, flights from Malé.', descAr: 'دليل شامل: دخول بدون تأشيرة 90 يوماً، اساندا، رحلات من مالي.' },
+      { href: '/treatments/cardiac', labelEn: 'Pediatric & Adult Cardiology', labelAr: 'قلب الأطفال والبالغين', descEn: 'ASD / VSD closures and coronary bypass at accredited centres.', descAr: 'إغلاق ثقوب القلب والقلب المفتوح في مراكز معتمدة.' },
+      { href: '/treatments/oncology', labelEn: 'Advanced Cancer Treatment', labelAr: 'علاج الأورام المتقدم', descEn: 'TrueBeam radiotherapy, digital PET-CT staging & robotic oncology.', descAr: 'علاج إشعاعي تروبيم وفحص PET-CT الرقمي والجراحة الروبوتية للأورام.' },
+      { href: '/treatments/orthopaedics', labelEn: 'Orthopedic Surgery (Knee & Spine)', labelAr: 'جراحة العظام (الركبة والعمود الفقري)', descEn: 'Robotic knee replacement & endoscopic discectomy programmes.', descAr: 'استبدال الركبة بالروبوت وإزالة الانزلاق الغضروفي بالمنظار.' },
+      { href: '/hospitals/kochi', labelEn: 'Hospitals in Kochi & Central Kerala', labelAr: 'مستشفيات كوتشين ووسط كيرلا', descEn: 'Accredited tertiary hospitals with international desks.', descAr: 'مستشفيات تخصصية معتمدة مع مكاتب للمرضى الدوليين.' },
+      { href: '/patients/maldives', labelEn: 'Maldives Patient Hub', labelAr: 'مركز المرضى المالديفيين', descEn: 'Entry guidance, Aasandha documentation, and Malé flight routes.', descAr: 'دليل الدخول، وثائق اساندا، ورحلات مالي إلى كيرلا.' },
     ],
     'uae-dubai-to-kerala-medical-tourism-guide': [
-      { href: '/treatments/dental', labelEn: 'Premium Dental Implants & Smile Makeover', labelAr: 'زراعة الأسنان الفاخرة وابتسامة هوليوود', descEn: 'Swiss Straumann / Nobel Biocare implants. All-on-4 from AED 8,500.', descAr: 'غرسات Straumann و Nobel Biocare. الفك الكامل من 8,500 درهم.' },
-      { href: '/treatments/orthopaedics', labelEn: 'Robotic Knee & Hip Replacement', labelAr: 'استبدال الركبة والورك بالروبوت', descEn: 'Stryker Mako robotic precision. Save AED 48,000–62,000 vs. Dubai.', descAr: 'روبوت ستريكر ماكو. وفر 48,000 إلى 62,000 درهم مقارنة بدبي.' },
-      { href: '/treatments/ayurveda', labelEn: 'Ayurvedic Recovery Retreats', labelAr: 'منتجعات النقاهة الأيورفيدية', descEn: 'Phase 2 healing in Wayanad & Kumarakom luxury eco-estates.', descAr: 'مرحلة التعافي في منتجعات واياناد وكوماراكوم الطبيعية الفاخرة.' },
-      { href: '/hospitals', labelEn: 'JCI Hospitals in Kerala', labelAr: 'المستشفيات المعتمدة JCI في كيرلا', descEn: 'Browse accredited multi-specialty hospitals across Calicut, Kochi & Trivandrum.', descAr: 'تصفح المستشفيات المتخصصة المعتمدة في كوزيكود وكوتشين وتريفاندروم.' },
-      { href: '/patients/uae', labelEn: 'UAE Patient Hub', labelAr: 'مركز المرضى الإماراتيين', descEn: 'Emirati & UAE expat guide: visa, flights, services and cost estimates.', descAr: 'دليل المرضى الإماراتيين والمقيمين: التأشيرة والرحلات وتقديرات التكاليف.' },
+      { href: '/treatments/dental', labelEn: 'Dental Implants & Prosthetics', labelAr: 'زراعة الأسنان والتركيبات', descEn: 'Straumann / Nobel Biocare options quoted directly by partner clinics.', descAr: 'خيارات Straumann و Nobel Biocare بتسعير مباشر من العيادات الشريكة.' },
+      { href: '/treatments/orthopaedics', labelEn: 'Robotic Knee & Hip Replacement', labelAr: 'استبدال الركبة والورك بالروبوت', descEn: 'Indicative Kerala hospital range $4,200–$8,500 (direct billing).', descAr: 'نطاق استرشادي بمستشفيات كيرلا $4,200–$8,500 (فوترة مباشرة).' },
+      { href: '/kerala-experience/houseboat', labelEn: 'Alleppey Backwater Retreat', labelAr: 'رحلة المياه الخلفية في ألباي', descEn: 'Quiet private overnight houseboat stay for families & companions.', descAr: 'رحلة مبيت هادئة في قارب خاص للعائلات والمرافقين.' },
+      { href: '/hospitals', labelEn: 'JCI & NABH Hospitals in Kerala', labelAr: 'المستشفيات المعتمدة في كيرلا', descEn: 'Browse accredited multi-specialty hospitals across Calicut & Kochi.', descAr: 'تصفح المستشفيات المعتمدة في كوزيكود وكوتشين.' },
+      { href: '/patients/uae', labelEn: 'UAE Patient Hub', labelAr: 'مركز المرضى الإماراتيين', descEn: 'Emirati & UAE expat guide: visa, flights and travel planning.', descAr: 'دليل المرضى الإماراتيين والمقيمين: التأشيرة والرحلات والتخطيط.' },
     ],
     'saudi-arabia-to-kerala-medical-tourism-guide': [
-      { href: '/patients/saudi-arabia', labelEn: 'Saudi Patient Hub', labelAr: 'مركز المرضى السعوديين', descEn: 'Flights from Riyadh/Jeddah/Dammam, e-visa guide, and SAR cost comparisons.', descAr: 'رحلات الرياض وجدة والدمام، دليل التأشيرة، ومقارنة التكاليف بالريال.' },
-      { href: '/treatments/orthopaedics', labelEn: 'Robotic Joint Replacement', labelAr: 'استبدال المفاصل بالروبوت', descEn: 'Stryker Mako precision knee replacement. Save up to SAR 55,000.', descAr: 'استبدال الركبة بروبوت ماكو. توفير حتى 55,000 ريال سعودي.' },
-      { href: '/treatments/cardiac', labelEn: 'Coronary Bypass (CABG)', labelAr: 'جراحة القلب المفتوح', descEn: 'JCI-accredited heart surgery with US FDA implants. From SAR 24,000.', descAr: 'جراحة قلب معتمدة JCI مع غرسات أمريكية أصلية. تبدأ من 24,000 ريال.' },
-      { href: '/treatments/ayurveda', labelEn: 'Ayurvedic Convalescence', labelAr: 'النقاهة والاستشفاء بالأيورفيدا', descEn: 'Medically supervised Phase 2 healing in Wayanad and Calicut retreats.', descAr: 'المرحلة الثانية للاستشفاء في منتجعات واياناد وكوزيكود الطبيعية.' },
-      { href: '/hospitals', labelEn: 'Top Hospitals in Calicut & Kochi', labelAr: 'أفضل المستشفيات في كوزيكود وكوتشين', descEn: 'Aster MIMS, Meitra, Baby Memorial — executive suites and Arabic coordinators.', descAr: 'أستر ميمز، ميترا، بيبي ميموريال — أجنحة تنفيذية وطواقم عربية.' },
+      { href: '/patients/saudi-arabia', labelEn: 'Saudi Patient Hub', labelAr: 'مركز المرضى السعوديين', descEn: 'Flights from Riyadh/Jeddah/Dammam, e-visa steps, and indicative costs.', descAr: 'رحلات الرياض وجدة والدمام، خطوات التأشيرة، والتكاليف الاسترشادية.' },
+      { href: '/treatments/orthopaedics', labelEn: 'Robotic Joint Replacement', labelAr: 'استبدال المفاصل بالروبوت', descEn: 'Indicative Kerala hospital range $4,200–$8,500 (direct billing).', descAr: 'نطاق استرشادي بمستشفيات كيرلا $4,200–$8,500 (فوترة مباشرة).' },
+      { href: '/treatments/cardiac', labelEn: 'Coronary Bypass (CABG)', labelAr: 'جراحة القلب المفتوح', descEn: 'Indicative Kerala hospital range $5,500–$10,500 (direct billing).', descAr: 'نطاق استرشادي بمستشفيات كيرلا $5,500–$10,500 (فوترة مباشرة).' },
+      { href: '/kerala-experience/wayanad', labelEn: 'Wayanad Nature Retreat', labelAr: 'ملاذ الطبيعة في واياناد', descEn: '2.5 hrs from Calicut hospitals — ideal for accompanying families.', descAr: '٢.٥ ساعة من مستشفيات كاليكوت — مثالية للعائلات المرافقة.' },
+      { href: '/hospitals/calicut', labelEn: 'Calicut Hospital Hub', labelAr: 'مركز مستشفيات كاليكوت', descEn: 'Aster MIMS, Meitra, Baby Memorial — Arabic coordinator support.', descAr: 'أستر ميمز، ميترا، بيبي ميموريال — دعم منسقين عرب.' },
     ],
     'stroke-rehabilitation-neuro-recovery-kerala-guide': [
-      { href: '/treatments/neurosurgery', labelEn: 'Neurology & Neurosurgery', labelAr: 'طب وجراحة المخ والأعصاب', descEn: 'Comprehensive neuro-diagnostics, 3T MRI, and consultant neurologist reviews.', descAr: 'تشخيص عصبي متكامل، رنين مغناطيسي 3 تسلا، وإشراف كبار استشاريي الأعصاب.' },
-      { href: '/treatments/ayurveda', labelEn: 'Ayurvedic Neuro-Rehabilitation', labelAr: 'التأهيل العصبي بالأيورفيدا', descEn: 'Authentic Navarakkizhi, Shirodhara & Ksheerabasti for paralysis recovery.', descAr: 'جلسات النافاراكيزي والشيرودارا والباستي الحليبي لاستعادة حركة الأطراف.' },
-      { href: '/hospitals', labelEn: 'Inpatient Rehabilitation Facilities', labelAr: 'مرافق التنويم التأهيلي المتطورة', descEn: 'Dedicated neuro-physiotherapy, robotic gait training, and private rooms.', descAr: 'علاج طبيعي عصبي مكثف، تدريب روبوتي على المشي، وغرف خاصة مجهزة.' },
-      { href: '/packages', labelEn: 'All-Inclusive Treatment Packages', labelAr: 'باقات العلاج الشاملة', descEn: 'Transparent 28-day and 42-day intensive inpatient recovery packages.', descAr: 'باقات علاج شاملة لمدة 28 أو 42 يوماً مع إقامة مريحة للمرافق.' },
+      { href: '/treatments/neurosurgery', labelEn: 'Neurology & Neurosurgery', labelAr: 'طب وجراحة المخ والأعصاب', descEn: 'Neuro-diagnostics, 3T MRI, and partner neurologist consultations.', descAr: 'تشخيص عصبي، رنين مغناطيسي 3 تسلا، واستشارات أطباء الأعصاب الشركاء.' },
+      { href: '/treatments/ayurveda', labelEn: 'Ayurvedic Neuro-Rehabilitation', labelAr: 'التأهيل العصبي بالأيورفيدا', descEn: 'Classical Navarakkizhi, Shirodhara & Ksheerabasti with BAMS physicians.', descAr: 'جلسات النافاراكيزي والشيرودارا بإشراف أطباء BAMS.' },
+      { href: '/hospitals/kottakkal', labelEn: 'Kottakkal Ayurveda Hub', labelAr: 'مركز كوتاكال للأيورفيدا', descEn: 'Residential recovery facilitation and nearby family villas.', descAr: 'تنسيق الإقامة العلاجية وفلل العائلات القريبة.' },
+      { href: '/packages', labelEn: 'Concierge & Coordination Packages', labelAr: 'باقات التنسيق والكونسيرج', descEn: 'Upfront package fees for transfers, translation & family support.', descAr: 'رسوم باقات واضحة مسبقاً للتنقلات والترجمة ودعم المرافقين.' },
+    ],
+    'qatar-to-kerala-medical-tourism-guide': [
+      { href: '/patients/qatar', labelEn: 'Qatar Patient Hub', labelAr: 'مركز المرضى من قطر', descEn: 'Doha flight routes, e-Medical Visa steps, and travel support.', descAr: 'رحلات الدوحة، خطوات التأشيرة الطبية، والدعم اللوجستي.' },
+      { href: '/hospitals/kochi', labelEn: 'Kochi Hospital Hub', labelAr: 'مركز مستشفيات كوتشين', descEn: 'Aster Medcity, Amrita, VPS Lakeshore & Rajagiri Hospital.', descAr: 'أستر ميدسيتي، أمريتا، VPS ليكشور ومستشفى راجاجيري.' },
+      { href: '/kerala-experience', labelEn: 'Gentle Kerala Tours', labelAr: 'جولات كيرلا المريحة', descEn: 'Private coastal, backwater & hill retreats for companions.', descAr: 'رحلات خاصة للمرافقين في السواحل والمياه الخلفية والتلال.' },
+      { href: '/get-estimate', labelEn: 'Request a Treatment Estimate', labelAr: 'اطلب تقدير التكلفة', descEn: 'Get a written hospital plan and upfront concierge proposal.', descAr: 'احصل على خطة مستشفى مكتوبة وعرض تنسيق واضح.' },
+    ],
+    'kochi-vs-calicut-vs-trivandrum-which-kerala-city': [
+      { href: '/hospitals/kochi', labelEn: 'Kochi / Ernakulam Hub', labelAr: 'مركز كوتشين / إرناكولام', descEn: 'Quaternary care, organ transplants & COK international airport.', descAr: 'رعاية رباعية وزراعة أعضاء ومطار كوتشين الدولي.' },
+      { href: '/hospitals/calicut', labelEn: 'Calicut / Kozhikode Hub', labelAr: 'مركز كاليكوت / كوزيكود', descEn: 'Robotics, cardiac care & closest airport to Kottakkal.', descAr: 'الروبوتات وجراحة القلب وأقرب مطار لكوتاكال.' },
+      { href: '/hospitals/kottakkal', labelEn: 'Kottakkal Ayurveda Desk', labelAr: 'مكتب كوتاكال للأيورفيدا', descEn: 'Adjacent to AVS Kottakkal & residential Panchakarma centres.', descAr: 'بالقرب من آريا فايديا شالا ومراكز البانشاكارما.' },
+      { href: '/kerala-experience', labelEn: 'Kerala Recovery Tours', labelAr: 'جولات كيرلا الهادئة', descEn: 'Match your hospital city with nearby gentle outings.', descAr: 'اختر جولات مريحة قريبة من مدينة علاجك.' },
     ],
   };
   const internalLinks = INTERNAL_LINK_MAP[slug] ?? [];
   const isoDate = toIsoDate(post.date);
+  const isoModified = toIsoDate(post.updatedDate ?? post.date);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -419,7 +434,7 @@ export default async function BlogPostPage({ params }: Props) {
     description: isRtl ? post.excerptAr : post.excerpt,
     articleSection: category,
     datePublished: isoDate,
-    dateModified: isoDate,
+    dateModified: isoModified,
     ...(post.image ? { image: [`https://www.treatinkerala.com${post.image}`] } : {}),
     inLanguage: locale,
     author: {
@@ -454,7 +469,7 @@ export default async function BlogPostPage({ params }: Props) {
     },
     speakable: {
       '@type': 'SpeakableSpecification',
-      cssSelector: ['h1', 'p', 'h2'],
+      cssSelector: ['h1', '.aeo-quick-answer', 'h2', 'p'],
     },
     ...(slug === 'alopecia-areata-ayurvedic-treatment-kerala' ? {
       about: [
@@ -883,7 +898,11 @@ export default async function BlogPostPage({ params }: Props) {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5 text-[#D4A96A]" />
-                  <span>{post.date}</span>
+                  <span>
+                    {post.updatedDate
+                      ? (locale === 'ar' ? `محدّث: ${post.updatedDate}` : `Updated ${post.updatedDate}`)
+                      : post.date}
+                  </span>
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5 text-[#D4A96A]" />
@@ -909,7 +928,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
 
             {aeoSummary && (
-              <div className="bg-[#F0FDF4] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#1B4332] rounded-2xl p-6 shadow-2xs my-6 flex flex-col gap-2.5">
+              <div className="aeo-quick-answer bg-[#F0FDF4] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#1B4332] rounded-2xl p-6 shadow-2xs my-6 flex flex-col gap-2.5">
                 <div className="flex items-center gap-2 text-[#1B4332] font-bold text-sm">
                   <Zap className="h-4.5 w-4.5 fill-[#1B4332] text-[#1B4332]" />
                   <span>{locale === 'ar' ? 'ملخص سريع (إجابة الذكاء الاصطناعي المباشرة)' : 'AI Quick Answer'}</span>

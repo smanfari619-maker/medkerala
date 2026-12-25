@@ -52,7 +52,7 @@ export default function HeroVideo() {
       muted
       loop
       playsInline
-      preload="auto"
+      preload="metadata"
       poster="/images/hero_video_poster.jpg"
       aria-hidden="true"
       tabIndex={-1}

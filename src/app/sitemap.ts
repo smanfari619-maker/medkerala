@@ -9,7 +9,7 @@ const LOCALES = ['en', 'ar'] as const;
 
 // Last content update for pages that do not carry their own date. Bump this when
 // site copy changes; blog posts use their own publication date below.
-const SITE_CONTENT_UPDATED = new Date('2026-12-19');
+const SITE_CONTENT_UPDATED = new Date('2026-12-26');
 
 const DISPLAY_MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -123,7 +123,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     addLocalized(`/blog/${post.slug}`, {
       changeFrequency: 'monthly',
       priority: 0.6,
-      lastModified: parseDisplayDate(post.date),
+      lastModified: parseDisplayDate(post.updatedDate ?? post.date),
     });
   });
 

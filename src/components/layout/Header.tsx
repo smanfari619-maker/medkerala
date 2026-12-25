@@ -1,11 +1,17 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/routing';
 import { Search, X, ArrowRight, MessageCircle, MessageSquare, Globe, ChevronDown } from 'lucide-react';
-import { TREATMENTS, BLOG_POSTS } from '@/lib/data';
 import { SITE_CONFIG } from '@/lib/config';
+
+interface SearchResultItem {
+  kind: string;
+  href: string;
+  label: string;
+  meta: string;
+}
 
 // Transparent header over the homepage film; solid cream once scrolled.
 // Wide screens get three grouped dropdowns, narrow screens the MENU overlay
@@ -22,6 +28,7 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [openNav, setOpenNav] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [results, setResults] = useState<SearchResultItem[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -144,36 +151,33 @@ export default function Header() {
     },
   ];
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
+  useEffect(() => {
+    const q = query.trim();
+    if (!searchOpen || !q) {
+      setResults([]);
+      return;
+    }
 
-    const treatments = TREATMENTS.filter((x) =>
-      [x.name, x.nameAr, x.speciality, x.specialityAr, x.tagline, x.taglineAr]
-        .join(' ')
-        .toLowerCase()
-        .includes(q)
-    ).map((x) => ({
-      kind: isRtl ? 'علاج' : 'Treatment',
-      href: `/treatments/${x.slug}`,
-      label: isRtl ? x.nameAr : x.name,
-      meta: isRtl ? x.specialityAr : x.speciality,
-    }));
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(
+          `/api/search?locale=${encodeURIComponent(locale)}&q=${encodeURIComponent(q)}`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        setResults(Array.isArray(data.results) ? data.results : []);
+      } catch {
+        // Ignore aborted requests when the user keeps typing
+      }
+    }, 120);
 
-    const guides = BLOG_POSTS.filter((x) =>
-      [x.title, x.titleAr, x.category, x.categoryAr, x.excerpt, x.excerptAr]
-        .join(' ')
-        .toLowerCase()
-        .includes(q)
-    ).map((x) => ({
-      kind: isRtl ? 'دليل' : 'Guide',
-      href: `/blog/${x.slug}`,
-      label: isRtl ? x.titleAr : x.title,
-      meta: isRtl ? x.categoryAr : x.category,
-    }));
-
-    return [...treatments, ...guides].slice(0, 8);
-  }, [query, isRtl]);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, locale, searchOpen]);
 
   const toggleLocale = () => {
     const nextLocale = locale === 'en' ? 'ar' : 'en';

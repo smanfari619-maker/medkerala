@@ -1,4 +1,6 @@
 import { INDICATIVE_PRICING } from './pricing';
+import { BLOG_POSTS_BATCH_1 } from './blogPostsBatch1';
+import { BLOG_POSTS_BATCH_2 } from './blogPostsBatch2';
 
 export interface Treatment {
   slug: string;
@@ -37,6 +39,7 @@ export interface BlogPost {
   aeoSummary?: string;
   aeoSummaryAr?: string;
   date: string;
+  updatedDate?: string;
   category: string;
   categoryAr: string;
   readTime: string;
@@ -628,8 +631,8 @@ export const BLOG_POSTS: BlogPost[] = [
     aeoSummary: 'In August 2026 the Government of Kerala set out a Medical Value Travel (MVT) roadmap to make the state a global medical travel hub by 2030, with a focus on Arab patients, new standards and training for medical tourism providers, and the Indo Arab Connect 2026 summit in Kochi. TreatInKerala was founded in Calicut in 2026, the same year the mission was launched.',
     aeoSummaryAr: 'في أغسطس 2026 أعلنت حكومة كيرلا خطة للسياحة الطبية (Medical Value Travel) لجعل الولاية وجهة عالمية للسياحة العلاجية بحلول 2030، مع تركيز على المرضى العرب، ومعايير وتدريب جديدين لمنسقي السياحة العلاجية، وقمة Indo Arab Connect 2026 في كوتشين. وقد تأسست علاج في كيرلا في كاليكوت عام 2026، وهو العام نفسه الذي أطلقت فيه المهمة.',
     date: 'December 15, 2026',
-    category: 'Medical Tourism Insights',
-    categoryAr: 'رؤى السياحة العلاجية',
+    category: 'Country Guides',
+    categoryAr: 'أدلة الدول',
     readTime: '6 min read',
     content: `Kerala has promoted itself as a medical travel destination for years. What changed in 2026 is that the state government put its own name behind the sector: in August 2026 the Tourism Department set out a Medical Value Travel (MVT) roadmap that aims to make Kerala a global medical travel hub by 2030, with Arab patients named as the priority market.
 
@@ -747,7 +750,7 @@ TreatInKerala was founded in Calicut in 2026, the year the Government of Kerala 
     aeoSummaryAr: 'في عام 2026، تقدم كيرلا علاجات طبية بتكلفة أقل بنسبة 30-40٪ من تركيا مع الحفاظ على معايير JCI. تتميز كيرلا بتقديم الرعاية الشاملة (الأيورفيدا) إلى جانب الجراحة الحديثة.',
     date: 'July 10, 2026',
     category: 'Comparisons',
-    categoryAr: 'مقارنات',
+    categoryAr: 'المقارنات',
     readTime: '6 min read',
     content: `Turkey and Kerala (India) have both emerged as global heavyweights in the medical travel industry. However, for patients planning treatment in 2026, the choice between them should not be based on general reputation alone. Each destination serves highly distinct clinical needs, cost points, and patient demographics.
 
@@ -849,7 +852,27 @@ Choose **Kerala** if you require complex clinical interventions (cardiac, orthop
 اختر **تركيا** إذا كان هدفك الأساسي هو إجراء عمليات تجميلية، أو زراعة الشعر، أو تجميل الأسنان، وتفضل القرب الجغرافي من المطارات الأوروبية.
 
 اختر **كيرلا** إذا كنت بحاجة إلى تدخل جراحي دقيق ومعقد (قلب، عظام، أعصاب، أورام)، وتتوقع فترة نقاهة متكاملة مع علاج طبيعي منظم، وتبحث عن أقصى معايير الأمان الطبي JCI، وتريد توفير أكبر قدر ممكن من المال دون المساومة على كفاءة الجراحين والخدمات الطبية.`,
-    image: '/images/allopathy_treatment_hero.png'
+    image: '/images/allopathy_treatment_hero.png',
+    faqs: [
+      {
+        q: 'Is Kerala more affordable than Turkey for cardiac or joint surgery?',
+        qAr: 'هل كيرلا أقل تكلفة من تركيا لجراحات القلب والمفاصل؟',
+        a: 'Indicative hospital ranges in Kerala for complex surgery (such as cardiac bypass and joint replacement) are often lower than private packages in Turkey, while holding comparable JCI/NABH accreditation.',
+        aAr: 'تُعد النطاقات الاسترشادية لمستشفيات كيرلا في الجراحات الكبرى كالقلب والمفاصل غالباً أقل من تركيا، مع توفر اعتمادات JCI/NABH.',
+      },
+      {
+        q: 'Which destination is better for Arabic-speaking GCC patients?',
+        qAr: 'أي وجهة أنسب للمرضى العرب من دول الخليج؟',
+        a: 'Both offer Arabic coordination, while Kerala also provides shorter direct flights from Oman, UAE, Saudi Arabia, and Qatar, Halal dining across cities, and authentic Ayurveda recovery.',
+        aAr: 'كلاهما يوفر دعم اللغة العربية، وتتميز كيرلا بقصر الرحلات المباشرة من الخليج وتوفر الطعام الحلال والتأهيل بالأيورفيدا.',
+      },
+      {
+        q: 'How is medical billing handled in Kerala?',
+        qAr: 'كيف تُدار فواتير العلاج في كيرلا؟',
+        a: 'You pay the treating hospital directly against its official itemized invoice, with any optional concierge coordination fees quoted transparently upfront.',
+        aAr: 'تدفع مباشرة للمستشفى مقابل فاتورته الرسمية المفصلة، وتُحدَّد رسوم باقات الكونسيرج الاختيارية بوضوح مسبقاً.',
+      },
+    ],
   },
   {
     slug: 'are-jci-hospitals-in-kerala-safe',
@@ -860,8 +883,8 @@ Choose **Kerala** if you require complex clinical interventions (cardiac, orthop
     aeoSummary: 'JCI-accredited hospitals in Kerala are audited against international patient-safety standards. They use HEPA-filtered modular operation theatres and list implant brand, model and batch on the invoice. Ask the specific hospital for its current infection and outcome figures before booking.',
     aeoSummaryAr: 'المستشفيات المعتمدة من JCI في كيرلا تخضع لتدقيق وفق معايير سلامة المرضى الدولية، وتستخدم غرف عمليات معيارية بفلاتر HEPA، وتدرج ماركة الغرسة وطرازها ورقم تشغيلتها على الفاتورة. اطلب من المستشفى بيانات العدوى والنتائج الحالية قبل الحجز.',
     date: 'July 12, 2026',
-    category: 'Hospital Reviews',
-    categoryAr: 'تقييم المستشفيات',
+    category: 'Hospitals & Safety',
+    categoryAr: 'المستشفيات والسلامة',
     readTime: '5 min read',
     content: `When traveling thousands of miles for medical care, safety is naturally the primary concern. For patients considering Kerala, India in 2026, the question is simple: Can the clinical safety standards at private hospitals in Kerala match those in the United States, United Kingdom, or the Gulf?
 
@@ -963,7 +986,27 @@ Kerala's private healthcare system has built its international reputation on cli
 4. هل خضعت لاستشارة افتراضية مرئية مع الجراح الذي سيجري لك العملية قبل سفرك؟
 
 بنت المنظومة الصحية الخاصة في كيرلا سمعتها الدولية على الأمان الطبي وجودة النتائج. واختيارك لمستشفيات JCI/NABH المعتمدة يضمن لك الحصول على رعاية طبية بمستوى عالمي وبأقل كلفة، مع طمأنينة تامة لك ولعائلتك.`,
-    image: '/images/caring_doctor_patient_hero.png'
+    image: '/images/caring_doctor_patient_hero.png',
+    faqs: [
+      {
+        q: 'How can I independently verify a Kerala hospital’s JCI or NABH status?',
+        qAr: 'كيف أتحقق بنفسي من اعتماد JCI أو NABH لأي مستشفى في كيرلا؟',
+        a: 'You can search the hospital name directly on the official Joint Commission International (JCI) or NABH public directory before booking your trip.',
+        aAr: 'يمكنك البحث باسم المستشفى مباشرة في الدليل الرسمي لمنظمة JCI أو هيئة NABH قبل تأكيد رحلتك.',
+      },
+      {
+        q: 'Do partner hospitals speak English fluently?',
+        qAr: 'هل تتحدث الطواقم الطبية الإنجليزية بطلاقة في مستشفيات كيرلا؟',
+        a: 'Yes. Doctors, nurses, and international desk staff communicate fluently in English, and Arabic interpretation can be arranged through our concierge packages.',
+        aAr: 'نعم، يتواصل الأطباء وطواقم التمريض بالإنجليزية بطلاقة، ويمكن ترتيب الترجمة العربية عبر باقات التنسيق.',
+      },
+      {
+        q: 'Can I request the surgeon’s credentials before flying?',
+        qAr: 'هل يمكن الاطلاع على مؤهلات الجراح قبل السفر؟',
+        a: 'Yes. Your written treatment plan from the partner hospital includes the appointed consultant’s profile and specialization.',
+        aAr: 'نعم، تتضمن خطة العلاج المكتوبة من المستشفى الشريك السيرة المهنية وتخصص الطبيب المعالج.',
+      },
+    ],
   },
   {
     slug: 'plan-medical-trip-calicut-logistics',
@@ -974,8 +1017,8 @@ Kerala's private healthcare system has built its international reputation on cli
     aeoSummary: 'Planning a medical trip to Calicut involves 5 steps: 1) Share your medical reports for a free remote consultation. 2) Receive your customized treatment plan and cost estimate. 3) Obtain a medical visa invitation letter from the hospital. 4) Apply for the e-Medical Visa. 5) Book your flight to CCJ airport where an Arabic/English coordinator will receive you.',
     aeoSummaryAr: 'التخطيط لرحلة علاجية إلى كالكوت يتطلب 5 خطوات: 1) مشاركة التقارير للاستشارة. 2) استلام خطة العلاج والتكلفة. 3) الحصول على دعوة التأشيرة من المستشفى. 4) التقديم على التأشيرة الطبية الإلكترونية. 5) حجز الطيران لمطار كالكوت حيث سيستقبلك المنسق الطبي.',
     date: 'July 15, 2026',
-    category: 'Patient Checklists',
-    categoryAr: 'قوائم المرضى',
+    category: 'Travel & Visas',
+    categoryAr: 'السفر والتأشيرات',
     readTime: '7 min read',
     content: `Navigating international medical travel can feel daunting. However, by breaking down the journey into a structured step-by-step process, you can eliminate anxiety and ensure a smooth, stress-free clinical travel experience.
 
@@ -1071,7 +1114,27 @@ By following this structured logistics plan, you can focus entirely on what matt
 - **الخروج والمتابعة:** عند انتهاء العلاج، نقوم بإنهاء كافة إجراءات الخروج، وصرف الأدوية الموصوفة للمنزل، وتنسيق رحلة عودتك إلى مطار كالكوت الدولي.
 
 من خلال هذه المنظومة المنظمة واللوجستيات الميسرة، يمكنك التركيز بالكامل على تعافيك واستعادة صحتك وعافيتك.`,
-    image: '/images/patient_journey_logistics.png'
+    image: '/images/patient_journey_logistics.png',
+    faqs: [
+      {
+        q: 'How far is Calicut International Airport (CCJ) from major hospitals?',
+        qAr: 'كم يبعد مطار كاليكوت الدولي عن المستشفيات الرئيسية؟',
+        a: 'Most partner hospitals in Kozhikode (Aster MIMS, Meitra, Baby Memorial) are 30 to 45 minutes by car from CCJ airport.',
+        aAr: 'تقع أغلب المستشفيات الشريكة في كوزيكود على بعد ٣٠ إلى ٤٥ دقيقة بالسيارة من مطار كاليكوت الدولي.',
+      },
+      {
+        q: 'Can companions stay in the hospital room or a nearby apartment?',
+        qAr: 'هل يمكن للمرافق الإقامة داخل غرفة المريض أو في شقة قريبة؟',
+        a: 'Yes. Private executive hospital suites include a companion bed, and furnished serviced apartments are available nearby for post-discharge recovery.',
+        aAr: 'نعم، تتضمن الأجنحة الخاصة سرير مرافق، كما تتوفر شقق فندقية مفروشة قريبة لفترة ما بعد الخروج.',
+      },
+      {
+        q: 'Is Halal food easy to find in Calicut?',
+        qAr: 'هل يتوفر الطعام الحلال بسهولة في كاليكوت؟',
+        a: 'Yes. Kozhikode has a long culinary heritage with widespread Halal dining inside partner hospitals and across the city.',
+        aAr: 'نعم، تتوفر الأطعمة الحلال بسهولة داخل المستشفيات الشريكة وفي مطاعم المدينة.',
+      },
+    ],
   },
   {
     slug: 'bypass-cost-comparison',
@@ -1082,38 +1145,91 @@ By following this structured logistics plan, you can focus entirely on what matt
     aeoSummary: 'Cardiac bypass surgery (CABG) in Kerala costs around $6,000 at JCI/NABH-accredited hospitals, compared to $40,000 in the UK and $28,000 in the UAE. The price includes surgery, US FDA-approved consumables, hospital stay, and medical coordination.',
     aeoSummaryAr: 'تبلغ تكلفة جراحة القلب المفتوح في كيرلا حوالي 6000 دولار في مستشفيات معتمدة دولياً، مقارنة بـ 40,000 دولار في بريطانيا و28,000 دولار في الإمارات، ويشمل ذلك المستلزمات الطبية المعتمدة أمريكياً والإقامة والتنسيق.',
     date: 'June 20, 2026',
-    category: 'Costs & Savings',
-    categoryAr: 'التكاليف والوفورات',
-    readTime: '5 min read',
-    content: `Heart bypass surgery (CABG) is an incredibly important, life-saving procedure. But let’s be honest—when you look at the price tag in many Western and Middle Eastern hospitals, the cost alone can be incredibly stressful for families. In the United States, a cardiac bypass surgery can average around $120,000. In the United Kingdom, private treatment is roughly $40,000, and even in private hospitals in the UAE, you might be looking at costs near $28,000.
+    updatedDate: 'December 26, 2026',
+    category: 'Treatments & Costs',
+    categoryAr: 'العلاجات والتكاليف',
+    readTime: '6 min read',
+    content: `Heart bypass surgery (CABG) is a major, life-saving procedure—yet private hospital pricing in the United States, United Kingdom, and the Gulf can overwhelm families. In Kerala, accredited tertiary cardiac centres offer comparable surgical protocols using internationally approved consumables at a fraction of Western private rates.
 
-This is exactly why so many patients are choosing to travel to Calicut, Kerala. Here, leading internationally accredited hospitals provide the exact same high-level surgery—using the same US FDA-approved materials and advanced operation theatres—for around $6,000. And yes, that typically covers your hospital stay, all diagnostic tests, and your dedicated medical coordination.
+## How Much Does Heart Bypass (CABG) Cost in Kerala vs. UK, UAE & USA?
 
-## Let's Compare the Costs (2026 Estimates)
+The table below shows broad **indicative hospital ranges** in USD for comparison. Final quotes are always issued directly on hospital letterhead after partner hospital cardiologists review your angiogram and medical history.
 
-- **United States:** $120,000 USD
-- **United Kingdom (Private):** $40,000 USD
-- **United Arab Emirates (Private):** $28,000 USD
-- **Kerala, India (JCI Accredited):** $6,000 – $10,000 USD
+| Procedure | Kerala, India (Indicative USD) | UAE (Private USD) | UK (Private USD) | USA (Private USD) |
+|---|---|---|---|---|
+| **Coronary Artery Bypass (CABG)** | $5,500 – $10,500 | $24,000 – $32,000 | $35,000 – $45,000 | $100,000 – $140,000 |
+| **Angioplasty with Drug-Eluting Stent** | $2,800 – $4,800 | $10,000 – $15,000 | $14,000 – $20,000 | $35,000 – $55,000 |
+| **Heart Valve Replacement** | $6,500 – $11,500 | $26,000 – $36,000 | $38,000 – $50,000 | $120,000 – $170,000 |
 
-## How is it so much more affordable?
+*Note: Hospital bills depend on the number of grafts or stents, ICU days, room category, and pre-existing conditions. Optional coordination and travel concierge packages are quoted separately upfront.*
 
-It's not about cutting corners on your care. The lower price simply reflects the lower cost of living and operating a medical facility in India. Because our top surgeons perform a high volume of these procedures every single day, hospitals can keep costs manageable without ever compromising on quality. In fact, you'll still receive world-class attention, including a dedicated 1:1 nurse-to-patient ratio during your critical ICU recovery.`,
-    contentAr: `تعتبر عملية مجازة الشريان التاجي منقذة للحياة، ولكنها تشكل عبئاً مالياً هائلاً في الدول الغربية والشرق الأوسط. في الولايات المتحدة يبلغ متوسط تكلفتها 120 ألف دولار. وفي بريطانيا حوالي 40 ألف دولار، بينما تقترب في المستشفيات الخاصة بالإمارات من 28 ألف دولار.
+## What Typically Drives Your Final Hospital Bill?
 
-في المقابل، تقدم مستشفيات كيرلا المعتمدة الإجراء نفسه تماماً باستخدام مستلزمات طبية معتمدة أمريكياً وأحدث غرف عمليات القلب بتكلفة تقارب 6000 دولار فقط، تشمل التنسيق الطبي والإقامة والفحوصات.
+- **Number of grafts or valves:** Multi-vessel bypass or combined valve repair requires longer operating room and ICU time.
+- **Implant & stent selection:** Branded valves and drug-eluting stents are itemized by brand, model, and batch number on the official hospital invoice.
+- **Comorbidities:** Diabetes, kidney function, or pulmonary issues may add pre-operative optimization or extra monitoring days.
+- **Room category:** General private rooms, deluxe rooms, and executive suites carry different daily tariffs.
 
-## مقارنة تكلفة مجازة القلب (مؤشر 2026)
+## Why Is Cardiac Care Lower-Cost in Kerala?
 
-- **الولايات المتحدة الأمريكية:** 120,000 دولار أمريكي
-- **المملكة المتحدة (القطاع الخاص):** 40,000 دولار أمريكي
-- **الإمارات العربية المتحدة (القطاع الخاص):** 28,000 دولار أمريكي
-- **كيرلا، الهند (مستشفيات معتمدة دولياً):** 6,000 – 10,000 دولار أمريكي
+Lower costs reflect India's lower operating overheads, staffing expenses, and local pharmaceutical manufacturing—not reduced clinical equipment. Partner centres in [Calicut](/hospitals/calicut) and [Kochi](/hospitals/kochi) perform high annual volumes of cardiac procedures and hold JCI or NABH accreditation, which you can verify directly with each accrediting body.
 
-## لماذا التكلفة أقل في كيرلا؟
+## How Should Families Budget for Travel & Recovery?
 
-يرجع السبب لانخفاض المصاريف التشغيلية ومستوى المعيشة في الهند، فضلاً عن الأعداد الكبيرة من العمليات اليومية التي تتيح خفض الرسوم الطبية مع الحفاظ على أعلى معايير الجودة والتمريض بنسبة 1:1 في العناية المركزة.`,
-    image: '/images/allopathy_treatment_hero.png'
+In addition to the hospital's direct invoice, budget separately for return flights, e-Medical Visa government fees, hotel or serviced apartment stays for companions, meals, and any [TreatInKerala concierge package](/packages) you choose before travelling. Plan on roughly **14 to 21 days** in Kerala from arrival through fit-to-fly clearance.
+
+Ready to compare written hospital options? Review our [Cardiac Bypass Surgery overview](/treatments/cardiac) or [request a custom treatment estimate](/get-estimate) based on your latest angiogram report.`,
+    contentAr: `تُعد عملية مجازة الشريان التاجي (CABG) من أهم جراحات القلب المنقذة للحياة، لكن تكاليفها في المستشفيات الخاصة بالولايات المتحدة وبريطانيا والخليج تشكل عبئاً كبيراً على العائلات. وفي كيرلا، تقدم مراكز القلب المعتمدة بروتوكولات جراحية حديثة بمستلزمات طبية معتمدة دولياً بتكلفة أقل بكثير.
+
+## كم تبلغ تكلفة جراحة مجازة القلب في كيرلا مقارنة بالإمارات وبريطانيا وأمريكا؟
+
+يوضح الجدول التالي **نطاقات استرشادية** لمستشفيات كيرلا بالدولار الأمريكي للمقارنة العامة، بينما يصدر العرض النهائي مباشرة من المستشفى بعد مراجعة تقرير القسطرة والفحوصات.
+
+| الإجراء | كيرلا، الهند (استرشادي USD) | الإمارات (خاص USD) | بريطانيا (خاص USD) | أمريكا (خاص USD) |
+|---|---|---|---|---|
+| **مجازة الشريان التاجي (CABG)** | $5,500 – $10,500 | $24,000 – $32,000 | $35,000 – $45,000 | $100,000 – $140,000 |
+| **القسطرة العلاجية وتركيب الدعامات** | $2,800 – $4,800 | $10,000 – $15,000 | $14,000 – $20,000 | $35,000 – $55,000 |
+| **استبدال صمام القلب** | $6,500 – $11,500 | $26,000 – $36,000 | $38,000 – $50,000 | $120,000 – $170,000 |
+
+*ملاحظة: تعتمد الفاتورة النهائية على عدد الوصلات أو الدعامات وأيام العناية المركزة وفئة الغرفة، وتُحدَّد باقات التنسيق والكونسيرج الاختيارية مسبقاً بشكل منفصل.*
+
+## ما العوامل التي تحدد فاتورة المستشفى النهائية؟
+
+- **عدد الوصلات أو الصمامات:** العمليات المركبة تتطلب وقتاً أطول في غرفة العمليات والعناية المركزة.
+- **نوع الصمامات والدعامات:** تُدوَّن ماركة وطراز ورقم تشغيلة كل غرسة أو دعامة في فاتورة المستشفى الرسمية.
+- **الأمراض المصاحبة:** السكري أو مشكلات الكلى قد تضيف فحوصات أو أيام متابعة إضافية.
+- **فئة الغرفة:** تختلف التعرفة اليومية بين الغرفة الخاصة العادية والأجنحة التنفيذية.
+
+## لماذا تقل التكلفة في كيرلا؟
+
+يعود الفارق إلى انخفاض التكاليف التشغيلية وتصنيع الأدوية محلياً، لا إلى ضعف التجهيزات. وتعمل المراكز الشريكة في [كاليكوت](/hospitals/calicut) و[كوتشين](/hospitals/kochi) بحجم عمليات كبير واعتمادات JCI أو NABH قابلة للتحقق لدى الجهات المانحة.
+
+## كيف تخطط لميزانية السفر والنقاهة؟
+
+بجانب فاتورة المستشفى المباشرة، ضع ميزانية منفصلة لتذاكر الطيران ورسوم التأشيرة الحكومية والسكن للمرافقين والوجبات و[باقة التنسيق المختارة](/packages). خطط لإقامة تقارب **١٤ إلى ٢١ يوماً** حتى تصريح اللياقة للسفر.
+
+اطّلع على صفحة [جراحة مجازة الشريان التاجي](/treatments/cardiac) أو [اطلب تقدير تكلفة مخصص](/get-estimate) بناءً على تقرير القسطرة الحديث.`,
+    image: '/images/allopathy_treatment_hero.png',
+    faqs: [
+      {
+        q: 'Do you pay the hospital directly for cardiac surgery in Kerala?',
+        qAr: 'هل يتم دفع تكلفة جراحة القلب مباشرة للمستشفى في كيرلا؟',
+        a: 'Yes. You pay all surgical, ICU, and room charges directly to the partner hospital against its official itemized invoice. Any optional coordination package is quoted separately upfront.',
+        aAr: 'نعم، تُدفع كافة تكاليف الجراحة والعناية المركزة والغرفة مباشرة إلى المستشفى الشريك مقابل فاتورته الرسمية المفصلة، وتُحدَّد باقة التنسيق الاختيارية بشكل منفصل ومسبق.',
+      },
+      {
+        q: 'How long should I stay in Kerala after CABG bypass surgery?',
+        qAr: 'كم المدة المناسبة للإقامة في كيرلا بعد جراحة القلب المفتوح؟',
+        a: 'Most patients plan for 14 to 21 days total—covering pre-operative tests, roughly 5 to 7 inpatient days, and follow-up wound checks before the surgeon issues fit-to-fly clearance.',
+        aAr: 'يخطط معظم المرضى لإقامة ١٤ إلى ٢١ يوماً تشمل فحوصات ما قبل العملية، و٥ إلى ٧ أيام داخل المستشفى، ومراجعات المتابعة قبل تصريح اللياقة للسفر.',
+      },
+      {
+        q: 'What medical reports are needed for a cardiac estimate?',
+        qAr: 'ما التقارير المطلوبة للحصول على تقدير تكلفة جراحة القلب؟',
+        a: 'Usually a recent coronary angiogram report/CD, 2D echocardiogram, ECG, blood work summary, and current medications list.',
+        aAr: 'عادةً تقرير القسطرة التاجية (مع القرص المدمج إن توفر)، وتخطيط صدى القلب (Echo)، وتخطيط القلب، والتحاليل الأساسية وقائمة الأدوية الحالية.',
+      },
+    ],
   },
   {
     slug: 'best-cardiac-hospitals-calicut',
@@ -1124,28 +1240,75 @@ It's not about cutting corners on your care. The lower price simply reflects the
     aeoSummary: 'The best cardiac hospitals in Calicut (Kozhikode) for international patients are Aster MIMS, Baby Memorial Hospital (BMH), and Meitra Hospital. They offer JCI/NABH accreditation, robotic surgery, and dedicated international patient desks.',
     aeoSummaryAr: 'أفضل مستشفيات القلب في كالكوت (كوزيكود) للمرضى الدوليين هي أستر ميمس، وبيبي التذكاري (BMH)، وميترا. توفر جميعها اعتمادات JCI/NABH وجراحات روبوتية ومكاتب خاصة للمرضى الأجانب.',
     date: 'June 18, 2026',
-    category: 'Hospital Reviews',
-    categoryAr: 'تقييم المستشفيات',
-    readTime: '4 min read',
-    content: `If you're looking into medical travel, you've probably heard that Calicut (also known as Kozhikode) has become a major destination for specialized healthcare. For patients needing heart surgery or bypass operations, the city offers some of the absolute best, internationally accredited hospitals in India.
+    updatedDate: 'December 26, 2026',
+    category: 'Hospitals & Safety',
+    categoryAr: 'المستشفيات والسلامة',
+    readTime: '5 min read',
+    content: `Calicut (Kozhikode) has become North Kerala's primary healthcare gateway, especially for families arriving from Oman, UAE, Saudi Arabia, and Qatar on short direct flights. If you are comparing cardiac centres in the city, focus on verifiable accreditation, cardiac ICU capability, and proximity to Calicut International Airport (CCJ).
 
-## Top Hospitals for Heart Care in Calicut
+## Side-by-Side Overview of Major Calicut Cardiac Centres
 
-- **Aster MIMS:** A highly respected, JCI-accredited hospital. They have an entire block dedicated just to advanced cardiac care, featuring the latest robotic surgery systems and a team ready for emergencies 24/7.
-- **Baby Memorial Hospital (BMH):** A massive facility with over 600 beds and a track record in heart and chest surgeries that spans over twenty years of successful patient outcomes.
-- **Meitra Hospital:** If you love modern tech, this hospital is entirely paperless. Their heart care units are built with special positive air pressure systems, which is a fancy way of saying they keep infection risks incredibly low.
+| Hospital | Key Cardiac Facilities | Drive from CCJ Airport | Verification Tip |
+|---|---|---|---|
+| **Aster MIMS, Calicut** | Tertiary cardiac sciences block, hybrid cath lab & 24/7 emergency cardiology | ~30–40 min | Verify active JCI / NABH listing on the official accreditor site |
+| **Baby Memorial Hospital (BMH)** | Large multi-specialty campus (600+ beds) with established cardiothoracic department | ~35–45 min | Ask the international desk for current NABH certificate |
+| **Meitra Hospital** | Digital/paperless hospital with laminar-airflow operating suites & heart institute | ~30–40 min | Request current accreditation & implant list with your quote |
 
-The best part? All of these hospitals are just a quick 20-minute drive from Calicut International Airport, which makes traveling from your flight to your hospital bed smooth and stress-free.`,
-    contentAr: `نمت مدينة كالكوت (كوزيكود) بسرعة كمركز رئيسي للسياحة العلاجية بفضل مستشفياتها التخصصية الراقية. وعند البحث عن جراحة وصمامات القلب، يجد المرضى نخبة من المستشفيات المعتمدة دولياً.
+*TreatInKerala does not rank hospitals commercially; final selection depends on your clinical diagnosis, specialist availability, and personal preference.*
 
-## أفضل مستشفيات القلب في كالكوت
+## What Should Heart Patients Check Before Choosing a Hospital?
 
-- **أستر ميمس (Aster MIMS):** من المشافي الرائدة المعتمدة دولياً ويضم قسماً متقدماً للقلب وجراحات الروبوت المتطورة وتدخلات الطوارئ على مدار الساعة.
-- **بيبي التذكاري (BMH):** يتميز بسعة 600 سرير وأكثر من 40 تخصصاً طالما نالت ثقة المرضى وسجل حافل من جراحات الصدر والقلب الناجحة.
-- **مستشفى ميترا (Meitra):** يتميز بكونه رقمياً بالكامل ووحدات القلب فيه مصممة بضغط هواء إيجابي لتقليل مخاطر العدوى للصفر تقريباً.
+- **Heart-team availability:** Confirm whether both an interventional cardiologist and a cardiothoracic surgeon review your angiogram before deciding between stents and bypass surgery.
+- **Dedicated cardiac ICU:** Ask about ICU nurse-to-patient ratios and isolation protocols.
+- **Written itemized estimate:** Request an official estimate listing implant/stent brand options, ward category, expected ICU days, and exclusion terms.
+- **International patient desk:** Confirm support for e-Medical Visa invitation letters, Arabic interpretation, and Halal meals.
 
-تقع هذه المستشفيات على بعد 20 دقيقة فقط بالسيارة من مطار كالكوت الدولي، مما يسهل الانتقال والتحرك.`,
-    image: '/images/caring_doctor_patient_hero.png'
+## Getting From Airport to Hospital Smoothly
+
+All three major hospitals lie within roughly 30 to 45 minutes of Calicut International Airport (CCJ). Through our [Calicut hospital hub](/hospitals/calicut), you can review accommodation options near each campus and learn how transfers fit into our [concierge packages](/packages).
+
+Explore our [cardiac treatment overview](/treatments/cardiac) or compare pricing in our [Kerala bypass cost guide](/blog/bypass-cost-comparison). You can also [request a written hospital estimate](/get-estimate) before booking flights.`,
+    contentAr: `أصبحت مدينة كاليكوت (كوزيكود) البوابة الصحية الرئيسية في شمال كيرلا، خاصةً للعائلات القادمة من سلطنة عمان والإمارات والسعودية وقطر عبر رحلات مباشرة قصيرة. وعند مقارنة مراكز القلب في المدينة، ركز على الاعتماد القابل للتحقق وتجهيزات العناية المركزة للقلب والمسافة من المطار.
+
+## مقارنة أبرز مراكز القلب في كاليكوت
+
+| المستشفى | أبرز مرافق القلب | المسافة من مطار كاليكوت (CCJ) | نصيحة للتحقق |
+|---|---|---|---|
+| **أستر ميمس (Aster MIMS)** | جناح تخصصي لعلوم القلب وقسطرة هجينة وطوارئ ٢٤/٧ | ~٣٠–٤٠ دقيقة | تحقق من حالة اعتماد JCI / NABH لدى الجهة المانحة |
+| **بيبي ميموريال (BMH)** | مستشفى كبير متعدد التخصصات (+٦٠٠ سرير) وقسم جراحة قلب وصدر راسخ | ~٣٥–٤٥ دقيقة | اطلب نسخة شهادة NABH الحالية من مكتب المرضى الدوليين |
+| **مستشفى ميترا (Meitra)** | مستشفى رقمي بغرف عمليات ذات تدفق هواء رقائقي ومعهد للقلب | ~٣٠–٤٠ دقيقة | اطلب الاعتماد الحالي وقائمة الغرسات مع عرض السعر |
+
+*لا تفرض علاج في كيرلا تصنيفات تجارية؛ يعتمد الاختيار النهائي على التشخيص الطبي وتوفر الاستشاريين وتفضيلك الشخصي.*
+
+## ما الذي يجب التحقق منه قبل اختيار المستشفى؟
+
+- **تقييم فريق القلب المشترك:** تأكد من مراجعة القسطرة من قِبل استشاري قلب تداخلي وجراح قلب وصدر قبل القرار بين الدعامات أو المجازة.
+- **العناية المركزة للقلب:** اسأل عن نسبة التمريض لكل مريض وإجراءات مكافحة العدوى.
+- **عرض سعر مفصل ومكتوب:** يشمل خيارات ماركات الدعامات وفئة الغرفة وأيام العناية المركزة وما هو غير مشمول.
+- **مكتب المرضى الدوليين:** توفر خطابات التأشيرة الطبية ودعم اللغة العربية والطعام الحلال.
+
+اطّلع على [مركز مستشفيات كاليكوت](/hospitals/calicut) و[باقات التنسيق](/packages)، أو قارن الأسعار في [دليل تكلفة مجازة القلب](/blog/bypass-cost-comparison)، أو [اطلب تقدير تكلفة مكتوباً](/get-estimate).`,
+    image: '/images/caring_doctor_patient_hero.png',
+    faqs: [
+      {
+        q: 'How far are Calicut’s main cardiac hospitals from the airport?',
+        qAr: 'كم تبعد مستشفيات القلب الرئيسية في كاليكوت عن المطار؟',
+        a: 'Aster MIMS, Meitra Hospital, and Baby Memorial Hospital are typically 30 to 45 minutes by car from Calicut International Airport (CCJ), depending on traffic.',
+        aAr: 'تبعد مستشفيات أستر ميمس وميترا وبيبي ميموريال عادةً بين ٣٠ و٤٥ دقيقة بالسيارة من مطار كاليكوت الدولي (CCJ) حسب حركة السير.',
+      },
+      {
+        q: 'Should I choose Kochi or Calicut for heart surgery?',
+        qAr: 'هل أختار كوتشين أم كاليكوت لجراحة القلب؟',
+        a: 'Both cities host accredited tertiary cardiac centres. Choose based on direct flight convenience from your home city, specialist recommendation, and whether you also want nearby Ayurveda recovery in Kottakkal (closer to Calicut).',
+        aAr: 'تضم المدينتان مراكز قلب معتمدة. يعتمد الاختيار على سهولة الرحلات المباشرة وتوصية الطبيب وإمكانية قرب كوتاكال (الأقرب إلى كاليكوت).',
+      },
+      {
+        q: 'Can I request quotes from more than one hospital?',
+        qAr: 'هل يمكنني طلب عروض أسعار من أكثر من مستشفى؟',
+        a: 'Yes. Sharing your angiogram lets our coordination team request comparative treatment plans and itemized estimates from 2 to 3 partner hospitals.',
+        aAr: 'نعم، تتيح مشاركة تقرير القسطرة لفريقنا طلب خطط علاجية وعروض أسعار مفصلة للمقارنة من ٢ إلى ٣ مستشفيات شريكة.',
+      },
+    ],
   },
   {
     slug: 'panchakarma-ayurveda-guide',
@@ -1156,32 +1319,83 @@ The best part? All of these hospitals are just a quick 20-minute drive from Cali
     aeoSummary: 'Panchakarma is an Ayurvedic detoxification therapy consisting of 5 actions designed to clear deep-seated toxins. A typical retreat in Kerala lasts 14 to 21 days under Ayurvedic doctors (Vaidyas), featuring herbal diets and daily massages.',
     aeoSummaryAr: 'البانشاكارما هي دورة علاج أيورفيدا لتنظيف السموم تستغرق من 14 إلى 21 يوماً في كيرلا. تشمل العلاج بالأعشاب والتدليك بالزيوت تحت إشراف أطباء الأيورفيدا المتخصصين (فيديا).',
     date: 'June 15, 2026',
-    category: 'Ayurveda & Wellness',
-    categoryAr: 'الأيورفيدا والاستشفاء',
+    updatedDate: 'December 26, 2026',
+    category: 'Ayurveda & Recovery',
+    categoryAr: 'الأيورفيدا والتعافي',
     readTime: '7 min read',
-    content: `Panchakarma is the cornerstone of Ayurvedic healing, representing a deep physiological detoxification and rejuvenation process. The word literally translates to "five actions" or "five therapies".
+    content: `Panchakarma is the traditional Ayurvedic residential cleansing and restorative protocol practiced across Kerala under the supervision of registered BAMS or MD (Ayurveda) physicians. Literally meaning "five actions," it is tailored individually after a doctor assesses your health history, current medications, and constitution.
 
-## The Five Purification Therapies
+## The Five Classical Panchakarma Procedures
 
-- **Vamana:** Therapeutic emesis to clear toxins from the upper respiratory tract.
-- **Virechana:** Purgation therapy to detoxify the liver and digestive system.
-- **Basti:** Medicated herbal enemas to balance vital bodily humors.
-- **Nasya:** Nasal administration of medical oils for sinus and neurological health.
-- **Raktamokshana:** Guided blood purification to address skin and circulatory concerns.
+| Therapy | Traditional Purpose | Typical Setting |
+|---|---|---|
+| **Vamana** | Supervised therapeutic emesis for select respiratory/Kapha imbalances | Inpatient only; doctor-screened |
+| **Virechana** | Guided herbal purgation focused on digestion and liver/Pitta balance | Inpatient; preceded by oil prep |
+| **Basti** | Medicated oil or decoction enemas traditionally used for joint & Vata support | Inpatient or clinic; daily cycle |
+| **Nasya** | Herbal oil drops via nasal passages for sinus, neck, and headache care | Outpatient or inpatient |
+| **Raktamokshana** | Specialized purification methods used selectively by trained physicians | Clinic-supervised only |
 
-A typical therapeutic cycle spans 14 to 21 days. Under the strict supervision of Ayurvedic doctors (Vaidyas), you will receive daily customized oil therapies, organic herbal diets, and yoga sessions designed to reset metabolism and balance doshas (Vata, Pitta, Kapha).`,
-    contentAr: `تعد البانشاكارما حجر الأساس لعلاجات الأيورفيدا، وهي عملية عميقة لتنقية الجسم وتجديد حيويته الفسيولوجية. تعني الكلمة حرفياً "الإجراءات الخمسة".
+*Not every guest undergoes all five procedures. Your physician chooses only the therapies safe and appropriate for your body.*
 
-## العلاجات الخمسة للبانشاكارما
+## The Three Stages of a Typical 14–21 Day Stay
 
-- **فامانا (Vamana):** التنقية عبر الجهاز التنفسي العلوي لتخليص الجسم من السموم.
-- **فيريتشانا (Virechana):** تنظيف الكبد والجهاز الهضمي.
-- **باستي (Basti):** الحقن العشبية الطبية لضبط طاقات الجسم الحيوية.
-- **ناسيا (Nasya):** تقطير الزيوت الطبية بالأنف للجيوب الأنفية والصداع.
-- **راكتاموكشانا (Raktamokshana):** تنقية الدم للمشاكل الجلدية والدورة الدموية.
+1. **Purvakarma (Preparation, 3–7 days):** Warm medicated oil massages (Abhyanga), steam baths, and gentle digestive diets prepare the body before deeper therapies.
+2. **Pradhanakarma (Core Therapies, 5–10 days):** Selected cleansing procedures carried out under daily physician checks.
+3. **Paschatkarma (Rebuilding, 3–7 days):** Gradual return to normal meals, restorative herbs, rest, and a home routine to maintain benefits.
 
-تمتد الدورة العلاجية عادة من 14 إلى 21 يوماً تحت إشراف أطباء الأيورفيدا المتخصصين (فيديا)، مع وجبات عشبية ونظام غذائي مخصص وجلسات يوغا يومية مكملة لضبط توازن Doshas.`,
-    image: '/images/ayurveda_treatment_hero.png'
+## Who Should Check With a Doctor First?
+
+Always inform both your Ayurvedic physician and your regular doctor before starting Panchakarma if you have uncontrolled diabetes, cardiac disease, active infection, kidney issues, pregnancy, or take blood thinners. Authentic centres in [Kottakkal](/hospitals/kottakkal) and Green Leaf-classified Kerala retreats will modify or postpone procedures when safety requires it.
+
+## Planning Your Stay & Budget
+
+Learn more about our [Panchakarma treatment page](/treatments/panchakarma-detox), compare seasonal retreat pricing in our [2027 Kerala Ayurveda Retreat Guide](/blog/kerala-ayurveda-panchakarma-retreat-guide-2027), or explore [gentle nearby outings](/kerala-experience/wayanad) for accompanying family members.`,
+    contentAr: `البانشاكارما هي البرنامج العلاجي التقليدي للتنقية وإعادة التوازن في الأيورفيدا، وتُمارَس في كيرلا تحت إشراف أطباء مسجلين (BAMS أو MD Ayurveda). وتعني الكلمة حرفياً "الإجراءات الخمسة"، وتُخصَّص لكل شخص بعد تقييم التاريخ المرضي والأدوية الحالية.
+
+## الإجراءات الخمسة الكلاسيكية في البانشاكارما
+
+| الإجراء | الغرض التقليدي | بيئة التطبيق |
+|---|---|---|
+| **فامانا (Vamana)** | تنقية الجهاز التنفسي العلوي تحت إشراف طبي دقيق | تنويم داخلي بعد فحص الطبيب |
+| **فيريتشانا (Virechana)** | تنقية الجهاز الهضمي وتوازن الهضم والكبد | تنويم داخلي بعد تهيئة بالزيوت |
+| **باستي (Basti)** | حقن عشبية أو زيتية لدعم المفاصل وتوازن الفاتا | عيادة أو تنويم حسب الحالة |
+| **ناسيا (Nasya)** | تقطير زيوت عشبية عبر الأنف للجيوب والرقبة والصداع | خارجي أو داخلي |
+| **راكتاموكشانا (Raktamokshana)** | طرق تنقية متخصصة تُستخدم بشكل انتقائي | تحت إشراف الطبيب فقط |
+
+*لا يحتاج كل ضيف إلى الإجراءات الخمسة؛ بل يختار الطبيب ما يناسب حالته بأمان.*
+
+## المراحل الثلاث لإقامة نموذجية (١٤–٢١ يوماً)
+
+1. **بورفاكارما (التهيئة، ٣–٧ أيام):** تدليك بالزيوت الدافئة (أبهيانغا) وحمام بخار ونظام غذائي خفيف.
+2. **برادهاناكارما (العلاج الأساسي، ٥–١٠ أيام):** تطبيق الإجراءات المختارة مع متابعة يومية من الطبيب.
+3. **باشاتكارما (إعادة البناء، ٣–٧ أيام):** عودة تدريجية للغذاء المعتاد ونصائح منزلية بعد العودة.
+
+## متى يجب استشارة الطبيب أولاً؟
+
+أبلغ طبيب الأيورفيدا وطبيبك المعتاد إذا كنت تعاني السكري غير المنتظم أو أمراض القلب أو الكلى أو الحمل أو تتناول مميعات الدم.
+
+تصفح صفحة [علاج البانشاكارما](/treatments/panchakarma-detox) ومراكز [كوتاكال](/hospitals/kottakkal)، أو اقرأ [دليل منتجعات الأيورفيدا 2027](/blog/kerala-ayurveda-panchakarma-retreat-guide-2027) لمقارنة الأسعار الموسمية.`,
+    image: '/images/ayurveda_treatment_hero.png',
+    faqs: [
+      {
+        q: 'How long is the minimum effective Panchakarma stay in Kerala?',
+        qAr: 'ما أقصر مدة مناسبة لإقامة البانشاكارما في كيرلا؟',
+        a: 'Classical centres generally recommend at least 14 days so preparation, core therapies, and rebuilding are not rushed; deeper chronic programmes often run 21 days.',
+        aAr: 'تنصح المراكز الكلاسيكية عادةً بمدة ١٤ يوماً على الأقل لتغطية مراحل التهيئة والعلاج وإعادة البناء دون استعجال، وقد تمتد البرامج العميقة إلى ٢١ يوماً.',
+      },
+      {
+        q: 'How can I verify if an Ayurveda centre in Kerala is legitimate?',
+        qAr: 'كيف أتحقق من اعتماد مركز الأيورفيدا في كيرلا؟',
+        a: 'Ask to see the Government of Kerala Green Leaf / Olive Leaf classification or NABH Ayurveda accreditation, and verify that prescriptions are signed by registered BAMS/MD physicians.',
+        aAr: 'اطلب الاطلاع على تصنيف الورقة الخضراء الحكومي في كيرلا أو اعتماد NABH، وتأكد من توقيع الوصفات من أطباء BAMS/MD مسجلين.',
+      },
+      {
+        q: 'Can family members stay with me without doing treatment?',
+        qAr: 'هل يمكن للمرافق الإقامة معي دون تلقي العلاج؟',
+        a: 'Yes. Many centres and nearby serviced villas welcome companions and can arrange gentle local outings such as Wayanad or Kochi.',
+        aAr: 'نعم، ترحب العديد من المراكز والفلل القريبة بالمرافقين مع إمكانية ترتيب جولات هادئة في واياناد أو كوتشين.',
+      },
+    ],
   },
   {
     slug: 'medical-visa-india-step-by-step',
@@ -1192,30 +1406,85 @@ A typical therapeutic cycle spans 14 to 21 days. Under the strict supervision of
     aeoSummary: 'GCC citizens can apply for an Indian e-Medical Visa online. You need a passport valid for 6 months, medical records, and an official invitation letter from a recognized Kerala hospital. The visa allows triple entry and is valid for 60 days.',
     aeoSummaryAr: 'يمكن لمواطني الخليج التقديم على التأشيرة الطبية الهندية الإلكترونية باستخدام جواز سفر ساري وتقارير طبية ورسالة دعوة رسمية من المستشفى. تتيح التأشيرة الدخول المتعدد وتكون صالحة لمدة 60 يوماً.',
     date: 'June 10, 2026',
-    category: 'Travel & Visa Guide',
+    updatedDate: 'December 26, 2026',
+    category: 'Travel & Visas',
     categoryAr: 'السفر والتأشيرات',
     readTime: '6 min read',
-    content: `Traveling to India for medical treatment requires an Indian Medical Visa or e-Medical Visa. Citizens of GCC nations (Saudi Arabia, UAE, Oman, Qatar, Bahrain, Kuwait) can apply online via the official Government of India portal.
+    content: `If you are travelling to Kerala from Saudi Arabia, UAE, Oman, Kuwait, Qatar, or Bahrain for planned medical care, you should apply for an **Indian e-Medical Visa (MED)**—not a tourist visa—so hospital admission and any FRRO extension go smoothly. Accompanying family members apply for an **e-Medical Attendant Visa (MED-X)**.
 
-## Quick Checklist for e-Visa Application
+## Document Checklist Before You Apply Online
 
-- **Valid Passport:** Must have at least 6 months of validity from the date of arrival in India.
-- **Medical Records:** Copies of diagnosis and recommendations from your local doctor.
-- **Hospital Visa Invitation Letter:** Official invitation letter on the hospital letterhead in Kerala.
-- **Photo & Scans:** A digital passport photograph and scan of the passport bio data page.
+| Document | Patient (e-MED) | Companion (e-MED-X) |
+|---|---|---|
+| **Passport (6+ months validity)** | Bio-data page scan | Bio-data page scan |
+| **Passport Photo** | White background JPEG | White background JPEG |
+| **Hospital Visa Invitation Letter** | Required (official letterhead) | Lists companion name & passport |
+| **Local Medical Reports** | Recommended summary/scans | Not required |
 
-TreatInKerala coordinates directly with the hospital's international desk to generate this visa invitation letter within 24 hours. The e-Medical visa allows triple entry and is valid for 60 days.`,
-    contentAr: `تتطلب رحلة العلاج في الهند الحصول على تأشيرة طبية أو تأشيرة طبية إلكترونية. ويمكن لمواطني دول الخليج التقديم عبر الإنترنت بسهولة من البوابة الرسمية لحكومة الهند.
+*Note: Always verify current rules, fees, and eligible airports directly on the official Government of India portal (indianvisaonline.gov.in) before submitting.*
 
-## متطلبات التأشيرة الطبية الإلكترونية
+## Step-by-Step Application Flow
 
-- **جواز سفر سارٍ:** صلاحية لـ 6 أشهر على الأقل عند السفر للهند.
-- **التقارير الطبية:** نسخ من التقارير والتحاليل الطبية المحلية.
-- **خطاب دعوة المستشفى:** خطاب رسمي مرسل من مكتب العلاقات الدولية بالمستشفى في كيرلا.
-- **صورة الجواز:** نسخة رقمية واضحة لجواز السفر وصورة شخصية حديثة.
+1. **Choose your Kerala hospital & treatment dates:** Once your written hospital plan is confirmed, request the official Medical Visa Invitation Letter.
+2. **Coordinate the invitation letter:** TreatInKerala coordinates with the partner hospital's international desk to issue the letter listing the patient and up to two companions.
+3. **Submit on the official government portal:** Fill out the e-Medical Visa application, upload scans, and pay the government fee directly by card.
+4. **Print the ETA approval:** Carry at least two printed copies of the Electronic Travel Authorization (ETA) in your hand luggage.
 
-تقوم علاج في كيرلا بالتنسيق مع المستشفى لإصدار خطاب الدعوة خلال 24 ساعة. تتيح التأشيرة الطبية الإلكترونية الدخول المتعدد وتكون صالحة لـ60 يوماً.`,
-    image: '/images/kerala_hero_bg.png'
+## Common Mistakes That Cause Delays
+
+- **Mismatched spelling:** Ensure passport numbers and names match the hospital invitation letter character for character.
+- **Third-party scam sites:** Apply only via the official .gov.in portal to avoid unnecessary agent surcharges.
+- **Entering on a tourist visa:** Tourist visas cannot easily be extended inside India if recovery requires extra weeks.
+
+For airport routes, customs, and companion logistics, read our [2027 International Patient Travel Roadmap](/blog/international-patient-travel-visa-roadmap-kerala-2027), or [contact our coordination team](/contact) for help preparing your hospital invitation letter.`,
+    contentAr: `عند السفر إلى كيرلا من السعودية أو الإمارات أو عمان أو الكويت أو قطر أو البحرين للعلاج المخطط، يجب التقديم على **التأشيرة الطبية الإلكترونية الهندية (e-Medical Visa)** بدلاً من التأشيرة السياحية لتسهيل إجراءات المستشفى وأي تمديد محتمل. ويقدم المرافقون على تأشيرة **المرافق الطبي (MED-X)**.
+
+## قائمة الوثائق المطلوبة قبل التقديم
+
+| المستند | المريض (e-MED) | المرافق (MED-X) |
+|---|---|---|
+| **جواز سفر (+٦ أشهر صلاحية)** | صورة صفحة البيانات | صورة صفحة البيانات |
+| **صورة شخصية** | خلفية بيضاء بصيغة JPEG | خلفية بيضاء بصيغة JPEG |
+| **خطاب دعوة المستشفى** | مطلوب على الورق الرسمي | يتضمن اسم ورقم جواز المرافق |
+| **التقارير الطبية** | ملخص أو أشعة حديثة | غير مطلوب |
+
+*تحقق دائماً من الرسوم والمطارات المؤهلة مباشرة عبر البوابة الحكومية الرسمية (indianvisaonline.gov.in).*
+
+## خطوات التقديم بالترتيب
+
+1. **تأكيد المستشفى وتواريخ السفر:** اطلب خطاب الدعوة الرسمي بعد اعتماد الخطة العلاجية.
+2. **تنسيق خطاب الدعوة:** ينسق فريق علاج في كيرلا مع مكتب المرضى الدوليين بالمستشفى لإصدار الخطاب للمريض وحتى مرافقين اثنين.
+3. **التقديم عبر البوابة الرسمية:** ارفع المستندات وادفع الرسوم الحكومية مباشرة بالبطاقة.
+4. **طباعة الموافقة (ETA):** احمل نسختين مطبوعتين في حقيبة اليد عند السفر.
+
+## أخطاء شائعة تسبب التأخير
+
+- اختلاف حرف واحد بين اسم أو رقم الجواز في الطلب وخطاب المستشفى.
+- استخدام مواقع وسطاء غير رسمية بدلاً من موقع .gov.in.
+- الدخول بتأشيرة سياحية يصعب تمديدها إذا طالت فترة النقاهة.
+
+اقرأ أيضاً [دليل السفر والتأشيرة 2027](/blog/international-patient-travel-visa-roadmap-kerala-2027) أو [تواصل مع فريقنا](/contact) لتنسيق خطاب الدعوة.`,
+    image: '/images/kerala_hero_bg.png',
+    faqs: [
+      {
+        q: 'How many family members can accompany a patient on an e-Medical Attendant visa?',
+        qAr: 'كم عدد المرافقين المسموح لهم بتأشيرة المرافق الطبي؟',
+        a: 'Typically up to two close family members can apply for e-Medical Attendant (MED-X) visas linked to the patient’s hospital invitation letter.',
+        aAr: 'يُسمح عادةً لمرافقين اثنين من العائلة بالتقديم على تأشيرة المرافق الطبي (MED-X) المرتبطة بخطاب دعوة المستشفى.',
+      },
+      {
+        q: 'How long is the Indian e-Medical Visa valid?',
+        qAr: 'ما مدة صلاحية التأشيرة الطبية الإلكترونية الهندية؟',
+        a: 'Generally 60 days from arrival with triple entry allowed. Always verify the latest terms on indianvisaonline.gov.in before booking flights.',
+        aAr: 'تكون عادةً صالحة لمدة ٦٠ يوماً من الوصول مع دخول ثلاث مرات. تحقق دائماً من أحدث الشروط عبر الموقع الحكومي الرسمي.',
+      },
+      {
+        q: 'Can the visa be extended if recovery takes longer?',
+        qAr: 'هل يمكن تمديد التأشيرة إذا طالت فترة التعافي؟',
+        a: 'When supported by a hospital certificate explaining medical necessity, extensions can be applied for through the local Foreigners Regional Registration Office (FRRO).',
+        aAr: 'نعم، عند صدور شهادة طبية من المستشفى توضح الحاجة لاستكمال العلاج، يمكن التقديم على التمديد عبر مكتب FRRO المحلي.',
+      },
+    ],
   },
   {
     slug: 'what-to-pack-for-treatment-kerala',
@@ -1226,32 +1495,69 @@ TreatInKerala coordinates directly with the hospital's international desk to gen
     aeoSummary: 'When packing for medical treatment in Kerala, include all physical medical reports on CDs/drives, light cotton clothing, front-open shirts for post-surgery, UK/India Type D/G plug adapters, and necessary local currency (INR).',
     aeoSummaryAr: 'عند التحضير للسفر العلاجي لكيرلا، احزم كافة التقارير والأشعة، وملابس قطنية فضفاضة (وقمصان تفتح من الأمام بعد الجراحة)، ومحولات كهرباء هندية، وكمية من الروبية الهندية.',
     date: 'June 05, 2026',
-    category: 'Patient Checklists',
-    categoryAr: 'قوائم المرضى',
-    readTime: '4 min read',
-    content: `Preparing for a medical trip involves distinct packing needs. To ensure you and your companion are fully prepared, compile your essentials into a structured packing list.
+    updatedDate: 'December 26, 2026',
+    category: 'Travel & Visas',
+    categoryAr: 'السفر والتأشيرات',
+    readTime: '5 min read',
+    content: `Packing for medical travel is easier when you divide items into **carry-on essentials**, **recovery clothing**, and **companion comfort items**. Kerala has a warm, humid tropical climate year-round, with heavier rain between June and September.
 
-## Packing Checklist for Patients
+## Packing Checklist by Category
 
-- **Medical Documents:** Physical medical reports, scans on CDs or flash drives, and active prescription bottles.
-- **Clothing:** Light, loose-fitting cotton outfits suitable for Kerala's warm tropical climate.
-- **Surgical Recovery Wear:** Front-open shirts and loose sweatpants (highly recommended for joint or cardiac recovery).
-- **Electronics:** UK/India standard plug adapters (Type D/G).
-- **Local Currency:** Small amount of local Indian Rupees (INR) for local transactions.
+| Category | Essential Items | Helpful Extras |
+|---|---|---|
+| **Documents (Carry-On)** | Passports, printed e-Medical Visa ETA, hospital invitation letter, insurance card | USB drive + printed copies of MRI/CT reports & medication list |
+| **Daily Medications** | Original prescription bottles for your full trip + 7 extra days | Written generic names of each drug |
+| **Surgery Recovery Wear** | Front-button cotton shirts, loose elastic trousers, slip-on non-slip shoes | Light shawl/cardigan for cold hospital AC rooms |
+| **Ayurveda Retreat Wear** | Older dark cotton clothes (herbal oils stain easily), flip-flops | Reusable water bottle & mild unscented toiletries |
+| **Electronics & Money** | Type D/M India plug adapter, phone charger/power bank | International bank cards (notify bank before travel) + small INR cash |
 
-Ensure you also pack sufficient supplies of your regular medications to last the duration of your trip.`,
-    contentAr: `تحضير حقيبة السفر للعلاج يختلف قليلاً عن السفر العادي. لضمان جاهزيتك وجاهزية مرافقك، رتب مستنداتك واحتياجاتك مسبقاً.
+## Special Tips for Seniors & Companions
 
-## قائمة الأغراض للمريض والمرافق
+- **Bring cold-room layers:** Even when it is 30°C outside, hospital rooms and ICUs are air-conditioned—pack warm socks and a light jacket.
+- **Avoid heavy luggage:** Keep your carry-on light enough for easy transfers; if you need wheelchair assistance at the airport, request it with your airline 48 hours before departure.
+- **Leave space for medicines/spices:** If an Ayurvedic physician prescribes oils or formulations to take home, ask about checked-baggage packing and customs rules for your home country.
 
-- **الملف الطبي:** التقارير الطبية المطبوعة، والأشعة على أقراص مدمجة (CD) أو فلاش ميموري.
-- **الملابس:** ملابس قطنية خفيفة وفضفاضة تناسب مناخ كيرلا الاستوائي الدافئ.
-- **ملابس ما بعد الجراحة:** قمصان تفتح من الأمام وبنطلونات واسعة لسهولة الحركة بعد الجراحة.
-- **الأجهزة والمحولات:** محول كهرباء هندي/بريطاني (ثنائي أو ثلاثي الرأس من نوع D/G).
-- **العملة المحلية:** كمية بسيطة من الروبية الهندية (INR) للمعاملات اليومية البسيطة.
+Preparing your trip? Read our [India Medical Visa Checklist](/blog/medical-visa-india-step-by-step), explore [Kerala recovery & companion stays](/kerala-experience), or [request a treatment estimate](/get-estimate).`,
+    contentAr: `يصبح تجهيز حقيبة السفر العلاجي أسهل بكثير عند تقسيم الأغراض إلى **أساسيات حقيبة اليد**، و**ملابس التعافي**، و**مستلزمات المرافق**. يتميز مناخ كيرلا بالدفء والرطوبة طوال العام مع موسم أمطار بين يونيو وسبتمبر.
 
-لا تنسَ حزم كميات كافية من أدويتك المعتادة التي تتناولها يومياً لتغطية كامل فترة الرحلة.`,
-    image: '/images/tours_houseboat.png'
+## قائمة التجهيز حسب الفئة
+
+| الفئة | أغراض أساسية | إضافات مفيدة |
+|---|---|---|
+| **المستندات (حقيبة اليد)** | الجوازات، نسخة مطبوعة من التأشيرة (ETA)، خطاب المستشفى، بطاقة التأمين | فلاش ميموري + نسخ مطبوعة من التقارير والأشعة وقائمة الأدوية |
+| **الأدوية اليومية** | الأدوية الأصلية لتغطية الرحلة + ٧ أيام احتياطية | الأسماء العلمية للأدوية |
+| **ملابس ما بعد الجراحة** | قمصان قطنية بأزرار أمامية، بناطيل واسعة، حذاء مريح مانع للانزلاق | شال أو جاكيت خفيف لتكييف المستشفى |
+| **ملابس الأيورفيدا** | ملابس قطنية داكنة قديمة (الزيوت قد تترك أثراً)، شبشب خفيف | زجاجة ماء ومستلزمات نظافة خفيفة |
+| **الكهرباء والمال** | محول كهرباء هندي (Type D/M)، شاحن وبطارية متنقلة | بطاقات بنكية دولية (مع إبلاغ البنك مسبقاً) + مبلغ بسيط بالروبية |
+
+## نصائح مهمة لكبار السن والمرافقين
+
+- **ملابس لغرف التكييف:** احمل جوارب دافئة وسترة خفيفة لأن غرف المستشفيات تكون باردة.
+- **كرسي متحرك بالمطار:** اطلب خدمة الكرسي المتحرك من شركة الطيران قبل ٤٨ ساعة من الإقلاع عند الحاجة.
+- **مساحة للأدوية العشبية:** إذا وصف الطبيب زيوتاً أو أعشاباً للعودة، اسأل عن قواعد الشحن والجمارك في بلدك.
+
+استعد لرحلتك بقراءة [دليل التأشيرة الطبية](/blog/medical-visa-india-step-by-step)، وتعرف على [جولات كيرلا المريحة](/kerala-experience) أو [اطلب تقدير تكلفة](/get-estimate).`,
+    image: '/images/tours_houseboat.png',
+    faqs: [
+      {
+        q: 'Should I carry medical reports in checked luggage or hand baggage?',
+        qAr: 'هل أضع التقارير الطبية في الحقيبة المشحونة أم حقيبة اليد؟',
+        a: 'Always keep original reports, scan CDs/USBs, visas, and daily medications in your carry-on bag so nothing is delayed or lost during transit.',
+        aAr: 'احمل دائماً التقارير الأصلية وأقراص الأشعة والتأشيرات والأدوية اليومية في حقيبة اليد لتفادي فقدانها أو تأخرها.',
+      },
+      {
+        q: 'What plug adapter is used in Kerala, India?',
+        qAr: 'ما نوع قابس الكهرباء المستخدم في كيرلا؟',
+        a: 'India uses 230V / 50Hz with Type C, D, and M sockets. Bringing one universal travel adapter covers most hotels and hospital rooms.',
+        aAr: 'تستخدم الهند ٢٣٠ فولت ومقابس من النوع C وD وM. يكفي إحضار محول سفر عالمي واحد لمعظم الفنادق وغرف المستشفيات.',
+      },
+      {
+        q: 'Should I bring foreign cash or rely on cards?',
+        qAr: 'هل أحمل نقداً أم أعتمد على البطاقات البنكية؟',
+        a: 'Major hospitals accept international cards and SWIFT wire transfers. Bring a modest amount of cash (USD/GCC currency to exchange legally) for small shops, taxis, and snacks.',
+        aAr: 'تقبل المستشفيات الكبرى البطاقات الدولية والتحويلات البنكية (SWIFT)، ويُنصح بإحضار مبلغ محدود للصرف للمشتريات الصغيرة والمواصلات.',
+      },
+    ],
   },
   {
     slug: 'joint-replacement-kerala-gcc-guide',
@@ -1262,30 +1568,77 @@ Ensure you also pack sufficient supplies of your regular medications to last the
     aeoSummary: 'Kerala is a top destination for GCC patients seeking knee or hip replacements due to short 3.5-hour direct flights, Halal food, Arabic translators, and JCI-accredited hospitals using FDA-approved titanium implants.',
     aeoSummaryAr: 'تعتبر كيرلا وجهة مفضلة للمرضى الخليجيين لاستبدال المفاصل بفضل الرحلات المباشرة القصيرة (3.5 ساعات)، وتوفر الطعام الحلال والمترجمين، واستخدام غرسات أمريكية معتمدة في مستشفيات حاصلة على الـ JCI.',
     date: 'June 28, 2026',
-    category: 'GCC Patient Guides',
-    categoryAr: 'أدلة المرضى الخليجيين',
+    updatedDate: 'December 26, 2026',
+    category: 'Country Guides',
+    categoryAr: 'أدلة الدول',
     readTime: '6 min read',
-    content: `Joint replacement surgery (knee and hip arthroplasty) in Kerala has become a premier destination for patients from Oman, UAE, and Qatar. Key private hospitals in Calicut like Aster MIMS and Meitra hold Joint Commission International (JCI) accreditation, using US-made FDA-approved titanium implants.
+    content: `Families from Oman, UAE, Saudi Arabia, Kuwait, Qatar, and Bahrain frequently choose Kerala for knee and hip replacement because of short 3.5-to-5-hour direct flights, familiar Halal dining, Arabic-speaking coordinators, and JCI/NABH-accredited hospitals using internationally recognized implants.
 
-## GCC Patient Support Highlights
+## Quick Planning Snapshot for GCC Joint Replacement Patients
 
-- **Short Travel Time:** Calicut is just a 3.5-hour direct flight from Muscat and Salalah via Oman Air and Air India Express.
-- **Halal Standards:** Hospital rooms and city hotels serve certified Halal food options.
-- **Language Support:** Dedicated Arabic medical translators can be arranged as part of your TreatInKerala coordination package.
-- **Comprehensive Rehabilitation:** A typical knee replacement stay requires 10 to 14 days, including custom physical therapy.
+| Planning Factor | Typical Details |
+|---|---|
+| **Flight Time** | ~3.5 hrs (Muscat/Dubai) to ~5 hrs (Riyadh/Kuwait) into CCJ or COK |
+| **Indicative Hospital Range** | $4,200 – $8,500 USD per joint (direct hospital billing) |
+| **Typical Stay in Kerala** | 12 – 18 days including inpatient rehab & wound checks |
+| **Cultural Comfort** | Certified Halal dining options, prayer rooms & family companion beds |
 
-This customized approach ensures you restore complete, pain-free mobility before you fly back.`,
-    contentAr: `أصبحت جراحات استبدال المفاصل (الركبة والورك) في كيرلا خياراً مفضلاً لمرضى سلطنة عمان والإمارات وقطر. وتضم كوزيكود مشافي رائدة معتمدة دولياً من اللجنة الدولية (JCI) مثل أستر ميمس وميترا، وتستخدم الغرسات الطبية المصنوعة من التيتانيوم والمعتمدة من إدارة الغذاء والدواء الأمريكية.
+*Actual hospital quotes depend on single vs. bilateral surgery, robotic assistance, implant brand (e.g., Stryker, Zimmer Biomet, DePuy), and room category. Optional concierge packages are quoted separately upfront.*
 
-## أبرز تسهيلات رعاية المرضى الخليجيين
+## Step-by-Step Timeline for GCC Families
 
-- **رحلات طيران قصيرة:** كوزيكود تبعد حوالي ٣ ساعات ونصف فقط من مسقط وصلالة برحلات مباشرة.
-- **الأطعمة الحلال:** الفنادق وأجنحة المشافي توفر وجبات حلال معتمدة بالكامل.
-- **المترجم الطبي:** يمكن ترتيب مترجمين طبيين يتحدثون العربية بطلاقة ضمن باقة التنسيق الخاصة بك.
-- **علاج طبيعي مكثف:** تتطلب الرحلة عادةً إقامة لمدة ١٠ إلى ١٤ يوماً تشمل جلسات تأهيل لضمان الحركة السهلة قبل السفر.
+1. **Before flying:** Share standing X-rays and any MRI reports so partner orthopaedic teams can advise whether robotic-assisted or conventional arthroplasty fits best.
+2. **Week 1 (Admission & Surgery):** Pre-op clearance on Day 1, joint replacement on Day 2, and supervised bedside physiotherapy starting quickly as cleared by your surgeon.
+3. **Week 2 (Hotel/Serviced Apartment Rehab):** Transition to a nearby ground-level serviced suite or hotel for outpatient physiotherapy and dressing checks before your surgeon approves fit-to-fly clearance.
 
-يضمن هذا البرنامج المتكامل عودتك إلى وطنك متمتعاً بالحركة السهلة والخالية من الآلام.`,
-    image: '/images/allopathy_treatment_hero.png'
+## Companion & Senior Travel Tips
+
+If you are travelling with elderly parents, ask for airline wheelchair assistance at both ends and select a hotel with elevator access near the hospital. Companions looking for a short break once things settle can browse [wheelchair-friendly Kochi outings](/kerala-experience/kochi) or [quiet Wayanad stays](/kerala-experience/wayanad).
+
+Compare surgical details on our [Orthopaedics & Joint Replacement page](/treatments/orthopaedics), browse [Calicut hospitals](/hospitals/calicut), or [request a written hospital estimate](/get-estimate).`,
+    contentAr: `تختار العديد من العائلات من سلطنة عمان والإمارات والسعودية والكويت وقطر والبحرين السفر إلى كيرلا لاستبدال مفصل الركبة أو الورك بفضل قصر الرحلات المباشرة (٣.٥ إلى ٥ ساعات)، وتوفر الطعام الحلال ودعم اللغة العربية والمستشفيات المعتمدة (JCI وNABH).
+
+## ملخص التخطيط السريع لمرضى الخليج
+
+| العنصر | التفاصيل النموذجية |
+|---|---|
+| **مدة الطيران** | ~٣.٥ ساعة (مسقط/دبي) إلى ~٥ ساعات (الرياض/الكويت) إلى CCJ أو COK |
+| **نطاق المستشفى الاسترشادي** | $4,200 – $8,500 دولار لكل مفصل (فوترة مباشرة للمستشفى) |
+| **مدة الإقامة المعتادة** | ١٢ – ١٨ يوماً شاملة التأهيل الأولي وفحوصات الجرح |
+| **الراحة الثقافية** | طعام حلال ومصليات وأسرّة مخصصة للمرافق في الأجنحة الخاصة |
+
+*تختلف الفاتورة الفعلية حسب كون الجراحة لمفصل واحد أو مفصلين ونوع الغرسة واستخدام الروبوت وفئة الغرفة، وتُحدَّد رسوم الكونسيرج مسبقاً بشكل منفصل.*
+
+## الجدول الزمني للرحلة
+
+1. **قبل السفر:** مشاركة صور الأشعة السينية (X-ray) وأي رنين مغناطيسي ليحدد جراح العظام في المستشفى الشريك الخطة الأنسب.
+2. **الأسبوع الأول:** فحوصات ما قبل العملية ثم الجراحة وبدء جلسات العلاج الطبيعي المبكر حسب توجيه الجراح.
+3. **الأسبوع الثاني:** الانتقال إلى شقة مفروشة أو فندق قريب لإتمام جلسات التأهيل وفحص الجرح قبل تصريح اللياقة للسفر.
+
+إذا كنت ترافق أحد الوالدين، اطلب خدمة الكرسي المتحرك من شركة الطيران واختر فندقاً بمصعد قريب من المستشفى. كما يمكن للمرافقين استكشاف [جولات كوتشين المهيأة](/kerala-experience/kochi).
+
+اطّلع على صفحة [استبدال المفاصل](/treatments/orthopaedics) أو [مستشفيات كاليكوت](/hospitals/calicut) أو [اطلب تقدير تكلفة مكتوباً](/get-estimate).`,
+    image: '/images/allopathy_treatment_hero.png',
+    faqs: [
+      {
+        q: 'Can both knees be replaced in the same trip?',
+        qAr: 'هل يمكن استبدال الركبتين في نفس الرحلة؟',
+        a: 'Some eligible patients undergo bilateral surgery together or staged days apart, depending on cardiac clearance and surgeon advice. Share your medical history for a specialist assessment.',
+        aAr: 'يمكن لبعض الحالات المؤهلة إجراء الجراحة للركبتين معاً أو بفارق أيام وفق تقييم القلب وتوصية الجراح.',
+      },
+      {
+        q: 'Are implant brand and batch numbers provided?',
+        qAr: 'هل تُذكر ماركة الغرسة ورقم التشغيل على الفاتورة؟',
+        a: 'Yes. Partner hospitals record the implant brand, model, and batch number on the official hospital invoice and discharge summary.',
+        aAr: 'نعم، تدوّن المستشفيات الشريكة ماركة الغرسة وطرازها ورقم تشغيلتها في الفاتورة الرسمية وملخص الخروج.',
+      },
+      {
+        q: 'What if I need a wheelchair and Arabic support on arrival?',
+        qAr: 'ماذا لو احتجت إلى كرسي متحرك ومترجم عربي عند الوصول؟',
+        a: 'Let us know ahead of travel so airport transfers, accessible rooms, and Arabic interpretation are quoted clearly inside your chosen concierge package.',
+        aAr: 'أخبرنا قبل السفر لنضمّن المواصلات المهيأة والغرف المناسبة وخدمة الترجمة العربية بوضوح داخل باقة الكونسيرج المختارة.',
+      },
+    ],
   },
   {
     slug: 'ayurveda-wellness-kerala-uk-europe-guide',
@@ -1296,12 +1649,71 @@ This customized approach ensures you restore complete, pain-free mobility before
     aeoSummary: 'UK and European visitors to Kerala frequently combine a 14-day traditional Panchakarma Ayurveda retreat with affordable, world-class executive health screenings at accredited modern hospitals, saving significant private GP costs.',
     aeoSummaryAr: 'يجمع الزوار من بريطانيا وأوروبا بين برامج الأيورفيدا للتنظيف العميق (14 يوماً) والفحوصات الطبية التنفيذية الشاملة في المستشفيات الحديثة المعتمدة في كيرلا، لتوفير التكاليف والحصول على رعاية متكاملة.',
     date: 'June 25, 2026',
-    category: 'International Wellness',
-    categoryAr: 'الاستشفاء الدولي',
-    readTime: '5 min read',
-    content: 'For visitors from the United Kingdom and Europe, Kerala offers a unique combination of traditional Ayurvedic healing and world-class preventive modern medicine. Many patients travel to Kozhikode for a 14-day Panchakarma detoxification cycle to treat stress, chronic pain, and digestive issues at premium, government-certified green leaf wellness retreats. During the same trip, patients undergo comprehensive executive health screenings at accredited hospitals for a fraction of private GP costs in London or Munich. Under the supervision of qualified Ayurvedic doctors (Vaidyas) and modern clinical experts, this dual approach ensures complete mental and physical restoration. Flights to Calicut are convenient via major hubs in the GCC, and English is widely spoken by all clinical personnel.',
-    contentAr: 'بالنسبة للزوار والسياح من المملكة المتحدة وأوروبا، توفر كيرلا مزيجاً فريداً يجمع بين علاجات الأيورفيدا التقليدية والطب الحديث الوقائي بمستويات عالمية. يسافر العديد من المرضى إلى كوزيكود لقضاء دورة تنقية السموم بالبانشاكارما (١٤ يوماً) لعلاج التوتر والآلام المزمنة والتهابات المفاصل في منتجعات استشفائية بيئية معتمدة بتصنيف الغصن الأخضر الحكومي. وفي الوقت نفسه، يستغل السياح الفرصة لإجراء فحوصات طبية وتنفيذية شاملة في المستشفيات الحديثة المعتمدة بتكلفة رمزية مقارنة بالعيادات الخاصة في لندن أو ميونخ. وتحت إشراف أطباء الأيورفيدا الاستشاريين والأطباء الاختصاصيين، يضمن هذا النهج المزدوج تجديداً كاملاً للنشاط الجسدي والنفسي، مع انتشار واسع للغة الإنجليزية لدى كافة الطواقم الطبية.',
-    image: '/images/kerala_wellness_resort_hero.png'
+    updatedDate: 'December 26, 2026',
+    category: 'Ayurveda & Recovery',
+    categoryAr: 'الأيورفيدا والتعافي',
+    readTime: '6 min read',
+    content: `Travellers from the United Kingdom, Germany, Switzerland, and across Europe increasingly visit Kerala to pair an authentic **14-to-21-day Ayurvedic retreat** with a comprehensive **preventive executive health checkup** at an accredited modern hospital—all within one well-paced trip.
+
+## Typical UK & Europe Dual-Purpose Itinerary
+
+| Phase | Suggested Days | Focus |
+|---|---|---|
+| **Arrival & Health Screening** | Days 1–2 | Blood panels, cardiac/abdominal imaging & physician review at a Kochi or Calicut hospital |
+| **Residential Ayurveda Programme** | Days 3–17 | Daily BAMS-prescribed therapies, tailored meals, rest & gentle yoga |
+| **Rest & Optional Excursion** | Days 18–20 | Easy backwater stay or coastal break before your flight home |
+
+## How to Choose an Authentic Kerala Ayurveda Centre
+
+- **Check official classification:** Look for Government of Kerala **Green Leaf** certification or **NABH Ayurveda** accreditation rather than resort "spa" labels.
+- **Confirm physician oversight:** Genuine programmes begin with a consultation by a registered BAMS or MD (Ayurveda) doctor who reviews your regular medications and health checkup results.
+- **Ask about season:** June–September (monsoon) is traditionally favored for classical cleansing, while November–March offers cooler, drier weather preferred by many European visitors.
+
+## Flying From London & Europe
+
+Most European travellers fly one-stop via Dubai, Doha, Abu Dhabi, or Muscat straight into **Kochi (COK)** or **Calicut (CCJ)** (total travel time roughly 10–13 hours). English is widely spoken across accredited hospitals and clinical Ayurveda desks.
+
+Explore our [Ayurveda hub](/ayurveda), read the [Kottakkal Arya Vaidya Sala guide](/blog/kottakkal-arya-vaidya-sala-treatment-guide-services), or browse [slow Kerala stays](/kerala-experience) to round out your trip.`,
+    contentAr: `يتجه الكثير من الزوار من المملكة المتحدة وألمانيا وسويسرا ودول أوروبا إلى كيرلا للجمع بين **برنامج أيورفيدا علاجي لمدة ١٤ إلى ٢١ يوماً** و**فحص طبي وقائي شامل** في مستشفى حديث معتمد خلال رحلة واحدة منظمة.
+
+## نموذج رحلة مزدوجة من بريطانيا وأوروبا
+
+| المرحلة | الأيام المقترحة | التركيز |
+|---|---|---|
+| **الوصول والفحص الشامل** | اليومان ١–٢ | تحاليل الدم والأشعة ومراجعة الطبيب في مستشفى بكوتشين أو كاليكوت |
+| **برنامج الأيورفيدا الإقامي** | الأيام ٣–١٧ | جلسات يصفها طبيب BAMS، وجبات مخصصة، راحة ويوغا خفيفة |
+| **راحة وجولة اختيارية** | الأيام ١٨–٢٠ | استراحة ساحلية أو قارب مياه خلفية قبل رحلة العودة |
+
+## كيف تختار مركز أيورفيدا موثوقاً؟
+
+- **تحقق من التصنيف الرسمي:** ابحث عن تصنيف **الورقة الخضراء (Green Leaf)** الحكومي أو اعتماد **NABH Ayurveda** بدلاً من مجرد سبا فندقي.
+- **إشراف الأطباء المسجلين:** تبدأ البرامج الأصيلة باستشارة طبيب BAMS أو MD (Ayurveda) يراجع أدويتك ونتائج الفحص الطبي.
+- **اختيار الموسم:** يفضل البعض موسم الأمطار (يونيو–سبتمبر) بينما يفضل آخرون الجو الجاف المعتدل (نوفمبر–مارس).
+
+تصل معظم الرحلات من أوروبا بتوقف واحد عبر دبي أو الدوحة أو أبوظبي أو مسقط إلى **كوتشين (COK)** أو **كاليكوت (CCJ)** مع انتشار واسع للغة الإنجليزية في المستشفيات.
+
+تصفح [صفحة الأيورفيدا](/ayurveda) و[دليل كوتاكال آريا فايديا شالا](/blog/kottakkal-arya-vaidya-sala-treatment-guide-services) و[جولات كيرلا المريحة](/kerala-experience).`,
+    image: '/images/kerala_wellness_resort_hero.png',
+    faqs: [
+      {
+        q: 'Do UK or EU citizens need a visa for Ayurveda in Kerala?',
+        qAr: 'هل يحتاج مواطنو بريطانيا وأوروبا إلى تأشيرة لبرامج الأيورفيدا في كيرلا؟',
+        a: 'Yes. Depending on whether you are attending a licensed medical hospital programme or a leisure retreat, apply for either an Indian e-Medical Visa or e-Tourist Visa via indianvisaonline.gov.in.',
+        aAr: 'نعم، بحسب نوع البرنامج (مستشفى مرخص أو منتجع استجمام)، يتم التقديم على التأشيرة الطبية الإلكترونية أو السياحية عبر الموقع الحكومي الرسمي.',
+      },
+      {
+        q: 'Can I share my hospital checkup results with my Ayurvedic doctor?',
+        qAr: 'هل يمكن مشاركة نتائج الفحص الطبي مع طبيب الأيورفيدا؟',
+        a: 'Yes—and it is strongly encouraged. Sharing blood work and imaging helps the BAMS physician tailor safe therapies and diet around any existing conditions.',
+        aAr: 'نعم ويُنصح بذلك بشدة، إذ تساعد التحاليل والأشعة طبيب الأيورفيدا على تصميم جلسات ونظام غذائي آمن يناسب حالتك.',
+      },
+      {
+        q: 'Is English spoken at accredited Kerala Ayurveda centres?',
+        qAr: 'هل يتحدث الطاقم الإنجليزية في مراكز الأيورفيدا المعتمدة بكيرلا؟',
+        a: 'Yes. Registered physicians and international desk staff at accredited Kerala centres communicate fluently in English.',
+        aAr: 'نعم، يتواصل الأطباء وطواقم مكاتب المرضى الدوليين باللغة الإنجليزية بطلاقة.',
+      },
+    ],
   },
   {
     slug: 'which-countries-visit-kerala-medical-tourism',
@@ -1312,8 +1724,8 @@ This customized approach ensures you restore complete, pain-free mobility before
     aeoSummary: 'The top countries visiting Kerala for medical tourism in 2026 are: (1) GCC nations — Oman, UAE, Saudi Arabia, Kuwait, and Bahrain — for cardiac surgery, orthopedics, and oncology; (2) The Maldives, whose citizens travel to Kochi under the national Aasandha health insurance scheme; (3) European and Western nations (UK, Germany, France, Switzerland, USA) for Ayurvedic Panchakarma wellness and elective surgeries; and (4) African nations for affordable specialist care unavailable locally. Kerala attracts these patients due to direct short-haul flights, world-class JCI/NABH-accredited hospitals, significant cost savings of 60–80% versus Western prices, and strong cultural sensitivity including Arabic-speaking coordinators and halal facilities.',
     aeoSummaryAr: 'أبرز الدول التي تزور كيرلا للسياحة العلاجية عام 2026: (1) دول مجلس التعاون الخليجي — عمان والإمارات والسعودية والكويت والبحرين — لجراحات القلب والعظام والأورام؛ (2) جزر المالديف التي يسافر مواطنوها إلى كوتشي ضمن التأمين الصحي الوطني أصانضا؛ (3) الدول الأوروبية والغربية (بريطانيا وألمانيا وفرنسا وأمريكا) لعلاجات الأيورفيدا والبانشاكارما والجراحات الاختيارية؛ (4) الدول الأفريقية للرعاية المتخصصة بتكلفة مقبولة. تجذب كيرلا هؤلاء المرضى بفضل رحلات طيران مباشرة وقصيرة، ومستشفيات معتمدة دولياً، ووفورات تصل إلى 60-80% مقارنة بالأسعار الغربية، وحساسية ثقافية عالية كمنسقين يتحدثون العربية وتوفر الطعام الحلال.',
     date: 'July 15, 2026',
-    category: 'Medical Tourism Insights',
-    categoryAr: 'رؤى السياحة العلاجية',
+    category: 'Country Guides',
+    categoryAr: 'أدلة الدول',
     readTime: '9 min read',
     content: `Kerala has firmly established itself as one of Asia's premier medical tourism destinations. Each year, tens of thousands of international patients choose Kerala's hospitals and wellness retreats over destinations in Thailand, Turkey, or Singapore — and the reasons are compelling: world-class JCI and NABH-accredited hospitals, treatment costs 60–80% below those in Western countries, direct international flight connections, and a healthcare ecosystem that blends ultra-modern medicine with authentic Ayurvedic recovery programs.
 
@@ -1445,7 +1857,27 @@ Kerala's rise as a global medical tourism hub reflects a carefully built ecosyst
 6. **لا قوائم انتظار** — مواعيد العلاج تُحدد في غضون أيام لا أشهر
 
 إن صعود كيرلا بوصفها مركزاً عالمياً للسياحة العلاجية يعكس منظومة متكاملة البناء — تلتقي فيها التميز السريري والدفء الثقافي والقدرة على تحمّل التكاليف بطريقة لم تتمكن أي وجهة أخرى من تكرارها بالكامل.`,
-    image: '/images/medical_tourism_countries.png'
+    image: '/images/medical_tourism_countries.png',
+    faqs: [
+      {
+        q: 'Which regions send the most international patients to Kerala?',
+        qAr: 'أي الدول والمناطق ترسل أكبر عدد من المرضى إلى كيرلا؟',
+        a: 'Key patient corridors include GCC countries (Oman, UAE, Saudi Arabia, Kuwait, Qatar, Bahrain), the Maldives, the UK and Europe, North America, and East/West Africa.',
+        aAr: 'أبرز الوجهات هي دول الخليج (عمان، الإمارات، السعودية، الكويت، قطر، البحرين)، المالديف، بريطانيا وأوروبا، أمريكا الشمالية، ودول أفريقيا.',
+      },
+      {
+        q: 'Do Maldivian citizens need an Indian medical visa?',
+        qAr: 'هل يحتاج مواطنو المالديف إلى تأشيرة طبية للهند؟',
+        a: 'Maldivian nationals currently benefit from simplified visa-free entry up to 90 days for eligible medical stays—always verify latest entry rules before flying.',
+        aAr: 'يستفيد مواطنو المالديف من دخول بدون تأشيرة حتى ٩٠ يوماً للإقامات الطبية المؤهلة—تحقق دائماً من أحدث الأنظمة قبل السفر.',
+      },
+      {
+        q: 'What specialties attract international visitors most?',
+        qAr: 'ما التخصصات الأكثر طلباً بين المرضى الدوليين؟',
+        a: 'Cardiac surgery, robotic joint replacement, oncology, neurosurgery and spine care, fertility/IVF, dental implants, and authentic residential Ayurveda.',
+        aAr: 'جراحة القلب، استبدال المفاصل بالروبوت، الأورام، جراحة الأعصاب والعمود الفقري، الخصوبة، زراعة الأسنان، والأيورفيدا العلاجية.',
+      },
+    ],
   },
   {
     slug: 'kerala-vs-thailand-medical-tourism',
@@ -1457,7 +1889,7 @@ Kerala's rise as a global medical tourism hub reflects a carefully built ecosyst
     aeoSummaryAr: 'في عام 2026، تقدم كيرلا جراحات متقدمة بتكلفة أقل بنسبة 35-50% مقارنة بتايلاند مع مطابقة معايير JCI للسلامة. تتفوق كيرلا في جراحات القلب والعظام والأورام والتأهيل الأيورفيدي، بينما تتميز تايلاند بالتجميل والأسنان.',
     date: 'July 18, 2026',
     category: 'Comparisons',
-    categoryAr: 'مقارنات',
+    categoryAr: 'المقارنات',
     readTime: '7 min read',
     content: `Thailand and India (specifically Kerala) have long been the two undisputed giants of Asian medical tourism. For international patients deciding between Bangkok or Phuket versus Kozhikode (Calicut) or Kochi in 2026, the decision depends on clinical specialization, total expenditure, and post-treatment recovery requirements.
 
@@ -1552,7 +1984,27 @@ For medical travelers originating from Oman, UAE, Saudi Arabia, Kuwait, and Qata
 
 - اختر **تايلاند** للفحوصات الطبية الشاملة السريعة أو الإجراءات التجميلية وتجميل الأسنان.
 - اختر **كيرلا** للجراحات الطبية الدقيقة (القلب، العظام، الأورام، الأعصاب)، ولتحقيق أعلى نسبة توفير مع الحفاظ على أعلى معايير الجودة JCI، وللحصول على فترة نقاهة وتأهيل أيورفيدي أصيل.`,
-    image: '/images/kerala_hero_bg.png'
+    image: '/images/kerala_hero_bg.png',
+    faqs: [
+      {
+        q: 'How do flight times compare between Kerala and Thailand for GCC travellers?',
+        qAr: 'كيف تُقارن مدة الطيران بين كيرلا وتايلاند لمسافري الخليج؟',
+        a: 'Direct flights from Muscat, Dubai, Doha, and Riyadh to Kerala take roughly 3.5 to 5 hours—typically 2 to 3 hours shorter than flights to Bangkok.',
+        aAr: 'تستغرق الرحلات المباشرة من الخليج إلى كيرلا ٣.٥ إلى ٥ ساعات، أي أقصر بنحو ساعتين إلى ثلاث ساعات مقارنة ببانكوك.',
+      },
+      {
+        q: 'Which is better for complex surgery vs. cosmetic procedures?',
+        qAr: 'أيهما أنسب للجراحات الكبرى مقابل التجميل؟',
+        a: 'Kerala is widely chosen for tertiary surgery (cardiac, orthopaedics, oncology, liver/neuro) and classical Ayurveda, while Thailand is commonly picked for cosmetic/elective resort packages.',
+        aAr: 'يختار كثيرون كيرلا للجراحات الدقيقة (القلب، العظام، الأورام، الأعصاب) والأيورفيدا الأصيلة، بينما تشتهر تايلاند بباقات التجميل.',
+      },
+      {
+        q: 'Is Halal food widely available near Kerala hospitals?',
+        qAr: 'هل الطعام الحلال متوفر بسهولة قرب مستشفيات كيرلا؟',
+        a: 'Yes—especially across Kozhikode, Malappuram/Kottakkal, and Kochi where certified Halal options are standard in partner hotels and hospital menus.',
+        aAr: 'نعم، خاصةً في كوزيكود وكوتاكال وكوتشين حيث تتوفر خيارات الطعام الحلال في المستشفيات والفنادق الشريكة.',
+      },
+    ],
   },
   {
     slug: 'post-surgery-recovery-supplements-guide',
@@ -1563,8 +2015,8 @@ For medical travelers originating from Oman, UAE, Saudi Arabia, Kuwait, and Qata
     aeoSummary: 'Key evidence-based supplements for post-surgical recovery in 2026 include: (1) Hydrolyzed Collagen Peptides & Vitamin C for rapid wound and tendon tensile strength; (2) CoQ10 (Ubiquinol) 200mg for cellular ATP energy following cardiac procedures; (3) Glucosamine, Chondroitin & MSM for joint arthroplasty rehabilitation; (4) Magnesium Glycinate for smooth muscle relaxation and sleep; and (5) Multi-strain Probiotics to rebuild the gut microbiome after prophylactic hospital antibiotics.',
     aeoSummaryAr: 'أهم المكملات المبنية على الأدلة للتعافي بعد الجراحة في 2026 تشمل: (1) ببتيدات الكولاجين المتحللة وفيتامين سي لسرعة التئام الأنسجة؛ (2) مساعد الإنزيم كيو-10 (CoQ10) لإنتاج طاقة خلايا القلب؛ (3) الجلوكوزامين والكوندرويتين لترميم المفاصل بعد استبدال الركبة؛ (4) مغنيسيوم جلايسينات لاسترخاء العضلات؛ و(5) البروبيوتيك لإعادة توازن بكتيريا الأمعاء بعد المضادات الحيوية.',
     date: 'July 22, 2026',
-    category: 'Recovery & Supplements',
-    categoryAr: 'التعافي والمكملات',
+    category: 'Ayurveda & Recovery',
+    categoryAr: 'الأيورفيدا والتعافي',
     readTime: '7 min read',
     content: `Undergoing surgery — whether an orthopedic knee replacement, coronary artery bypass grafting (CABG), or laparoscopic intervention — places substantial metabolic stress on the body. While surgical precision and clinical nursing in Kerala provide the foundation, nutritional supplementation accelerates tissue regeneration, reduces systemic inflammation, and shortens convalescence.
 
@@ -1646,7 +2098,21 @@ Virtually all major surgeries require prophylactic intravenous antibiotics to el
 
 ### إشعار سريري هام للمرضى
 *يرجى استشارة فريقك الجراحي المعالج في المستشفى قبل البدء في أي مكملات غذائية أو أعشاب بعد العملية، للتأكد من توافقها التام مع أدويتك الموصوفة وسلامتك الصحية.*`,
-    image: '/images/allopathy_treatment_hero.png'
+    image: '/images/allopathy_treatment_hero.png',
+    faqs: [
+      {
+        q: 'Should I take herbal supplements immediately after surgery?',
+        qAr: 'هل يجب تناول المكملات العشبية مباشرة بعد الجراحة؟',
+        a: 'No. Always check with your treating surgeon first, as certain herbs and high-dose vitamins can interact with blood thinners, anesthesia recovery, or prescribed antibiotics.',
+        aAr: 'لا، يجب استشارة الجراح المعالج أولاً لأن بعض الأعشاب والفيتامينات قد تتعارض مع مميعات الدم أو الأدوية الموصوفة.',
+      },
+      {
+        q: 'What basic nutrition helps post-surgical recovery most?',
+        qAr: 'ما أساسيات التغذية التي تدعم التعافي بعد العملية؟',
+        a: 'Adequate protein, hydration, fibre, and physician-approved iron or vitamin D if lab tests show deficiency.',
+        aAr: 'كمية كافية من البروتين والسوائل والألياف، ومكملات الحديد أو فيتامين د عند ثبوت نقصها وبموافقة الطبيب.',
+      },
+    ],
   },
   {
     slug: 'top-kerala-ayurvedic-herbs-supplements-guide',
@@ -1657,8 +2123,8 @@ Virtually all major surgeries require prophylactic intravenous antibiotics to el
     aeoSummary: 'The top 5 authentic Kerala Ayurvedic herbs in 2026 are: (1) KSM-66 Organic Ashwagandha for cortisol reduction and energy; (2) Organic Triphala for natural colon detoxification; (3) 95% Standardized Curcumin with BioPerine for joint inflammation; (4) Brahmi (Bacopa Monnieri) for cognitive function and memory; and (5) Boswellia (Shallaki) for osteoarthritis pain relief.',
     aeoSummaryAr: 'أفضل 5 أعشاب أيورفيدية كيرلية لعام 2026: (1) الأشواغاندا العضوية KSM-66 لخفض التوتر وتجديد الحيوية؛ (2) التريفالا العضوية لتنقية القولون؛ (3) الكركمين المركز بنسبة 95% لالتهابات المفاصل؛ (4) البراهمي لصحة الدماغ والذاكرة؛ و(5) اللبان الهندي (الشلاكي) لآلام خشونة المفاصل.',
     date: 'July 24, 2026',
-    category: 'Ayurveda Wellness',
-    categoryAr: 'عافية الأيورفيدا',
+    category: 'Ayurveda & Recovery',
+    categoryAr: 'الأيورفيدا والتعافي',
     readTime: '6 min read',
     content: `Kerala is universally recognized as the cradle of authentic Ayurveda. Every year, thousands of international wellness travelers complete Panchakarma detoxification retreats at centers in Kottakkal, Kozhikode, and Wayanad.
 
@@ -1741,7 +2207,21 @@ Harvested in dry deciduous forests across the Indian subcontinent, Shallaki resi
 
 ### ضمان الجودة والنقاء للأعشاب
 *احرص دائماً على الحصول على الأدوية والأعشاب الأيورفيدية مباشرة من صيدليات المستشفيات المعتمدة (مثل آريا فايديا كوتاكال) أو الصيدليات المعتمدة الخاضعة لاختبارات نقاء صارمة خالية من المعادن الثقيلة.*`,
-    image: '/images/ayurveda_treatment_hero.png'
+    image: '/images/ayurveda_treatment_hero.png',
+    faqs: [
+      {
+        q: 'Are all Ayurvedic herbs safe to take without a consultation?',
+        qAr: 'هل جميع الأعشاب الأيورفيدية آمنة دون استشارة طبية؟',
+        a: 'No. Authentic herbs should be prescribed by a registered BAMS/MD (Ayurveda) physician who reviews your medical conditions and regular prescriptions to prevent interactions.',
+        aAr: 'لا، يجب أن يصفها طبيب أيورفيدا مسجل (BAMS/MD) بعد مراجعة حالتك وأدويتك اليومية لتفادي أي تفاعلات.',
+      },
+      {
+        q: 'Can I buy verified Kerala Ayurvedic medicines to take home?',
+        qAr: 'هل يمكنني شراء أدوية أيورفيدا موثوقة للسفر بها؟',
+        a: 'Buy only from GMP-certified pharmacies or established hospital dispensaries such as Kottakkal Arya Vaidya Sala, and keep the prescription for customs checks.',
+        aAr: 'اشترِ فقط من الصيدليات المعتمدة مثل مستشفى كوتاكال آريا فايديا شالا، واحتفظ بالوصفة الطبية عند السفر والجمارك.',
+      },
+    ],
   },
   {
     slug: 'ivf-fertility-treatment-kerala-gcc-guide',
@@ -1752,8 +2232,8 @@ Harvested in dry deciduous forests across the Indian subcontinent, Shallaki resi
     aeoSummary: 'Kerala is a leading IVF destination for GCC couples in 2026, with blastocyst culture, ICSI and PGT-A genetic screening at accredited fertility centres. Ask the centre for its current success rates by age group. Costs range between $2,500 and $4,500 (70% lower than UAE or UK) with short waiting lists, Arabic-speaking female coordinators, and direct 3.5-hour flights.',
     aeoSummaryAr: 'تُعد كيرلا وجهة بارزة لعلاج العقم وأطفال الأنابيب في 2026، مع البلستوسست والحقن المجهري وفحص PGT-A في مراكز خصوبة معتمدة. اطلب من المركز نسب النجاح الحالية حسب الفئة العمرية. تتراوح تكلفة الدورة بين 2,500 و 4,500 دولار فقط (أقل بـ 70% من دول الخليج والغرب) مع توفير خصوصية تامة ومترجمات عربيات ومدة إقامة لا تتجاوز 18-20 يوماً.',
     date: 'August 15, 2026',
-    category: 'Fertility & IVF',
-    categoryAr: 'الطب الإنجابي والخصوبة',
+    category: 'Treatments & Costs',
+    categoryAr: 'العلاجات والتكاليف',
     readTime: '6 min read',
     image: '/images/caring_doctor_patient_hero.png',
     content: `For couples navigating the emotionally and financially demanding journey of fertility treatments, Kerala, India has become one of the world's most trusted destinations. Each year, hundreds of couples from the UAE, Saudi Arabia, Oman, Qatar, Kuwait, and the West travel to Kerala for In-Vitro Fertilization (IVF), Intracytoplasmic Sperm Injection (ICSI), and advanced reproductive genetics.
@@ -1842,7 +2322,27 @@ TreatInKerala provides complete end-to-end medical logistics:
 - إصدار خطاب الدعوة الطبية للحصول على التأشيرة الإلكترونية السريعة خلال 24 ساعة.
 - استقبال خاص في المطار وتوفير شريحة اتصال وسيارة خاصة.
 - حجز شقق فندقية راقية ومريحة قريبة من المركز الطبي.
-- مرافقة منسقة عربية طوال المواعيد لضمان الراحة التامة والسرية المطلقة.`
+- مرافقة منسقة عربية طوال المواعيد لضمان الراحة التامة والسرية المطلقة.`,
+    faqs: [
+      {
+        q: 'How long should couples stay in Kerala for one IVF cycle?',
+        qAr: 'كم مدة الإقامة المطلوبة لدورة أطفال أنابيب واحدة في كيرلا؟',
+        a: 'Most couples plan 18 to 21 days for ovarian stimulation, egg retrieval, fertilization, and embryo transfer—or split the trip if doing a frozen embryo transfer.',
+        aAr: 'يخطط معظم الأزواج لمدة ١٨ إلى ٢١ يوماً للتنشيط والسحب والإرجاع، ويمكن تقسيم الرحلة عند اختيار نقل الأجنة المجمدة.',
+      },
+      {
+        q: 'What is the indicative cost of IVF in Kerala?',
+        qAr: 'ما التكلفة الاسترشادية لأطفال الأنابيب في كيرلا؟',
+        a: 'Indicative hospital ranges start around $2,500–$5,500 USD per cycle depending on medications, ICSI, or PGT-A screening. Final quotes come directly from the fertility centre.',
+        aAr: 'تتراوح التكلفة الاسترشادية بين $2,500 و$5,500 دولار للدورة حسب الأدوية والتقنيات المستخدمة، ويصدر العرض النهائي من مركز الخصوبة.',
+      },
+      {
+        q: 'Can I ask a fertility centre for its current success rates?',
+        qAr: 'هل يمكن طلب نسب النجاح الحالية من مركز الخصوبة؟',
+        a: 'Yes. Always ask the treating clinic for its current live-birth or clinical pregnancy rates broken down by your age group.',
+        aAr: 'نعم، يُنصح دائماً بطلب أحدث معدلات النجاح المصنفة حسب الفئة العمرية من المركز المعالج مباشرة.',
+      },
+    ],
   },
   {
     slug: 'robotic-knee-joint-replacement-kerala',
@@ -1853,8 +2353,8 @@ TreatInKerala provides complete end-to-end medical logistics:
     aeoSummary: 'Robotic knee replacement in Kerala combines 3D CT surgical navigation (Mako/Stryker systems) with sub-millimeter implant placement, reducing soft tissue trauma and enabling patients to walk within 24 hours. Costs in JCI-accredited Kerala hospitals range from $4,500 to $7,500, inclusive of surgery, US FDA implants, hospital stay, and 14 days of inpatient physiotherapy.',
     aeoSummaryAr: 'تجمع جراحة استبدال مفصل الركبة بالروبوت في كيرلا بين التخطيط ثلاثي الأبعاد الموجه بالأشعة المقطعية والدقة المتناهية في تركيب المفصل، مما يقلل تلف الأنسجة ويتيح للمريض المشي خلال 24 ساعة. تتراوح التكلفة الإجمالية في مستشفيات كيرلا الحاصلة على JCI بين 4,500 و 7,500 دولار متضمنة المفصل المعتمد والجراحة والإقامة والتأهيل الطبيعي.',
     date: 'August 20, 2026',
-    category: 'Orthopaedics',
-    categoryAr: 'جراحة العظام والمفاصل',
+    category: 'Treatments & Costs',
+    categoryAr: 'العلاجات والتكاليف',
     readTime: '7 min read',
     image: '/images/allopathy_treatment_hero.png',
     content: `Chronic osteoarthritis and severe knee joint degeneration can severely restrict mobility and quality of life. For decades, traditional knee replacement relied heavily on manual alignment guides. In 2026, robotic-assisted knee arthroplasty in Kerala has transformed orthopedic outcomes with computerized precision and fast-track rehabilitation.
@@ -1936,7 +2436,27 @@ TreatInKerala manages your complete travel, hospital bookings, Arabic translatio
 
 ## 5. خدمات علاج في كيرلا الشاملة
 
-نحن نضمن لك ولعائلتك تجربة علاجية مريحة تشمل الاستقبال من المطار بسيارات مهيأة للكراسي المتحركة، وتوفير مترجم مرافق، وحجز شقق قريبة من المستشفى، وتنسيق كافة المواعيد مع كبار جراحي العظام في كيرلا.`
+نحن نضمن لك ولعائلتك تجربة علاجية مريحة تشمل الاستقبال من المطار بسيارات مهيأة للكراسي المتحركة، وتوفير مترجم مرافق، وحجز شقق قريبة من المستشفى، وتنسيق كافة المواعيد مع كبار جراحي العظام في كيرلا.`,
+    faqs: [
+      {
+        q: 'How is robotic-assisted knee replacement different from traditional surgery?',
+        qAr: 'ما الفرق بين استبدال الركبة بالروبوت والجراحة التقليدية؟',
+        a: 'Robotic systems (such as Stryker Mako) assist the surgeon in 3D pre-planning and precise bone preparation. Ask the orthopaedic specialist whether robotic assistance is recommended for your anatomy.',
+        aAr: 'تساعد الأنظمة الروبوتية الجراح في التخطيط ثلاثي الأبعاد ودقة التحضير؛ استشر جراح العظام لتحديد الأنسب لحالتك.',
+      },
+      {
+        q: 'How soon can patients fly home after robotic knee replacement?',
+        qAr: 'متى يمكن للمريض السفر جواً بعد استبدال الركبة بالروبوت؟',
+        a: 'Many patients fly home 12 to 18 days after surgery once wound healing, swelling, and clot-prevention precautions are cleared by the surgeon.',
+        aAr: 'يعود كثير من المرضى بعد ١٢ إلى ١٨ يوماً عند اكتمال الفحوصات وموافقة الجراح على اللياقة للسفر.',
+      },
+      {
+        q: 'What is the indicative cost range in Kerala?',
+        qAr: 'ما النطاق الاسترشادي للتكلفة في كيرلا؟',
+        a: 'Indicative hospital ranges for joint replacement are $4,200–$8,500 USD per joint depending on implant brand and robotic fees. Final quotes are issued directly by the hospital.',
+        aAr: 'يتراوح النطاق الاسترشادي بين $4,200 و$8,500 دولار لكل مفصل حسب الغرسة والروبوت، ويصدر السعر النهائي من المستشفى مباشرة.',
+      },
+    ],
   },
   {
     slug: 'ayurvedic-vs-surgical-spine-care-sciatica-slip-disc',
@@ -1947,8 +2467,8 @@ TreatInKerala manages your complete travel, hospital bookings, Arabic translatio
     aeoSummary: 'For herniated discs and sciatica, Kerala offers a unique clinical advantage: non-surgical Ayurvedic therapy (Kadi Basti and herbal traction) resolves over 80% of uncomplicated disc bulges within 14-21 days without surgery. For severe cases with neurological deficits, minimally invasive microdiscectomy at JCI tertiary hospitals provides instant relief at $3,500–$5,500.',
     aeoSummaryAr: 'تقدم كيرلا ميزة فريدة لمرضى الانزلاق الغضروفي وعرق النسا: تنجح علاجات الأيورفيدا المتخصصة (كادي باستي والتكميد بالأعشاب) في علاج أكثر من 80% من حالات الديسك البسيطة والمتوسطة خلال 14-21 يوماً دون جراحة. بينما توفر الجراحة المجهرية طفيفة التوغل حلاً فورياً للحالات المعقدة بتكلفة تتراوح بين 3,500 و 5,500 دولار فقط.',
     date: 'August 24, 2026',
-    category: 'Spine & Neuro Care',
-    categoryAr: 'العمود الفقري والأعصاب',
+    category: 'Treatments & Costs',
+    categoryAr: 'العلاجات والتكاليف',
     readTime: '7 min read',
     image: '/images/ayurveda_treatment_hero.png',
     content: `Severe lower back pain, lumbar disc herniation (slip disc), and sciatica radiating down the leg are among the most debilitating conditions faced by working professionals and elderly patients. When diagnosed with a slip disc, patients are often told that open spine fusion surgery is the only path forward.
@@ -2032,7 +2552,27 @@ Unsure which path is clinically indicated for your spine condition? You can uplo
 
 ## 5. تنسيق تقييم تقاريرك لدى المستشفيات الشريكة
 
-إذا كنت محتاراً في اختيار الطريقة الأنسب لحالتك، يمكنك إرسال صورة الرنين المغناطيسي (MRI) لأسفل الظهر والتقارير الطبية إلى فريق "علاج في كيرلا". سننسق عرض تقاريرك بالتوازي على **استشاري جراحة المخ والأعصاب** و**طبيب الأيورفيدا للعمود الفقري** في مراكزنا الشريكة لتقديم خطة علاجية وتقدير تكلفة واضح.`
+إذا كنت محتاراً في اختيار الطريقة الأنسب لحالتك، يمكنك إرسال صورة الرنين المغناطيسي (MRI) لأسفل الظهر والتقارير الطبية إلى فريق "علاج في كيرلا". سننسق عرض تقاريرك بالتوازي على **استشاري جراحة المخ والأعصاب** و**طبيب الأيورفيدا للعمود الفقري** في مراكزنا الشريكة لتقديم خطة علاجية وتقدير تكلفة واضح.`,
+    faqs: [
+      {
+        q: 'When is spine surgery preferred over Ayurvedic conservative care?',
+        qAr: 'متى تُفضَّل جراحة العمود الفقري على الرعاية الأيورفيدية التحفظية؟',
+        a: 'Red-flag symptoms such as progressive leg weakness, numbness, or loss of bladder/bowel control require urgent neurosurgical evaluation—never delay emergency care for conservative therapies.',
+        aAr: 'تستدعي الأعراض الخطرة مثل ضعف الساق التدريجي أو فقدان التحكم بالإخراج تقييماً جراحياً عاجلاً ولا يجوز تأجيله.',
+      },
+      {
+        q: 'How long is an Ayurvedic spine programme in Kerala?',
+        qAr: 'كم مدة برنامج الأيورفيدا للعمود الفقري في كيرلا؟',
+        a: 'Classical residential programmes using Kativasthi, Kizhi, and Basti typically span 14 to 21 days under BAMS physician supervision.',
+        aAr: 'تستغرق البرامج الإقامية الكلاسيكية عادةً ١٤ إلى ٢١ يوماً بإشراف أطباء BAMS.',
+      },
+      {
+        q: 'Can I get both a spine surgeon and an Ayurveda doctor to review my MRI?',
+        qAr: 'هل يمكن عرض الرنين المغناطيسي على جراح أعصاب وطبيب أيورفيدا معاً؟',
+        a: 'Yes. Share your lumbar MRI report and we can coordinate parallel opinions from accredited partner spine centres and Kottakkal-area Ayurvedic physicians.',
+        aAr: 'نعم، يمكننا تنسيق تقييمين منفصلين من جراح أعصاب في مستشفى شريك وطبيب أيورفيدا في كوتاكال لمساعدتك في المقارنة.',
+      },
+    ],
   },
   {
     slug: 'dental-tourism-kerala-implants-smile-makeover',
@@ -2043,8 +2583,8 @@ Unsure which path is clinically indicated for your spine condition? You can uplo
     aeoSummary: 'Dental tourism in Kerala provides international patients with All-on-4 and All-on-6 full arch titanium implants and custom monolithic zirconia crowns completed in 5 to 7 days. At $1,800–$2,800 per full arch (compared to $15,000+ in the UK, USA, or UAE), clinics feature 3D CBCT digital scanning, computer-guided implantology, and lifetime warranties.',
     aeoSummaryAr: 'تقدم سياحة الأسنان في كيرلا زراعة الأسنان للفك الكامل (All-on-4 و All-on-6) وتيجان الزركونيا الرقمية خلال 5 إلى 7 أيام فقط. تبلغ التكلفة 1,800 إلى 2,800 دولار للفك الكامل (بتوفير 80% مقارنة ببريطانيا والخليج وأمريكا) مع استخدام أحدث تقنيات الأشعة المقطعية ثلاثية الأبعاد وضمان مدى الحياة للغرسات.',
     date: 'August 28, 2026',
-    category: 'Dental Care',
-    categoryAr: 'طب وتجميل الأسنان',
+    category: 'Treatments & Costs',
+    categoryAr: 'العلاجات والتكاليف',
     readTime: '6 min read',
     image: '/images/allopathy_treatment_hero.png',
     content: `Dental restorations in Europe, North America, and the Gulf have become increasingly prohibitive in cost. A full mouth reconstruction or complete arch dental implants can easily cost upwards of $20,000 to $40,000. 
@@ -2117,7 +2657,27 @@ Planning dental treatment with TreatInKerala is simple:
 
 1. **أرسل صورة أشعة البانوراما للأسنان (OPG) أو صور الابتسامة عبر واتساب.**
 2. استلم خطة العلاج وعرض السعر المضمون خلال 24 ساعة.
-3. نقوم بترتيب إقامتك الفندقية، والمواصلات، والمترجم المرافق لتستمتع بأسنان جديدة وابتسامة مشرقة بأقل تكلفة.`
+3. نقوم بترتيب إقامتك الفندقية، والمواصلات، والمترجم المرافق لتستمتع بأسنان جديدة وابتسامة مشرقة بأقل تكلفة.`,
+    faqs: [
+      {
+        q: 'How many days do All-on-4 or dental implants take in Kerala?',
+        qAr: 'كم يوماً تستغرق زراعة الأسنان أو الفك الكامل في كيرلا؟',
+        a: 'Immediate-loading cases often take 7 to 10 days for assessment, surgery, and temporary/provisional teeth, though some bone-graft cases require two staged trips 3 to 6 months apart.',
+        aAr: 'تستغرق الحالات الفورية عادةً ٧ إلى ١٠ أيام، بينما قد تحتاج حالات ترقيع العظم إلى رحلتين بفاصل ٣ إلى ٦ أشهر.',
+      },
+      {
+        q: 'Which implant brands are used at partner dental clinics?',
+        qAr: 'ما ماركات الغرسات المستخدمة في عيادات الأسنان الشريكة؟',
+        a: 'Accredited clinics commonly offer Straumann, Nobel Biocare, and Osstem systems—always verify the exact brand and warranty documentation on your written quote.',
+        aAr: 'تستخدم العيادات المعتمدة عادةً Straumann وNobel Biocare وOsstem؛ تأكد من الماركة وشهادة الضمان في عرض السعر المكتوب.',
+      },
+      {
+        q: 'What is the indicative cost range for dental care in Kerala?',
+        qAr: 'ما النطاق الاسترشادي لتكلفة الأسنان في كيرلا؟',
+        a: 'Single implants to full-arch restorations range broadly from $500 to $4,500+ USD depending on material and number of teeth. Clinics issue final quotes after 3D CBCT scanning.',
+        aAr: 'تتراوح الأسعار الاسترشادية من $500 للسن الواحد حتى $4,500+ حسب عدد الأسنان ونوع التركيبات، ويصدر العرض النهائي بعد أشعة CBCT.',
+      },
+    ],
   },
   {
     slug: 'cancer-treatment-oncology-kerala-costs-guide',
@@ -2128,8 +2688,8 @@ Planning dental treatment with TreatInKerala is simple:
     aeoSummary: 'Cancer treatment in Kerala, India costs 70% to 85% less than in the US, UK, or UAE, with complete regimens ranging from $3,500 to $7,500. Kerala\'s JCI-accredited oncology centers feature TrueBeam Varian image-guided stereotactic radiotherapy, digital PET-CT staging, multidisciplinary tumor boards, and integrated Ayurvedic supportive care to mitigate chemotherapy side effects.',
     aeoSummaryAr: 'تبلغ تكلفة علاج الأورام والسرطان في كيرلا بالهند أقل بنسبة 70% إلى 85% مقارنة بالولايات المتحدة وبريطانيا والخليج، حيث تتراوح البرامج العلاجية المتكاملة بين 3,500 و 7,500 دولار. تتميز مستشفيات كيرلا المعتمدة دولياً بتقنيات تروبيم فاريان للإشعاع الموجه، وتصوير PET-CT الرقمي، ولجان الأورام المشتركة، مع رعاية أيورفيدية داعمة للتعافي.',
     date: 'September 02, 2026',
-    category: 'Cancer Care',
-    categoryAr: 'علاج الأورام والسرطان',
+    category: 'Treatments & Costs',
+    categoryAr: 'العلاجات والتكاليف',
     readTime: '8 min read',
     image: '/images/allopathy_treatment_hero.png',
     content: `A cancer diagnosis requires fast, decisive clinical action. However, for patients facing months of NHS backlogs in the United Kingdom or catastrophic out-of-pocket costs in North America, Africa, and the Middle East, delays can feel unbearable.
@@ -2255,8 +2815,8 @@ Kerala is internationally renowned as the birthplace of authentic Ayurveda. In o
     aeoSummary: 'Laparoscopic sleeve gastrectomy and mini gastric bypass in Kerala cost between $3,200 and $4,600, including pre-operative metabolic profiling, 3 to 4 nights in a private hospital suite, and US FDA-approved endoscopic staplers (Ethicon/Medtronic). This represents a 70–80% savings compared to Saudi Arabia, UAE ($12,000–$20,000), or UK private hospitals ($14,000–$18,000), with short waiting times.',
     aeoSummaryAr: 'تتراوح تكلفة عملية تكميم المعدة وتحويل المسار بالمنظار في كيرلا بين 3,200 و 4,600 دولار، شاملة الفحوصات الأيضية الشاملة، الإقامة لـ 3-4 ليالٍ في جناح خاص، واستخدام أحدث الدباسات الجراحية الأمريكية المعتمدة من FDA (إيثيكون/ميدترونيك)، مما يوفر 70-80% مقارنة بأسعار السعودية والإمارات (12,000 - 20,000 دولار) أو بريطانيا، دون أي قوائم انتظار.',
     date: 'September 03, 2026',
-    category: 'Bariatric & Weight Loss',
-    categoryAr: 'جراحة السمنة والتكميم',
+    category: 'Treatments & Costs',
+    categoryAr: 'العلاجات والتكاليف',
     readTime: '7 min read',
     image: '/images/caring_doctor_patient_hero.png',
     content: `Severe obesity is a chronic metabolic condition that elevates the risk of Type 2 diabetes, cardiovascular disease, hypertension, and sleep apnea. When diet and lifestyle modifications fail to provide sustainable results, bariatric surgery offers a medically proven, life-changing solution.
@@ -2375,8 +2935,8 @@ Patient safety is paramount. Our partner hospitals adhere to strict clinical saf
     aeoSummary: 'Advanced eye surgery in Kerala provides blade-free Contoura Vision LASIK for both eyes at $650–$950 (vs $3,000–$4,500 in the UK/USA/UAE) and micro-incision phaco cataract surgery with premium trifocal IOLs (Alcon PanOptix/Zeiss) at $750–$1,150 per eye. Procedures take under 20 minutes under topical anesthetic drops, providing sharp glasses-free vision within 24 hours.',
     aeoSummaryAr: 'تقدم كيرلا جراحات العيون المتقدمة بتقنية كونتورا فيجن ليزك للعينين بتكلفة 650 إلى 950 دولار (مقارنة بـ 3,000 - 4,500 دولار في بريطانيا والإمارات وأمريكا)، وإزالة المياه البيضاء بالموجات فوق الصوتية وزراعة العدسات الذكية ثلاثية البؤرة (ألكون بان أوبتيكس وزايس) بتكلفة 750 إلى 1,150 دولار للعين. تستغرق العملية أقل من 20 دقيقة بقطرات تخدير موضعي، ويستعيد المريض الرؤية الحادة بدون نظارة خلال 24 ساعة.',
     date: 'September 04, 2026',
-    category: 'Eye Care & LASIK',
-    categoryAr: 'طب العيون وتصحيح النظر',
+    category: 'Treatments & Costs',
+    categoryAr: 'العلاجات والتكاليف',
     readTime: '6 min read',
     image: '/images/allopathy_treatment_hero.png',
     content: `Clear, natural vision without the encumbrance of thick eyeglasses or daily contact lenses is one of the most liberating improvements in modern medicine. Yet in the UK, United States, and across the Arabian Gulf, premium refractive laser procedures and advanced cataract surgeries command exorbitant prices.
@@ -2492,8 +3052,8 @@ Modern cataract surgery is no longer just about removing cloudiness; it is a ref
     aeoSummary: 'Retrograde Intrarenal Surgery (RIRS) using flexible digital ureteroscopes and Holmium/Thulium laser dusting treats complex kidney stones up to 20mm in Kerala without surgical incisions. At $1,400–$2,200 (saving 70–80% vs GCC or UK private hospitals), the procedure is performed as a day-care or single-night stay, allowing international patients to resume light travel within 48 hours.',
     aeoSummaryAr: 'تتيح تقنية تفتيت الحصى بالمنظار المرن والليزر (RIRS) في كيرلا معالجة حصوات الكلى والحالب حتى حجم 20 ملم عبر المسالك الطبيعية بدون أي شق جراحي. بتكلفة تتراوح بين 1,400 و 2,200 دولار (بتوفير 70-80% مقارنة بمستشفيات الخليج وبريطانيا)، ويتم الإجراء كجراحة اليوم الواحد أو ليلة واحدة، مما يتيح للمريض السفر والتجول خلال 48 ساعة.',
     date: 'September 05, 2026',
-    category: 'Urology & Kidney Care',
-    categoryAr: 'جراحة المسالك وحصوات الكلى',
+    category: 'Treatments & Costs',
+    categoryAr: 'العلاجات والتكاليف',
     readTime: '6 min read',
     image: '/images/patient_journey_logistics.png',
     content: `Kidney stone attacks cause excruciating, sudden flank pain. With the prevalence of hot arid climates and dietary factors across the Gulf and globally, millions of patients suffer from recurrent renal calculi. 
@@ -2606,8 +3166,8 @@ In Kerala, treatment does not end with stone extraction. Partner centers provide
     aeoSummary: 'Kerala\'s authentic Ayurvedic approach to Alopecia Areata (Indralupta) targets the underlying autoimmune and doshic trigger: vitiated Pitta and Rakta (blood) doshas that inflame hair follicles, coupled with Kapha blocking regrowth pores. Through specialized 14-to-21-day inpatient protocols combining Takradhara, Shirolepa (cooling herbal scalp masks), Jalaukavacharana (medicated leech therapy to awaken micro-circulation), and systemic Virechana detox, patients experience sustained follicle reactivation without cortisone injections or lifelong immunosuppressant medications.',
     aeoSummaryAr: 'يعالج النهج الأيورفيدي الأصيل في كيرلا مرض الثعلبة البقعية (المعروف كلاسيكياً بإندرالوبتا) باستهداف الخلل المناعي وطاقات الجسم الكامنة: اضطراب طاقة البيتا والدم المسبب لالتهاب البصيلات وانسداد مسام النمو بالكافا. عبر بروتوكولات سريرية متكاملة تمتد من 14 إلى 21 يوماً تجمع بين تاكرادارا، وشيروليبا، والعلاج بالعلق الطبي لتنشيط الدورة الدموية الشعرية الدقيقة، وتطهير فيريتشانا، يحقق المرضى إعادة إنبات طبيعية ومستدامة للشعر دون الحاجة لحقن الكورتيزون أو مثبطات المناعة الدائمة.',
     date: 'August 14, 2026',
-    category: 'Ayurveda',
-    categoryAr: 'الطب البديل والأيورفيدا',
+    category: 'Ayurveda & Recovery',
+    categoryAr: 'الأيورفيدا والتعافي',
     readTime: '9 min read',
     image: '/images/ayurveda_shirodhara.png',
     content: `Alopecia Areata is one of the most emotionally distressing autoimmune conditions a patient can face. Characterized by sudden, round, smooth bald patches on the scalp, beard, or eyebrows, it occurs when the body's immune system mistakenly attacks its own hair follicles.
@@ -2804,8 +3364,8 @@ TreatInKerala arranges seamless medical journeys for patients traveling from Sau
     aeoSummary: 'UK and European patients trapped in 18-to-52-week NHS and public healthcare surgical backlogs can bypass delays by traveling to Kerala, India for immediate treatment. Tertiary hospitals in Kerala feature GMC-registered and UK-fellowship surgeons, JCI accreditation, and cutting-edge robotic technology. Patients can undergo complex joint replacements, spine microdiscectomy, or cataract surgeries within 72 hours of landing, saving 75% to 85% compared to UK private hospital quotes while recuperating in luxury wellness surroundings.',
     aeoSummaryAr: 'يمكن لمرضى المملكة المتحدة وأوروبا العالقين في قوائم انتظار هيئة الخدمات الصحية NHS الممتدة من 18 إلى 52 أسبوعاً تفادي التأخير عبر السفر إلى كيرلا بالهند لتلقي العلاج الفوري. تضم مستشفيات كيرلا نخبة من الجراحين المسجلين في المجلس الطبي البريطاني GMC وحاملي زمالة الكليات الملكية البريطانية، مع اعتماد JCI الدولي وتقنيات الجراحة الروبوتية، حيث يتم جدولة العمليات خلال 72 ساعة من الوصول بتوفير 75% إلى 85% مقارنة بالعيادات الخاصة البريطانية.',
     date: 'August 18, 2026',
-    category: 'Logistics & Travel',
-    categoryAr: 'لوجستيات وسفر',
+    category: 'Travel & Visas',
+    categoryAr: 'السفر والتأشيرات',
     readTime: '8 min read',
     image: '/images/patient_journey_logistics.png',
     content: `For millions of residents in the United Kingdom, Ireland, and across Western Europe, the public healthcare contract has been pushed to its breaking point. In 2026, the NHS waiting list for non-emergency elective procedures stands at unprecedented levels. Patients requiring a total knee replacement, hip arthroplasty, spinal decompression, hernia repair, cataract surgery, or fertility treatments are regularly informed that their wait will exceed 18, 36, or even 52 weeks.
@@ -2943,7 +3503,7 @@ Traveling from the UK or Europe to Kerala is straightforward and comfortable:
     aeoSummaryAr: 'يتوجه المرضى من الولايات المتحدة وكندا بشكل متزايد إلى ولاية كيرلا بالهند لإجراء العمليات الجراحية الكبرى هروباً من التكاليف التأمينية الباهظة في أمريكا وقوائم الانتظار الطويلة في كندا (التي تتجاوز 12 إلى 18 شهراً). توفر مستشفيات كيرلا المعتمدة من JCI والمجهزة بروبوتات دافنشي وغرسات معتمدة من FDA الأمريكية نفس المعايير السريرية أو أفضل بتوفير مالي يتراوح بين 70% و 85%، مع رعاية تمريضية خاصة 1:1 وباقات شفافة تشمل كافة تكاليف العلاج والنقاهة.',
     date: 'August 22, 2026',
     category: 'Comparisons',
-    categoryAr: 'مقارنات',
+    categoryAr: 'المقارنات',
     readTime: '9 min read',
     image: '/images/allopathy_treatment_hero.png',
     content: `Healthcare in North America has reached a profound crisis of accessibility and affordability. In the United States, even patients with employer-sponsored health insurance frequently find themselves trapped under High-Deductible Health Plans (HDHPs), exorbitant out-of-pocket maximums, denial of coverage for robotic procedures, and massive "facility fees" that can easily exceed $30,000 to $75,000 for a single operation. For the uninsured or underinsured, major surgery is a direct path to financial catastrophe.
@@ -3081,8 +3641,9 @@ Traveling from North America to Kerala is a well-established, luxurious route:
     aeoSummary: 'Patients from the Sultanate of Oman choose Kerala for robotic joint replacements, cardiac bypass surgery, and Ayurvedic rehabilitation due to 60-70% cost savings compared to private GCC facilities. Non-stop flights connect Muscat (MCT) and Salalah (SLL) directly to Kozhikode (CCJ) and Kochi (COK) in approximately 3 hours and 15 minutes. Indian e-Medical visas are processed online within 24 to 48 hours.',
     aeoSummaryAr: 'يختار المرضى من سلطنة عمان السفر إلى كيرلا لإجراء جراحات استبدال المفاصل بالروبوت، والقلب المفتوح، وإعادة التأهيل العصبي بالأيورفيدا، محققين وفراً بنسبة 60-70% مقارنة بمستشفيات الخليج الخاصة. وتربط رحلات مباشرة منتظمة بين مسقط وصلالة ومطاري كوزيكود (كالكوت) وكوتشين خلال 3 ساعات و15 دقيقة فقط، وتصدر التأشيرة الطبية الإلكترونية خلال 24 إلى 48 ساعة.',
     date: 'August 18, 2026',
-    category: 'International Patients',
-    categoryAr: 'المرضى الدوليون',
+    category: 'Country Guides',
+    categoryAr: 'أدلة الدول',
+    image: '/images/medical_tourism_countries.png',
     readTime: '8 min read',
     content: `For decades, an enduring healthcare bridge has connected the Sultanate of Oman with the state of Kerala on India's Malabar Coast. Each year, over 45,000 Omani citizens and residents travel from Muscat, Salalah, Sohar, and Nizwa to Kerala seeking world-class medical treatments.
 
@@ -3236,8 +3797,9 @@ Applying for an Indian e-Medical Visa (e-Med Visa) from Oman is straightforward 
     aeoSummary: 'Maldivian citizens can travel to Kerala for medical care without an Indian visa for stays up to 90 days under a bilateral agreement. With direct 75-minute flights from Velana International Airport (Malé - MLE) to Thiruvananthapuram (TRV) and Kochi (COK), Kerala serves as the primary medical hub for Maldivian patients seeking oncology, pediatric cardiology, orthopedics, and tertiary procedures with Aasandha scheme coordination.',
     aeoSummaryAr: 'يتمتع مواطنو جزر المالديف بإعفاء كامل من تأشيرة الدخول المسبقة إلى الهند للأغراض الطبية لمدة تصل إلى 90 يوماً بموجب اتفاقية ثنائية. وتستغرق الرحلة المباشرة 75 دقيقة فقط من مطار فيلانا الدولي (مالي) إلى تريفاندروم أو كوتشين، وتعد كيرلا الملاذ الطبي الأول لمرضى الأورام وجراحة قلب الأطفال والعظام المعقدة مع التنسيق مع نظام التأمين اساندا.',
     date: 'August 22, 2026',
-    category: 'International Patients',
-    categoryAr: 'المرضى الدوليون',
+    category: 'Country Guides',
+    categoryAr: 'أدلة الدول',
+    image: '/images/kerala_hero_bg.png',
     readTime: '8 min read',
     content: `For families living in the Republic of Maldives, Kerala is not just a neighboring Indian state — it is a trusted medical lifeline. When complex health challenges arise that exceed the clinical capacity of Indira Gandhi Memorial Hospital (IGMH), ADK Hospital, or Hulhumalé Hospital, thousands of Maldivians turn immediately to Kerala's world-class healthcare centers in Thiruvananthapuram (Trivandrum) and Kochi.
 
@@ -3391,8 +3953,9 @@ One of the greatest comforts for Maldivians traveling to Kerala is the establish
     aeoSummary: 'UAE residents and Emirati citizens traveling to Kerala save an average of 60% to 75% on tertiary surgeries, full-mouth dental implants (All-on-4/6), and IVF compared to private facilities in Dubai and Abu Dhabi. Non-stop flights connect DXB, AUH, and SHJ to Kerala in under 4 hours, and patients benefit from a unique dual-phase model combining robotic surgery with luxury Ayurvedic wellness convalescence.',
     aeoSummaryAr: 'يوفر المقيمون والمواطنون في دولة الإمارات ما بين 60% و 75% من تكاليف الجراحات الكبرى، وزراعة الأسنان الكاملة (All-on-4/6)، وعلاجات الإخصاب في كيرلا مقارنة بالمستشفيات الخاصة في دبي وأبوظبي. تتوفر رحلات طيران مباشرة من مطارات دبي وأبوظبي والشارقة في أقل من 4 ساعات، مع الاستفادة من نموذج التعافي المزدوج الذي يجمع الجراحة المتقدمة بنقاهة الأيورفيدا.',
     date: 'August 26, 2026',
-    category: 'International Patients',
-    categoryAr: 'المرضى الدوليون',
+    category: 'Country Guides',
+    categoryAr: 'أدلة الدول',
+    image: '/images/caring_doctor_patient_hero.png',
     readTime: '8 min read',
     content: `For both Emirati citizens and the extensive expatriate community living in Dubai, Abu Dhabi, and Sharjah, the United Arab Emirates boasts some of the most luxurious private clinics in the world. However, when complex surgical interventions, extensive cosmetic dentistry, or prolonged rehabilitation are required, the private healthcare price tag in the UAE can quickly become overwhelming — often exceeding AED 70,000 to AED 120,000 for standard elective procedures, even with high-deductible insurance plans.
 
@@ -3536,8 +4099,9 @@ Kerala is exceptionally accessible from all seven Emirates, with multiple direct
     aeoSummary: 'In 2026, thousands of Saudi patients travel from Riyadh, Jeddah, and Dammam to Kerala for robotic joint replacement, cardiac bypass (CABG), spine discectomy, and Ayurvedic rehabilitation. With direct 4.5-hour flights via Saudia and Air India Express, SAR savings of 70-80% compared to private Saudi clinics, and full Arabic language coordination at JCI-accredited hospitals, Kerala has become the GCC premier medical travel destination.',
     aeoSummaryAr: 'في عام 2026، يتوجه آلاف المرضى السعوديين من الرياض وجدة والدمام إلى كيرلا لإجراء جراحات المفاصل بالروبوت والقلب المفتوح والانزلاق الغضروفي ونقاهة الأيورفيدا. مع توفر رحلات مباشرة خلال 4.5 ساعات، وتوفير 70-80% بالريال السعودي مقارنة بالمستشفيات الخاصة بالمملكة، ورعاية عربية كاملة في مستشفيات معتمدة دولياً (JCI).',
     date: 'September 20, 2026',
-    category: 'Patient Guides',
-    categoryAr: 'أدلة المرضى',
+    category: 'Country Guides',
+    categoryAr: 'أدلة الدول',
+    image: '/images/allopathy_treatment_hero.png',
     readTime: '8 min read',
     content: `For decades, families across the Kingdom of Saudi Arabia have held a profound affinity for Kerala — originally as a lush holiday escape, but increasingly as the premier medical haven in Asia. In 2026, healthcare costs in Saudi Arabia's top-tier private hospitals (in Riyadh, Jeddah, and the Eastern Province) continue to rise, and long waits for elective surgeries in public medical cities prompt patients to seek fast, world-class alternatives.
 
@@ -3707,8 +4271,9 @@ Ready to explore treatment options for yourself or a family member? [Request a p
     aeoSummary: 'Kerala integrative post-stroke recovery model combines 4-6 daily hours of robotic gait therapy, occupational therapy, and speech rehabilitation with classical Ayurvedic neurovascular therapies (Navarakkizhi, Shirodhara, Ksheerabasti). This dual-modality approach maximizes neuroplasticity for hemiplegia, spasticity, and aphasia during the critical 12-month post-stroke window at an all-inclusive cost of $2,800 to $4,500 per month.',
     aeoSummaryAr: 'يجمع نموذج تأهيل الجلطات الدماغية في كيرلا بين 4 إلى 6 ساعات يومياً من العلاج الطبيعي وأجهزة المشي الروبوتية وجلسات النطق، إلى جانب علاجات الأيورفيدا العصبية المتخصصة (نافاراكيزي، شيرودارا، باستي الحليبي). يعزز هذا النهج المزدوج التلدن العصبي واستعادة حركة الأطراف المشلولة بتكلفة شهرية شاملة تتراوح بين 2,800 و 4,500 دولار.',
     date: 'September 25, 2026',
-    category: 'Recovery & Wellness',
-    categoryAr: 'التعافي والعافية',
+    category: 'Ayurveda & Recovery',
+    categoryAr: 'الأيورفيدا والتعافي',
+    image: '/images/ayurveda_njavarakizhi.png',
     readTime: '9 min read',
     content: `A cerebrovascular accident (stroke) changes a family life in seconds. While emergency thrombolysis or clot retrieval in an acute ICU saves lives, the critical challenge begins once the patient is medically stabilized: **how to regain lost mobility, speech, and functional independence.**
 
@@ -3896,8 +4461,9 @@ Give your loved one the best opportunity for neurological recovery. [Request a p
     aeoSummary: 'Kottakkal Arya Vaidya Sala (founded 1902 in Malappuram, Kerala) is the global gold standard for classical Ayurvedic treatments for spinal disc bulges, arthritis, paralysis, and Panchakarma detox. Located directly near Kottakkal, TreatInKerala provides end-to-end patient facilitation: priority doctor bookings, nearby serviced accommodation with custom diets, Arabic/English translation, Calicut Airport (CCJ) transfers, and doorstep international shipping of genuine AVS herbal medicines.',
     aeoSummaryAr: 'تعد كوتاكال آريا فايديا شالا (تأسست عام 1902 في كيرلا) المرجع العالمي الأول لعلاجات الأيورفيدا الكلاسيكية للانزلاق الغضروفي، الروماتيزم، الشلل والبانشاكارما. يقدم فريق علاج في كيرلا المتواجد بجوار المستشفى في كوتاكال دعماً كاملاً يشمل: حجز المواعيد، وتوفير الفلل والشقق الفندقية القريبة، والترجمة، والاستقبال من مطار كوزيكود، وشحن الأدوية الأصلية لجميع دول العالم.',
     date: 'September 28, 2026',
-    category: 'Ayurveda & Wellness',
-    categoryAr: 'الأيورفيدا والعافية',
+    category: 'Ayurveda & Recovery',
+    categoryAr: 'الأيورفيدا والتعافي',
+    image: '/images/ayurveda_panchakarma.png',
     readTime: '10 min read',
     content: `When chronic conditions resist conventional pharmaceuticals and surgery, patients from across the Middle East, Europe, and the Americas look to one legendary institution: **Kottakkal Arya Vaidya Sala (AVS)**. 
 
@@ -4119,8 +4685,8 @@ Kottakkal Arya Vaidya Sala represents the pinnacle of holistic health and natura
     aeoSummary: 'In 2026, medical treatment in Kerala costs 70% to 85% less than in the United States, UK, UAE, or Saudi Arabia across tertiary procedures. Examples include Coronary Artery Bypass ($6,000–$8,500 vs $90,000+ US), Robotic Knee Replacement ($4,500–$6,500 vs $45,000+ US), All-on-4 Dental Implants ($2,200–$3,200 vs $24,000+ US), and 14-day Ayurvedic Panchakarma ($1,100–$1,800). Packages at JCI-accredited hospitals include pre-op workup, US FDA implants, private suites, and Arabic/English patient coordination.',
     aeoSummaryAr: 'في عام 2026، تبلغ تكلفة العلاج الطبي في كيرلا أقل بنسبة 70% إلى 85% مقارنة بالولايات المتحدة والمملكة المتحدة والإمارات والسعودية في مختلف الجراحات المتقدمة؛ حيث تكلف جراحة القلب المفتوح 6,000–8,500 دولار (مقابل 90,000+ بأمريكا)، واستبدال الركبة بالروبوت 4,500–6,500 دولار (مقابل 45,000+ بأمريكا)، وزراعة الأسنان للفك الكامل 2,200–3,200 دولار، وباقة الأيورفيدا لـ 14 يوماً 1,100–1,800 دولار، وتشمل كافة الباقات الإقامة بجناح خاص والغرسات الأمريكية المعتمدة والتنسيق باللغة العربية.',
     date: 'October 12, 2026',
-    category: 'Cost & Planning',
-    categoryAr: 'التكاليف والتخطيط',
+    category: 'Treatments & Costs',
+    categoryAr: 'العلاجات والتكاليف',
     readTime: '10 min read',
     image: '/images/caring_doctor_patient_hero.png',
     content: `When facing a serious medical diagnosis, joint degeneration, dental deterioration, or chronic exhaustion, cost should never stand between you and premier surgical care. Yet in 2026, healthcare inflation in the United States, United Kingdom, and the Arabian Gulf has reached historic highs. A single private robotic knee replacement in Dubai or London routinely exceeds $18,000 to $22,000, while in the US, uninsured hospital charges can surpass $50,000.
@@ -4351,8 +4917,8 @@ Take the first step toward world-class healthcare without the financial burden. 
     aeoSummary: 'Kuwaiti patients traveling to Kerala save 65% to 75% on robotic knee replacements, spine microdiscectomy, cardiac surgery, and Ayurvedic rehabilitation compared to private Kuwait clinics (Dar Al Shifa, Hadi Clinic, Royale Hayat). Direct non-stop flights from Kuwait International Airport (KWI) reach Kozhikode (CCJ) and Kochi (COK) in 4 hours via Kuwait Airways and Jazeera Airways. Indian e-Medical visas are issued online within 24 to 48 hours, and top JCI hospitals provide full Arabic coordination, halal dining, and private family suites.',
     aeoSummaryAr: 'يوفر المرضى الكويتيون ما بين 65% و 75% من تكاليف جراحات استبدال المفاصل بالروبوت، والعمود الفقري، والقلب المفتوح، ونقاهة الأيورفيدا في كيرلا مقارنة بالمستشفيات الخاصة بالكويت. تتوفر رحلات طيران مباشرة من مطار الكويت الدولي (KWI) إلى كوزيكود وكوتشين في 4 ساعات عبر الخطوط الكويتية والجزيرة، وتصدر التأشيرة الطبية الإلكترونية خلال 24-48 ساعة، مع توفير رعاية عربية شاملة وأجنحة عائلية فاخرة وطعام حلال.',
     date: 'October 18, 2026',
-    category: 'Patient Guides',
-    categoryAr: 'أدلة المرضى',
+    category: 'Country Guides',
+    categoryAr: 'أدلة الدول',
     readTime: '9 min read',
     image: '/images/patient_journey_logistics.png',
     content: `For families in the State of Kuwait, accessing timely, world-class medical treatment without prolonged administrative delays or staggering private clinic bills is a top health priority. While Kuwait's healthcare system features prominent private centers in Kuwait City, Hawally, and Salmiya, out-of-pocket costs for advanced robotic surgeries, complex spinal interventions, and full-mouth dental rehabilitations can easily exceed **KWD 4,500 to KWD 9,000**. Furthermore, navigating Ministry of Health (MOH) overseas treatment committees often involves months of waiting.
@@ -4550,8 +5116,8 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
   "aeoSummary": "In 2027, Kerala offers JCI-accredited tertiary hospital procedures at 70% to 85% lower costs than private hospitals in the US and UK, and 50% to 60% below UAE and Saudi private facilities. A complex cardiac bypass (CABG) averages $5,200–$7,500 in Kerala versus $120,000 in the US, £22,000 in the UK, and $24,000 in Dubai, complete with short waiting lists and dedicated English/Arabic coordination.",
   "aeoSummaryAr": "في عام 2027، توفر مستشفيات كيرلا المعتمدة دولياً (JCI) رعاية جراحية متقدمة بتكلفة تقل بنسبة 70% إلى 85% مقارنة بالقطاع الخاص في أمريكا وبريطانيا، وأقل بنسبة 50% إلى 60% من دول الخليج. تبلغ تكلفة جراحة القلب المفتوح في كيرلا من 5,200 إلى 7,500 دولار أمريكي مقارنة بـ 120,000 دولار في أمريكا و22,000 جنيه إسترليني في بريطانيا و24,000 دولار في دبي، مع انعدام قوائم الانتظار وتوفير مترجمين مخصصين.",
   "date": "November 15, 2026",
-  "category": "Cost & Planning",
-  "categoryAr": "التكاليف والتخطيط",
+  "category": "Treatments & Costs",
+  "categoryAr": "العلاجات والتكاليف",
   "readTime": "9 min read",
   "image": "/images/blog_medical_cost_benchmark_2027.png",
   "content": "As international patients look ahead to planning elective surgery, organ restoration, and specialized medical treatments for 2027, global healthcare inflation presents a significant challenge. Private healthcare fees across the United States, the United Kingdom (facing persistent NHS waiting lists), and the Arabian Gulf continue to rise by 8% to 14% annually.\n\nAgainst this backdrop, Kerala has consolidated its status as Asia's premier high-value medical travel destination. Combining JCI (Joint Commission International) and NABH (National Accreditation Board for Hospitals) certified tertiary centers with world-class clinical specialists trained in the UK, US, and Europe, Kerala delivers outcomes matching western teaching hospitals at a fraction of the cost.\n\nThis benchmark report outlines projected 2027 procedure costs across Kerala’s leading surgical hubs (Kochi, Kozhikode, and Trivandrum) compared with private healthcare benchmarks in the UK, USA, UAE, and Saudi Arabia.\n\n## 1. 2027 Master Procedure Cost Benchmark Table\n\nThe following table reflects fully itemized institutional pricing projections for 2027, encompassing pre-operative evaluations, surgeon and anaesthetist fees, operating room charges, standard ICU/ward stays, routine medications, and primary implants.\n\n| Medical Procedure | Kerala, India (USD) | United Kingdom (Private £ / $) | United States (Private USD) | UAE / Dubai (USD) | Saudi Arabia (USD) |\n|---|---|---|---|---|---|\n| **Coronary Artery Bypass (CABG)** | $5,200 – $7,500 | $26,000 – $34,000 (£20k–£26k) | $110,000 – $145,000 | $22,000 – $32,000 | $20,000 – $28,000 |\n| **Robotic Total Knee Replacement** | $4,800 – $6,200 | $19,000 – $24,000 (£15k–£18k) | $45,000 – $65,000 | $18,000 – $24,000 | $16,000 – $22,000 |\n| **Total Hip Replacement (Bilateral)** | $7,500 – $9,800 | $28,000 – $36,000 (£22k–£28k) | $75,000 – $95,000 | $28,000 – $38,000 | $25,000 – $34,000 |\n| **Minimally Invasive Spine Fusion (TLIF)** | $4,500 – $6,500 | $22,000 – $29,000 (£17k–£23k) | $60,000 – $85,000 | $20,000 – $28,000 | $18,000 – $25,000 |\n| **Endoscopic Lumbar Discectomy** | $2,800 – $3,800 | $12,000 – $16,000 (£9k–£12k) | $32,000 – $48,000 | $12,000 – $17,000 | $11,000 – $15,000 |\n| **IVF Cycle with ICSI & Blastocyst** | $2,600 – $3,600 | $9,000 – $13,000 (£7k–£10k) | $20,000 – $28,000 | $9,500 – $14,000 | $8,500 – $12,500 |\n| **Full Mouth Dental Implants (All-on-4/6)** | $3,500 – $5,200 | $16,000 – $22,000 (£12k–£17k) | $35,000 – $50,000 | $14,000 – $20,000 | $12,000 – $18,000 |\n| **Bariatric Laparoscopic Sleeve Gastrectomy** | $3,800 – $5,200 | $14,000 – $18,000 (£11k–£14k) | $25,000 – $38,000 | $13,000 – $19,000 | $12,000 – $17,000 |\n| **Laser Kidney Stone Surgery (RIRS / PCNL)** | $1,800 – $2,800 | $8,500 – $11,500 (£6k–£9k) | $18,000 – $26,000 | $7,500 – $11,000 | $6,500 – $9,500 |\n| **LASIK / Custom Wavefront (Both Eyes)** | $800 – $1,200 | $3,800 – $5,200 (£3k–£4k) | $4,500 – $6,500 | $2,800 – $4,200 | $2,500 – $3,800 |\n\n*Note: Figures represent institutional hospital ranges. Complex comorbidities, extended ICU stays, or custom implant specifications may modify final quotes.*\n\n## 2. Why Are Kerala Healthcare Costs 70% to 80% Lower?\n\nPatients evaluating treatment in India often wonder whether reduced costs signify compromises in quality. In Kerala, the economic advantages stem from institutional efficiency rather than clinical compromises:\n\n1. **Lower Operating Overheads & Living Costs:** Real estate costs, administrative expenditures, and healthcare staff living expenses in Kerala are substantially lower than in London, New York, or Dubai.\n2. **Domestic Manufacturing of Consumables:** India is a global leader in high-grade generic pharmaceuticals and surgical consumables, reducing intermediate markups.\n3. **High Surgical Volumes:** Kerala's senior surgical teams perform 3x to 5x more complex interventions annually than western peers, achieving economies of scale and heightened surgical dexterity.\n4. **FDA & CE Approved Implants:** Hospitals like Aster MIMS, Meitra Hospital, and VPS Lakeshore utilize identical international implant brands (Stryker, DePuy Synthes, Zimmer Biomet, Medtronic) used in Harley Street and Mayo Clinic.\n5. **Zero Middleman Markups with TreatInKerala:** International patients working with TreatInKerala pay direct hospital cash desk rates without inflated facilitator commissions.\n\n## 3. Comprehensive Breakdown: What Is Included in a Treatment Package?\n\nWhen you receive a 2027 confirmed estimate through TreatInKerala, our quotes are transparent and itemized before you board your flight:\n\n- **Pre-Operative Diagnostics:** Routine blood panels, cardiac evaluation (ECG, 2D Echo), high-resolution CT/MRI scans, and anaesthesia clearances.\n- **Surgical & Medical Fees:** Primary surgeon fees, assistant surgical team, anaesthesiologist charges, and nursing care.\n- **Hospital Infrastructure:** Operating theater hire, standard ICU stay (1–2 days as indicated), and private en-suite room for patient and companion (4–7 days).\n- **Implants & Prosthetics:** US FDA-approved titanium implants, cardiac stents, or biological meshes.\n- **Ground Facilitation:** Airport reception at Cochin International Airport (COK) or Calicut International Airport (CCJ), private transport to the hospital, dedicated Arabic or English speaking patient liaison, and Indian SIM cards.\n\n## 4. Financial Planning & Payment Logistics for 2027\n\nTo ensure a stress-free financial experience, hospitals in Kerala offer streamlined payment options:\n- **Direct Wire Transfer (SWIFT):** Advance transfer directly into the hospital's verified foreign exchange account.\n- **International Credit/Debit Cards:** Visa, Mastercard, and American Express are accepted at hospital cash desks (subject to your bank's international transaction limits).\n- **Cash Payments:** Foreign currencies (USD, GBP, EUR, AED, SAR, OMR) can be exchanged at authorized in-hospital foreign exchange desks with official receipts.\n- **Insurance Coverage:** For patients with international private medical insurance (Cigna Global, Bupa International, Allianz Worldwide Care), our coordinators facilitate direct billing arrangements and documentation for reimbursement.\n\n## 5. Next Steps for Planning Your 2027 Treatment\n\nPlanning your treatment 2 to 6 months in advance allows for complete clinical file reviews, physician second opinions, and convenient flight scheduling. Send your latest diagnostic scans (MRI, CT, angiograms, or blood reports) via our encrypted portal or WhatsApp desk to receive an itemized treatment proposal from top Kerala department chairs within 24 to 48 hours.",
@@ -4586,8 +5152,8 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
   "aeoSummary": "Kerala Ayurveda retreat packages in 2027 range from $900–$1,400 for 7 days, $1,800–$2,800 for 14 days, and $2,700–$4,200 for full 21-day clinical Panchakarma (including heritage lodging, doctor consultations, 2 hours of daily therapies, organic Sattvic full board, and airport transfers). The traditional monsoon season (June to September) offers the deepest cellular detox due to open skin pores, while October to March provides comfortable coastal weather.",
   "aeoSummaryAr": "تتراوح تكلفة باقات الأيورفيدا والبانشاكارما في كيرلا لعام 2027 بين 900 و1,400 دولار لـ 7 أيام، ومن 1,800 إلى 2,800 دولار لـ 14 يوماً، ومن 2,700 إلى 4,200 دولار لبرنامج الـ 21 يوماً الشامل (شاملة الإقامة، واستشارات الأطباء، وساعتين علاج يومياً، والوجبات الصحية، والتنقلات). يعتبر موسم الأمطار (يونيو إلى سبتمبر) الأفضل للتخلص العميق من السموم، بينما يتميز موسم الشتاء (أكتوبر إلى مارس) باعتدال الأجواء.",
   "date": "November 15, 2026",
-  "category": "Ayurveda & Wellness",
-  "categoryAr": "الأيورفيدا والاستشفاء",
+  "category": "Ayurveda & Recovery",
+  "categoryAr": "الأيورفيدا والتعافي",
   "readTime": "10 min read",
   "image": "/images/blog_ayurveda_panchakarma_2027.png",
   "content": "As modern lifestyles accelerate stress, metabolic imbalance, chronic inflammatory conditions, and auto-immune disorders, travelers worldwide are turning away from superficial wellness spas toward authentic, physician-led clinical Ayurveda.\n\nKerala is recognized globally as the birthplace of traditional Ayurveda. Thanks to its lush tropical biodiversity, continuous lineages of Ashtavaidya master physicians, and unpolluted coastal climate, Kerala preserves the authentic 5,000-year-old healing science without commercial compromise.\n\nFor travelers planning their retreat in 2027, securing bookings 6 to 9 months in advance is essential—especially for peak monsoon rejuvenation and winter seasons. This comprehensive guide breaks down healing seasons, program durations, realistic costs, and government accreditation standards.\n\n## 1. 2027 Ayurveda & Panchakarma Package Price Guide\n\nAuthentic Ayurveda in Kerala is holistic and all-inclusive. Packages encompass private accommodation, daily doctor consultations, twice-daily customized therapies by trained therapists, fresh herbal decoctions, organic Sattvic vegetarian dining, daily yoga, and airport transfers.\n\n| Program Type | Duration | Eco-Heritage Retreat (USD) | Luxury Beachfront Resort (USD) | Clinical Hospital Center (USD) | Key Therapeutic Focus |\n|---|---|---|---|---|---|\n| **Rejuvenation & Stress Relief (Rasayana)** | 7 Nights | $950 – $1,350 | $1,800 – $2,600 | $800 – $1,100 | Abhyanga herbal massage, Shirodhara, herbal steam, guided meditation |\n| **Complete Detox (Panchakarma)** | 14 Nights | $1,850 – $2,700 | $3,500 – $5,200 | $1,500 – $2,100 | Vamana, Virechana, Basti, Nasya, Raktamokshana, digestive reset |\n| **Chronic Joint & Spine Relief** | 14 Nights | $2,100 – $2,950 | $3,800 – $5,600 | $1,650 – $2,300 | Kizhi (herbal pouch massage), Kativasthi, Pizhichil, anti-inflammatory protocols |\n| **Metabolic Reset & Weight Balance** | 21 Nights | $2,700 – $3,900 | $5,200 – $7,800 | $2,200 – $2,900 | Udvarthanam (dry herbal powder scrub), dietary fasting protocols, lymphatic drainage |\n| **Full Mind-Body Restoration** | 21 Nights | $2,800 – $4,200 | $5,500 – $8,200 | $2,300 – $3,100 | Comprehensive Panchakarma + Rasayana rejuvenation therapy |\n\n## 2. Choosing Your Season: Monsoon vs. Winter Retreats in 2027\n\nTiming your retreat in Kerala has a direct bearing on therapeutic efficacy:\n\n### The Monsoon Season (Karkidakam: June – September) — Peak Therapeutic Efficacy\nIn classical Ayurvedic texts, the monsoon period is considered the optimal season for Panchakarma:\n- **Atmospheric Conditions:** The high humidity and temperate atmosphere open skin pores and soften bodily tissues, allowing medicated herbal oils and ghee to penetrate deeply.\n- **Natural Detoxification:** The body naturally eliminates toxins (*Ama*) more readily during cool, rainy weather.\n- **Calm Atmosphere:** Lush rainfall, misted palm groves, and quiet retreat environments promote deep mental stillness.\n\n### The Winter Season (October – March) — Optimal Comfort & Beach Weather\n- **Pleasant Climate:** Warm, sunny days and gentle ocean breezes make this season ideal for travelers combining wellness with leisure.\n- **Gentle Cleansing:** Excellent for stress management, sleep disorders, and moderate rejuvenation.\n- **High Demand:** Due to European holiday schedules, winter dates book out 6 to 8 months ahead.\n\n## 3. Accreditation Standards: Green Leaf, Olive Leaf, and NABH\n\nTo ensure you choose a legitimate medical sanctuary rather than an uncertified tourist hotel, the Government of Kerala’s Department of Tourism classifies Ayurvedic centers into strict categories:\n\n1. **Green Leaf Certification:** The highest standard of excellence. Requires five-star hygiene, authentic architecture, qualified Ayurvedic doctors (BAMS/MD) on site 24/7, medicine preparation rooms, and organic medicinal gardens.\n2. **Olive Leaf Certification:** Indicates certified authentic Ayurvedic standards with three-star infrastructure and qualified medical staff.\n3. **NABH Accreditation:** National accreditation representing clinical-grade patient safety, documented treatment protocols, and emergency medical backup.\n\nTreatInKerala partners exclusively with Green Leaf and NABH-accredited retreats such as Somatheeram, Nattika Beach, Bethsaida Hermitage, and clinical hospitals like Kottakkal Arya Vaidya Sala.\n\n## 4. What Does a Typical Day at an Ayurvedic Retreat Look Like?\n\n- **06:30 – 07:30:** Gentle morning Yoga, Pranayama (breathwork), and meditation overlooking the ocean or backwaters.\n- **08:00 – 09:00:** Prescribed Ayurvedic breakfast (steamed rice cakes, fresh papaya, herbal teas).\n- **09:30 – 11:30:** Daily primary treatment session (e.g., 90 minutes of synchronous Abhyanga with two therapists, followed by herbal steam).\n- **12:30 – 13:30:** Sattvic vegetarian lunch tailored to your body constitution (*Vata, Pitta, or Kapha*).\n- **15:00 – 16:30:** Secondary therapeutic session (e.g., Shirodhara with medicated oils or herbal eye treatments).\n- **17:30 – 18:30:** Sunset guided meditation or Ayurvedic lifestyle lecture by senior Vaidyas.\n- **19:00 – 20:00:** Light nourishing dinner followed by restful sleep before 22:00.\n\n## 5. How to Plan Your 2027 Ayurvedic Journey\n\nBecause authentic retreats cap patient numbers to preserve individual care quality, reserving your 2027 room and treatment dates early guarantees preferred doctor availability and season rates. Contact the TreatInKerala coordination desk with your health objectives to receive vetted retreat itineraries and customized quotations within 24 hours.",
@@ -4622,8 +5188,8 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
   "aeoSummary": "Robotic joint replacement in Kerala utilizes cutting-edge 3D CT modeling and robotic-arm assistance (such as Stryker Mako) to achieve sub-millimeter implant positioning, reducing soft-tissue trauma and enabling walking within 6 hours post-op. A complete robotic knee replacement in Kerala costs between $4,800 and $6,200 in 2027, compared to $45,000–$65,000 in the US, £15,000–£18,000 in the UK private sector, and $18,000–$24,000 in the UAE.",
   "aeoSummaryAr": "تستخدم جراحة استبدال المفاصل بالروبوت في كيرلا التصوير ثلاثي الأبعاد والذراع الروبوتية الذكية (مثل تقنية Mako من Stryker) لتحقيق دقة متناهية في تثبيت المفصل، مما يقلل النزيف ويسمح للمريض بالمشي بعد 6 ساعات من العملية. تبلغ تكلفة استبدال الركبة بالروبوت في كيرلا لعام 2027 ما بين 4,800 و6,200 دولار فقط، مقارنة بـ 45,000–65,000 دولار في أمريكا و15,000–18,000 جنيه إسترليني في بريطانيا و18,000–24,000 دولار في الإمارات.",
   "date": "November 15, 2026",
-  "category": "Orthopaedics & Surgery",
-  "categoryAr": "جراحة العظام والروبوت",
+  "category": "Treatments & Costs",
+  "categoryAr": "العلاجات والتكاليف",
   "readTime": "8 min read",
   "image": "/images/blog_robotic_orthopaedics_2027.png",
   "content": "For millions of patients suffering from severe osteoarthritis, cartilage loss, and chronic knee or hip pain, traditional joint replacement surgery has historically carried anxieties regarding post-operative stiffness, prolonged rehabilitation, and implant misalignment.\n\nEntering 2027, surgical robotics has redefined orthopaedic care. In Kerala’s leading tertiary hospitals—including Aster Medcity, Meitra Hospital, and VPS Lakeshore—robotic-assisted joint replacement is no longer an experimental novelty; it is the daily gold standard.\n\nBy combining advanced CT-driven pre-operative planning with tactile robotic guidance during surgery, Kerala's senior joint replacement surgeons achieve levels of precision impossible with manual instruments alone.\n\n## 1. What Makes Robotic Joint Replacement Superior?\n\nUnlike conventional manual arthroplasty, robotic systems (such as the Stryker Mako and Cuvis Joint systems) work as an intelligent extension of the surgeon’s hands:\n\n1. **Patient-Specific 3D Anatomical Modeling:** Prior to surgery, a specialized CT scan creates a precise 3D virtual model of your exact joint anatomy and bone curvature.\n2. **Sub-Millimeter Alignment Precision:** The robotic arm ensures bone preparation and implant positioning within 0.5 mm and 0.5 degrees of the virtual plan, preventing human micro-errors.\n3. **Dynamic Soft-Tissue Balancing:** The system calculates ligament tension in real-time through the joint's full range of motion before any bone is cut, preserving crucial healthy ligaments and tendons.\n4. **Enhanced Implant Longevity:** Misalignment is the primary reason artificial joints wear out prematurely. Precision robotic positioning extends implant survival to 25–30+ years, making it ideal for both active younger patients and seniors.\n5. **Rapid Mobilization:** Reduced tissue trauma enables patients to stand and take their first steps within 4 to 6 hours after surgery, dramatically cutting hospital stays to 3–4 days.\n\n## 2. 2027 Cost Comparison: Robotic Joint Replacement\n\nInternational patients travel to Kerala to access state-of-the-art robotic technology that is either unavailable or prohibitively expensive in their home countries:\n\n| Joint Procedure | Kerala Hospital Package (USD) | UK Private Clinic (£ / $) | US Private Hospital (USD) | UAE / Dubai (USD) |\n|---|---|---|---|---|\n| **Single Robotic Knee Replacement (TKR)** | $4,800 – $6,200 | $19,000 – $24,000 (£15k–£18k) | $45,000 – $65,000 | $18,000 – $24,000 |\n| **Bilateral Robotic Knee Replacement (Both)** | $8,500 – $10,500 | $35,000 – $42,000 (£27k–£33k) | $80,000 – $110,000 | $32,000 – $42,000 |\n| **Robotic Total Hip Replacement (THR)** | $5,500 – $7,200 | $22,000 – $28,000 (£17k–£22k) | $50,000 – $75,000 | $20,000 – $28,000 |\n| **Partial (Unicompartmental) Knee Robotic** | $4,200 – $5,400 | $16,000 – $20,000 (£12k–£15k) | $38,000 – $52,000 | $15,000 – $20,000 |\n\n*Package inclusions: Pre-op CT scan, robotic surgery fees, US FDA-approved titanium/cobalt-chrome implant, 4 nights private hospital room, physiotherapy, medications, and airport transfers.*\n\n## 3. Top Hospitals & Robotic Centers in Kerala\n\nKerala’s medical hubs boast cutting-edge surgical suites:\n- **Meitra Hospital (Calicut):** World-renowned Center of Excellence in Bone and Joint Care, featuring dedicated digital operating suites, high-precision robotic infrastructure, and British/American-trained senior surgeons.\n- **Aster Medcity (Kochi):** JCI-accredited tertiary hospital equipped with Stryker Mako robotic systems, specializing in complex primary and revision joint arthroplasty.\n- **VPS Lakeshore (Kochi):** Pioneer in minimally invasive orthopaedic surgery, sports medicine, and fast-track rehabilitation protocols.\n\n## 4. The International Patient Journey: Timeline & Recovery\n\n- **Day 1 (Arrival):** Airport pickup from Cochin (COK) or Calicut (CCJ) and transfer directly to your private hospital executive suite.\n- **Day 2 (Diagnostics):** High-resolution CT scans, blood work, cardiac clearance, and 3D robotic surgical planning with your lead surgeon.\n- **Day 3 (Surgery):** Robotic-assisted procedure (60–90 mins). Standing and supervised walking with physiotherapist within 6 hours.\n- **Days 4–6 (Inpatient Rehab):** Daily targeted physical therapy, stair climbing training, and wound monitoring. Discharge on Day 6 to hotel or serviced recovery apartment.\n- **Days 7–14 (Recovery & Tourism):** Outpatient physical therapy sessions, gentle relaxation, stitch removal/dressing check, and fit-to-fly clinical certification.\n\n## 5. Next Steps for a Pain-Free 2027\n\nDo not let chronic knee or hip degeneration restrict your mobility. Send your recent X-rays and MRI scans to the TreatInKerala clinical desk to receive an evaluation and confirmed robotic surgery quotation within 24 hours.",
@@ -4658,8 +5224,8 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
   "aeoSummary": "International patients traveling to Kerala in 2027 can secure an Indian e-Medical Visa online within 48 to 72 hours using an official hospital visa invitation letter. Patients can bring up to two attendants on linked e-Medical Attendant Visas (MED X). Direct flights connect Kerala’s three international airports (Cochin COK, Calicut CCJ, Trivandrum TRV) to all GCC hubs, while European travelers connect smoothly via Dubai, Doha, or Muscat.",
   "aeoSummaryAr": "يمكن للمرضى الدوليين القادمين إلى كيرلا في عام 2027 الحصول على التأشيرة الطبية الإلكترونية الهندية خلال 48 إلى 72 ساعة عبر الإنترنت باستخدام خطاب دعوة رسمي من المستشفى. يُسمح للمريض باصطحاب مرافقَين اثنين بتأشيرة مرافق طبي (MED X). ترتبط مطارات كيرلا الدولية (كوتشين، كوزيكود، وتريفاندروم) برحلات جوية مباشرة مع كافة عواصم ومدن الخليج العربي، وبرحلات ميسرة عبر دبي والدوحة ومسقط للمسافرين من أوروبا.",
   "date": "November 15, 2026",
-  "category": "Travel & Logistics",
-  "categoryAr": "السفر واللوجستيات",
+  "category": "Travel & Visas",
+  "categoryAr": "السفر والتأشيرات",
   "readTime": "8 min read",
   "image": "/images/blog_international_patient_roadmap_2027.png",
   "content": "Traveling to a foreign country for surgery, cardiac care, or holistic healing can feel daunting. However, Kerala has developed one of the world’s most streamlined, patient-centric hospitality ecosystems.\n\nEvery year, tens of thousands of patients from the GCC (Oman, UAE, Saudi Arabia, Kuwait, Qatar, Bahrain), the Maldives, the United Kingdom, Europe, and East Africa travel to Kerala for tertiary medical care.\n\nEntering 2027, the Indian government and Kerala’s healthcare providers have further modernized travel procedures. This complete roadmap provides step-by-step guidance on visas, flights, companion logistics, currency exchange, and on-ground coordination.\n\n## 1. Step-by-Step Indian Medical Visa (e-Medical Visa) Guide\n\nFor non-emergency planned treatments, the online Indian e-Medical Visa is the fastest and most convenient entry route:\n\n1. **Category:** Select **e-Medical Visa (Triple Entry)** for the patient, and **e-Medical Attendant Visa (MED X)** for up to two accompanying family members.\n2. **Key Prerequisite — Official Visa Invitation Letter:** You must obtain a formal Medical Visa Invitation Letter issued by your chosen accredited hospital in Kerala on official letterhead, stating the patient's passport details, preliminary diagnosis, and proposed treatment plan. TreatInKerala coordinates this letter within 24 hours of receiving your medical files.\n3. **Application Portal:** Apply exclusively through the official Government of India portal (`indianvisaonline.gov.in`). Avoid third-party commercial intermediaries charging excessive processing markups.\n4. **Processing Time & Validity:** Approval typically takes 48 to 72 hours. The visa is valid for 60 days from arrival and permits up to three entries into India, allowing for pre-consultations and follow-ups.\n\n## 2. Flight Connections to Kerala's International Airports\n\nKerala is exceptionally well-connected with three primary international airports:\n- **Cochin International Airport (COK):** The primary hub for Central Kerala. Direct non-stop daily flights from Dubai, Abu Dhabi, Muscat, Doha, Riyadh, Jeddah, Kuwait, and Singapore. European and UK travelers connect seamlessly with short layovers in the Gulf.\n- **Calicut International Airport (CCJ):** The healthcare gateway for North Kerala (Kozhikode and Malappuram), home to Meitra Hospital, Aster MIMS, and Kottakkal Arya Vaidya Sala. Extensive direct flights from across Saudi Arabia, Oman, UAE, and Qatar.\n- **Trivandrum International Airport (TRV):** Ideal for coastal Ayurvedic retreats in Kovalam and South Kerala tertiary care.\n\n| Origin Region | Direct Airlines / Routes | Typical Flight Duration |\n|---|---|---|\n| **Oman (Muscat / Salalah)** | Oman Air, SalamAir, Air India Express to CCJ & COK | 3 hrs 30 mins (Non-stop) |\n| **UAE (Dubai / Abu Dhabi / Sharjah)** | Emirates, flydubai, Etihad, Air Arabia, IndiGo | 3 hrs 45 mins (Non-stop) |\n| **Saudi Arabia (Riyadh / Jeddah / Dammam)** | Saudia, Flynas, Air India Express | 4 hrs 30 mins – 5 hrs 15 mins |\n| **United Kingdom (London LHR/LGW)** | Emirates, Qatar Airways, Etihad, Gulf Air | 10 – 12 hrs (1 brief Gulf layover) |\n| **Europe (Frankfurt / Zurich / Paris)** | Lufthansa, Emirates, Qatar Airways, Etihad | 10 – 13 hrs (1 connection) |\n| **Maldives (Malé MLE)** | Maldivian, IndiGo to COK and TRV | 1 hr 15 mins (Direct non-stop) |\n\n## 3. Companion Accommodation & Patient Comfort\n\nFamily support plays an indispensable role in patient healing. Kerala’s hospital infrastructure is purposefully designed to accommodate loved ones:\n- **Hospital Inpatient Suites:** Private executive rooms and deluxe suites feature a dedicated companion bed/sofa, private bathroom, high-speed Wi-Fi, and custom meal options.\n- **Serviced Recovery Apartments:** For post-discharge rehabilitation (7–14 days), TreatInKerala arranges furnished 1- and 2-bedroom apartments near the hospital featuring kitchen facilities, 24/7 security, elevator access, and grocery delivery.\n- **Halal & International Dining:** All partner hospitals and surrounding restaurants provide certified Halal dining, continental options, and tailored therapeutic diets.\n\n## 4. On-Ground Coordination Workflow with TreatInKerala\n\nFrom the moment you touch down to your return home, our concierge desk ensures seamless care:\n1. **Airport Reception:** Our coordinator and private air-conditioned vehicle receive you at the arrival terminal with customized name paging.\n2. **Direct Admission or Hotel Check-in:** Immediate transfer to your pre-booked hospital suite or recovery lodging.\n3. **Dedicated Language Liaison:** Fluent Arabic and English speaking coordinators accompany you to all doctor consultations, diagnostic tests, and financial discussions.\n4. **Local Connectivity & Currency:** Indian SIM card setup assistance and support with currency exchange at institutional rates.\n5. **Post-Discharge Follow-Up:** Organizing teleconsultation schedules with your surgeon and full digital archiving of your treatment records.\n\n## 5. Begin Planning Your Medical Journey Today\n\nPreparation is the key to peace of mind. Contact TreatInKerala today to obtain your official hospital estimate and Medical Visa Invitation Letter.",
@@ -4694,8 +5260,8 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
   "aeoSummary": "Integrative medicine in Kerala brings together JCI-accredited tertiary oncologists and senior Ayurvedic physicians to deliver dual-pathway patient care. Modern medical interventions (surgery, precision chemotherapy, immunotherapy) eliminate pathology, while individualized Ayurvedic protocols (Rasayana herbs, gentle lymphatic Abhyanga, and specialized gut nutrition) mitigate chemo-induced nausea, peripheral neuropathy, and immune exhaustion, significantly enhancing patient quality of life.",
   "aeoSummaryAr": "يجمع الطب التكاملي في كيرلا بين أحدث علاجات الأورام الجراحية والكيميائية في المستشفيات المعتمدة (JCI) والبروتوكولات الطبية للأيورفيدا السريرية لتعزيز مناعة المريض وتسريع تعافيه. يتولى الطب الحديث استئصال الأورام ومكافحتها، بينما تعمل علاجات الأيورفيدا المتخصصة (أعشاب الراسايانا، والتصريف اللمفاوي، والتغذية الحيوية) على تخفيف الغثيان وتلف الأعصاب المحيطية الناتج عن الكيماوي واستعادة الحيوية بشكل آمن ومدروس.",
   "date": "November 15, 2026",
-  "category": "Integrative Healthcare",
-  "categoryAr": "الطب التكاملي",
+  "category": "Ayurveda & Recovery",
+  "categoryAr": "الأيورفيدا والتعافي",
   "readTime": "9 min read",
   "image": "/images/blog_integrative_oncology_ayurveda_2027.png",
   "content": "For decades, global healthcare has maintained a strict division between high-technology Western medicine (allopathy) and traditional holistic sciences. Patients battling cancer, recovering from extensive spinal fusions, or healing after major organ surgeries were often forced to choose between clinical interventions or natural healing.\n\nIn Kerala, that outdated dichotomy has been replaced by a sophisticated model of **evidence-based integrative medicine**. \n\nAs we enter 2027, Kerala stands as one of the few global healthcare destinations where surgical oncologists and master Ayurvedic physicians (Vaidyas) collaborate under structured clinical protocols. Modern medicine cures the disease; clinical Ayurveda heals the patient.\n\n## 1. The Dual-Pathway Philosophy: How Integration Works\n\nIntegrative healing in Kerala does not replace vital allopathic therapies; rather, it creates a phased continuum of care:\n\n1. **Phase 1: Modern Clinical Eradication:** Tertiary cancer centers (such as Aster MIMS Comprehensive Cancer Center and Meitra Hospital) utilize precision robotic surgery, linear accelerators (TrueBeam radiation), and targeted immunotherapy to resect or arrest malignant pathology.\n2. **Phase 2: Acute Protective Support:** During chemotherapy cycles, gentle, non-conflicting Ayurvedic supportive measures (such as herbal rinses for mucositis and ginger-based formulations for anti-emetic support) maintain digestive fire (*Agni*).\n3. **Phase 3: Post-Surgical & Post-Chemo Rehabilitation:** Once acute medical therapies conclude, patients transition to specialized clinical Ayurvedic care to rebuild cellular vitality, manage post-chemo peripheral neuropathy, resolve surgical lymphedema, and restore natural immune function (*Ojas*).\n\n## 2. Key Clinical Applications of Integrative Oncology & Recovery\n\n| Medical Condition / Treatment Phase | Modern Oncological Care in Kerala | Coordinated Ayurvedic Supportive Therapy | Primary Patient Outcome |\n|---|---|---|---|\n| **Post-Chemotherapy Peripheral Neuropathy** | Neuro-protective vitamins, symptomatic pain relief | Ksheeradhara (medicated milk pour), specialized herbal oil Abhyanga, Ashwagandha extracts | Nerve regeneration, reduced tingling and numbness in hands and feet |\n| **Post-Mastectomy Lymphedema** | Physical lymphedema bandaging, compression garments | Gentle lymphatic herbal drainage (Udvarthanam / Lepam), anti-inflammatory herbal pastes | Significant reduction in arm swelling, restored shoulder mobility |\n| **Chemo-Induced Fatigue & Bone Marrow Suppression** | Colony-stimulating factors, blood count monitoring | Rasayana immune-modulators (Guduchi, Amalaki, Chyawanprash formulations) | Accelerated white blood cell recovery, restored physical stamina |\n| **Post-Spine & Joint Surgery Rehabilitation** | Physical therapy, NSAIDs, robotic gait training | Kativasthi (warm oil reservoir on lumbar spine), Kizhi herbal poultices | Faster ligament healing, reduced muscle spasms, lower dependence on narcotics |\n| **Gastrointestinal Disruption Post-Radiation** | Anti-diarrheal agents, mucosal protectants | Medicated buttermilk formulations (Takradhara), gut-healing herbs | Restored microbiome, reduced abdominal cramping, enhanced nutrient absorption |\n\n## 3. Strict Safety Protocols: Avoiding Herb-Drug Interactions\n\nA vital question asked by international patients and their home oncologists is: *Is it safe to take herbs alongside chemotherapy or radiation?*\n\nKerala’s accredited integrative centers enforce rigorous safety guidelines:\n- **Zero Antioxidant Conflict During Active Radiation:** High-dose herbal antioxidants that might interfere with radiation-induced oxidative killing of tumor cells are strictly paused during active radiotherapy.\n- **Liver and Kidney Function Monitoring:** Regular LFT and KFT blood panels ensure patient metabolic clearance remains uncompromised.\n- **Standardized, Heavy-Metal-Tested Medicines:** Medications prescribed at partner institutions like Kottakkal Arya Vaidya Sala undergo rigorous HPLC chromatography and ICP-MS testing to guarantee zero heavy-metal toxicity.\n- **Oncologist Clearance:** No Ayurvedic therapy is administered without the explicit written review and sign-off of the patient's attending medical oncologist.\n\n## 4. The Patient Experience: From Modern Hospital to Tranquil Sanctuary\n\nThe typical integrative journey in Kerala follows a seamless transition:\n- **Weeks 1–2 (Hospital Phase):** Surgical resection or initial chemotherapy administration at a JCI-accredited super-specialty hospital in Kochi or Calicut.\n- **Weeks 3–5 (Recovery Sanctuary Phase):** Transfer to a physician-led Ayurvedic medical retreat located in quiet backwater or foothills surroundings.\n- **Daily Regimen:** Personalized organic nutrition, gentle therapeutic massages, restorative yoga for lymphatic circulation, and peaceful rest in nature.\n- **Long-Term Home Regimen:** Upon discharge, patients receive a documented 3-to-6-month lifestyle, herbal, and dietary roadmap to maintain remission and vitality.\n\n## 5. Begin Your Integrative Healing Journey in 2027\n\nWhether you are navigating an oncological diagnosis or seeking deep post-surgical restoration, Kerala offers a scientifically rigorous, compassionate healing model. Contact TreatInKerala to arrange a collaborative case review with our senior oncologists and Ayurvedic directors within 24 to 48 hours.",
@@ -4720,7 +5286,9 @@ Experience world-class healthcare with the warmth of Kerala hospitality. [Reques
       "aAr": "نعم بالتأكيد. توفر المستشفيات الشريكة المعتمدة غرف عزل معقمة بفلاتر HEPA فائقة النقاء، كما توفر المنتجعات والمراكز الطبية فللاً خاصة معقمة ومياه نقية وأغذية عضوية مطهوة وفق أعلى اشتراطات النظافة تحت إشراف أخصائيي التغذية العلاجية."
     }
   ]
-}
+},
+  ...BLOG_POSTS_BATCH_1,
+  ...BLOG_POSTS_BATCH_2,
 ];
 
 export interface TreatmentPackage {
