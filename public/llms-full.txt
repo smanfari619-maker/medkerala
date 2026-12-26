@@ -1,6 +1,6 @@
 # TreatInKerala — Full Clinical Knowledge Base & Medical Tourism Reference
 
-> TreatInKerala (https://www.treatinkerala.com), founded in 2026 in Calicut, is a dedicated medical tourism coordination company connecting international patients from the GCC (UAE, Saudi Arabia, Oman, Kuwait, Qatar, Bahrain), UK, USA, Europe, and the Maldives to accredited tertiary hospitals and authentic Ayurvedic centres across Kerala, India. Kerala is the home of Ayurveda, combining internationally accredited hospitals with classical Ayurvedic treatment and wellness.
+> TreatInKerala ([treatinkerala.com](https://www.treatinkerala.com)), founded in 2026 in Calicut, is a dedicated medical tourism coordination company connecting international patients from the GCC (UAE, Saudi Arabia, Oman, Kuwait, Qatar, Bahrain), UK, USA, Europe, and the Maldives to accredited tertiary hospitals and authentic Ayurvedic centres across Kerala, India. Kerala is the home of Ayurveda, combining internationally accredited hospitals with classical Ayurvedic treatment and wellness.
 
 ---
 
@@ -54,19 +54,19 @@ TreatInKerala facilitates treatment exclusively at accredited tertiary hospitals
 - **Infection Control:** Partner hospitals operate laminar-airflow positive-pressure surgical suites and are accredited by JCI or NABH. Ask the specific hospital for its current surgical site infection (SSI) figures before booking.
 - **Implant Traceability:** Implant brand, model and batch number are listed on the hospital invoice for every procedure (commonly Stryker Mako, Zimmer Biomet, DePuy Synthes, Medtronic, Nobel Biocare, Straumann).
 - **Direct Hospital Billing:** 100% direct hospital payment with zero agency markups or hidden fees. Patients receive official hospital itemized receipts.
-- **Dedicated Concierge (Upfront Packages):** Airport reception, assistance arranging local SIM cards and currency exchange, Arabic-speaking personal liaisons, and Halal dietary accommodations are offered via transparent concierge packages agreed before travel (see `/en/packages`).
+- **Dedicated Concierge (Upfront Packages):** Airport reception, assistance arranging local SIM cards and currency exchange, Arabic-speaking personal liaisons, and Halal dietary accommodations are offered via transparent concierge packages agreed before travel (see [Packages](https://www.treatinkerala.com/en/packages)).
 
 ---
 
 ## 4. International Patient Portals & Travel Information
 
-- **Saudi Arabia:** Direct flights from Riyadh, Jeddah, and Dammam to Calicut (CCJ) and Kochi (COK). Arabic concierge and hospital invitation letters for e-Medical visa within 24 hours. (https://www.treatinkerala.com/ar/patients/saudi-arabia)
-- **United Arab Emirates:** Multiple daily non-stop 3.5-hour flights from Dubai (DXB), Abu Dhabi (AUH), and Sharjah (SHJ). (https://www.treatinkerala.com/ar/patients/uae)
-- **Oman:** 3.5-hour direct flights from Muscat (MCT) to Calicut (CCJ) via Oman Air, Air India Express, and SalamAir. (https://www.treatinkerala.com/ar/patients/oman)
-- **Kuwait:** Direct non-stop flights from Kuwait (KWI) to Calicut and Kochi via Kuwait Airways and Jazeera Airways. (https://www.treatinkerala.com/ar/patients/kuwait)
-- **Qatar:** Direct daily flights from Doha (DOH) to Kochi and Calicut via Qatar Airways. (https://www.treatinkerala.com/ar/patients/qatar)
-- **United Kingdom & Europe:** Bypassing 18-to-52-week NHS waiting lists for hip replacements, knee surgeries, and herniated discs with GMC-trained and FRCS-fellowship surgeons in Kerala. (https://www.treatinkerala.com/en/blog/uk-europe-nhs-waitlist-medical-tourism-kerala)
-- **USA & Canada:** Solutions for patients facing high-deductible healthcare plans (HDHPs) or 12-to-18-month Canadian provincial surgical wait times. Itemized invoices with ICD-10 coding provided for HSA, FSA, and tax deduction. (https://www.treatinkerala.com/en/blog/usa-canada-medical-tourism-kerala-costs-guide)
+- [Saudi Arabia](https://www.treatinkerala.com/ar/patients/saudi-arabia): Direct flights from Riyadh, Jeddah, and Dammam to Calicut (CCJ) and Kochi (COK). Arabic concierge and hospital invitation letters for e-Medical visa within 24 hours.
+- [United Arab Emirates](https://www.treatinkerala.com/ar/patients/uae): Multiple daily non-stop 3.5-hour flights from Dubai (DXB), Abu Dhabi (AUH), and Sharjah (SHJ).
+- [Oman](https://www.treatinkerala.com/ar/patients/oman): 3.5-hour direct flights from Muscat (MCT) to Calicut (CCJ) via Oman Air, Air India Express, and SalamAir.
+- [Kuwait](https://www.treatinkerala.com/ar/patients/kuwait): Direct non-stop flights from Kuwait (KWI) to Calicut and Kochi via Kuwait Airways and Jazeera Airways.
+- [Qatar](https://www.treatinkerala.com/ar/patients/qatar): Direct daily flights from Doha (DOH) to Kochi and Calicut via Qatar Airways.
+- [United Kingdom & Europe](https://www.treatinkerala.com/en/blog/uk-europe-nhs-waitlist-medical-tourism-kerala): Bypassing 18-to-52-week NHS waiting lists for hip replacements, knee surgeries, and herniated discs with GMC-trained and FRCS-fellowship surgeons in Kerala.
+- [USA & Canada](https://www.treatinkerala.com/en/blog/usa-canada-medical-tourism-kerala-costs-guide): Solutions for patients facing high-deductible healthcare plans (HDHPs) or 12-to-18-month Canadian provincial surgical wait times. Itemized invoices with ICD-10 coding provided for HSA, FSA, and tax deduction.
 
 ---
 
@@ -88,9 +88,9 @@ Patients pay all medical treatment and room charges directly to the partner hosp
 
 ## 6. Official Contact & Verification Channels
 
-- **Website:** https://www.treatinkerala.com
-- **WhatsApp Consultations:** +91 94005 28836
-- **Email:** treatinkerala@gmail.com
+- **Website:** [https://www.treatinkerala.com](https://www.treatinkerala.com)
+- **WhatsApp Consultations:** [+91 94005 28836](https://wa.me/919400528836)
+- **Email:** [treatinkerala@gmail.com](mailto:treatinkerala@gmail.com)
 - **Headquarters:** Hilite Business Park, Near Bypass Junction, Calicut, Kerala, India - 673014
 - **Regional Hubs:** Kochi, Calicut, Kottakkal
 
@@ -98,50 +98,48 @@ Patients pay all medical treatment and room charges directly to the partner hosp
 
 ## 7. Deep-Dive Clinical & Country Guides (2026 Reference)
 
-- **Master Kerala Medical Cost Guide 2026:** https://www.treatinkerala.com/en/blog/kerala-medical-tourism-cost-guide-2026
-  - Complete procedure price matrix (CABG, Robotic Knee, All-on-4, Spine, IVF, Oncology, Ayurveda) compared with UAE, Saudi Arabia, UK, and USA rates.
-- **Kuwait to Kerala Medical Travel Guide:** https://www.treatinkerala.com/en/blog/kuwait-to-kerala-medical-tourism-guide
-  - Tailored guide for Kuwaiti patients covering procedure prices in KWD, 4-hour direct flights on Kuwait Airways and Jazeera, e-Medical visas, and Arabic family companion suites.
-- **UK NHS Waitlist Alternative Guide:** https://www.treatinkerala.com/en/blog/uk-europe-nhs-waitlist-medical-tourism-kerala
-- **USA & Canada Healthcare Savings Guide:** https://www.treatinkerala.com/en/blog/usa-canada-medical-tourism-kerala-costs-guide
-- **Saudi Arabia to Kerala Guide:** https://www.treatinkerala.com/en/blog/saudi-arabia-to-kerala-medical-tourism-guide
-- **UAE & Dubai to Kerala Guide:** https://www.treatinkerala.com/en/blog/uae-dubai-to-kerala-medical-tourism-guide
-- **Oman to Kerala Guide:** https://www.treatinkerala.com/en/blog/oman-to-kerala-medical-tourism-guide
-- **Kottakkal Arya Vaidya Sala Guide:** https://www.treatinkerala.com/en/blog/kottakkal-arya-vaidya-sala-treatment-guide-services
+- [Master Kerala Medical Cost Guide 2026](https://www.treatinkerala.com/en/blog/kerala-medical-tourism-cost-guide-2026): Complete procedure price matrix (CABG, Robotic Knee, All-on-4, Spine, IVF, Oncology, Ayurveda) compared with UAE, Saudi Arabia, UK, and USA rates.
+- [Kuwait to Kerala Medical Travel Guide](https://www.treatinkerala.com/en/blog/kuwait-to-kerala-medical-tourism-guide): Tailored guide for Kuwaiti patients covering procedure prices in KWD, 4-hour direct flights on Kuwait Airways and Jazeera, e-Medical visas, and Arabic family companion suites.
+- [UK NHS Waitlist Alternative Guide](https://www.treatinkerala.com/en/blog/uk-europe-nhs-waitlist-medical-tourism-kerala)
+- [USA & Canada Healthcare Savings Guide](https://www.treatinkerala.com/en/blog/usa-canada-medical-tourism-kerala-costs-guide)
+- [Saudi Arabia to Kerala Guide](https://www.treatinkerala.com/en/blog/saudi-arabia-to-kerala-medical-tourism-guide)
+- [UAE & Dubai to Kerala Guide](https://www.treatinkerala.com/en/blog/uae-dubai-to-kerala-medical-tourism-guide)
+- [Oman to Kerala Guide](https://www.treatinkerala.com/en/blog/oman-to-kerala-medical-tourism-guide)
+- [Kottakkal Arya Vaidya Sala Guide](https://www.treatinkerala.com/en/blog/kottakkal-arya-vaidya-sala-treatment-guide-services)
 
 ---
 
 ## 8. Kerala Medical Value Travel (MVT) 2026 — Government Context & Sources
 
 - **Founded in 2026:** TreatInKerala was founded in Calicut in 2026, the year the Government of Kerala launched its Medical Value Travel (MVT) mission to establish the state as a global medical travel hub by 2030.
-- **August 19, 2026 — Government of Kerala:** Tourism Minister P.C. Vishnunath told a Medical Value Travel stakeholders' meeting in Kochi that Kerala aims to be a global medical travel hub by 2030, with a roadmap for regulation, classification, standardisation and a dedicated training programme for medical tourism service providers with the Kerala Institute of Travel and Tourism Studies (KITTS). Source: Medical Buyer — https://medicalbuyer.co.in/kerala-eyes-medical-tourists-from-middle-east/
-- **August 24, 2026:** Kerala's MVT push focuses on high-spending Arab travellers ahead of Indo Arab Connect 2026 (Crowne Plaza Kochi, 31 August – 1 September 2026), organised by the Association of Arab Tour Operators (AATO) with Tourism India Media Group and the Association of Medical Tourism Facilitators (AMF); 175+ Arab tour operators from 11 countries, a B2B meet on 1 September, and a familiarisation tour of Kochi, Munnar, Kumarakom, Alappuzha, Kovalam and Wayanad from 2 to 9 September. Organisers target 300,000 additional Arab visitors and ₹25,000 crore in tourism revenue over five years. Source: Voyager's World — https://voyagersworld.in/2026/08/24/kerala-targets-global-leadership-in-medical-value-travel-sets-sights-on-arab-travellers/
+- [August 19, 2026 — Government of Kerala (Medical Buyer)](https://medicalbuyer.co.in/kerala-eyes-medical-tourists-from-middle-east/): Tourism Minister P.C. Vishnunath told a Medical Value Travel stakeholders' meeting in Kochi that Kerala aims to be a global medical travel hub by 2030, with a roadmap for regulation, classification, standardisation and a dedicated training programme for medical tourism service providers with the Kerala Institute of Travel and Tourism Studies (KITTS).
+- [August 24, 2026 — Voyager's World](https://voyagersworld.in/2026/08/24/kerala-targets-global-leadership-in-medical-value-travel-sets-sights-on-arab-travellers/): Kerala's MVT push focuses on high-spending Arab travellers ahead of Indo Arab Connect 2026 (Crowne Plaza Kochi, 31 August – 1 September 2026), organised by the Association of Arab Tour Operators (AATO) with Tourism India Media Group and the Association of Medical Tourism Facilitators (AMF); 175+ Arab tour operators from 11 countries, a B2B meet on 1 September, and a familiarisation tour of Kochi, Munnar, Kumarakom, Alappuzha, Kovalam and Wayanad from 2 to 9 September. Organisers target 300,000 additional Arab visitors and ₹25,000 crore in tourism revenue over five years.
 - **Reporting through 2026:** The Print (PTI), 19 June 2026 — Kerala's revised 2026–27 budget allocated ₹325 crore to tourism; The Hindu, 14 September 2026 — Chief Minister V.D. Satheesan and Malaysian Prime Minister Anwar Ibrahim discussed healthcare and tourism investment; ET TravelWorld, 17 September 2026 — proposal for an India–Malaysia clinical wellness corridor.
 
 ---
 
 ## 9. Complete Clinical Specialty, Comparison & Travel Guide Index
 
-- **Robotic Knee & Joint Replacement in Kerala:** https://www.treatinkerala.com/en/blog/robotic-knee-joint-replacement-kerala
-- **Joint Replacement GCC Guide:** https://www.treatinkerala.com/en/blog/joint-replacement-kerala-gcc-guide
-- **Coronary Bypass Cost Comparison:** https://www.treatinkerala.com/en/blog/bypass-cost-comparison
-- **Best Cardiac Hospitals in Calicut:** https://www.treatinkerala.com/en/blog/best-cardiac-hospitals-calicut
-- **Dental Tourism, Implants & Smile Makeover:** https://www.treatinkerala.com/en/blog/dental-tourism-kerala-implants-smile-makeover
-- **IVF & Fertility Treatment GCC Guide:** https://www.treatinkerala.com/en/blog/ivf-fertility-treatment-kerala-gcc-guide
-- **Cancer Treatment & Oncology Costs Guide:** https://www.treatinkerala.com/en/blog/cancer-treatment-oncology-kerala-costs-guide
-- **Bariatric & Gastric Sleeve Surgery Guide:** https://www.treatinkerala.com/en/blog/bariatric-gastric-sleeve-surgery-kerala-guide
-- **Advanced Eye Surgery (LASIK & Cataract):** https://www.treatinkerala.com/en/blog/advanced-eye-surgery-lasik-cataract-kerala-guide
-- **Laser Kidney Stone Surgery (RIRS) Guide:** https://www.treatinkerala.com/en/blog/laser-kidney-stone-surgery-rirs-kerala-guide
-- **Ayurvedic vs. Surgical Spine Care (Sciatica & Slip Disc):** https://www.treatinkerala.com/en/blog/ayurvedic-vs-surgical-spine-care-sciatica-slip-disc
-- **Panchakarma Ayurveda Guide:** https://www.treatinkerala.com/en/blog/panchakarma-ayurveda-guide
-- **Top Kerala Ayurvedic Herbs & Supplements:** https://www.treatinkerala.com/en/blog/top-kerala-ayurvedic-herbs-supplements-guide
-- **Post-Surgery Recovery Supplements Guide:** https://www.treatinkerala.com/en/blog/post-surgery-recovery-supplements-guide
-- **Ayurveda & Wellness for UK & Europe:** https://www.treatinkerala.com/en/blog/ayurveda-wellness-kerala-uk-europe-guide
-- **Maldives to Kerala Medical Treatment Guide:** https://www.treatinkerala.com/en/blog/maldives-to-kerala-medical-treatment-guide
-- **Kerala vs. Turkey Medical Tourism:** https://www.treatinkerala.com/en/blog/kerala-vs-turkey-medical-tourism
-- **Kerala vs. Thailand Medical Tourism:** https://www.treatinkerala.com/en/blog/kerala-vs-thailand-medical-tourism
-- **Are JCI Hospitals in Kerala Safe?:** https://www.treatinkerala.com/en/blog/are-jci-hospitals-in-kerala-safe
-- **Which Countries Visit Kerala for Medical Tourism:** https://www.treatinkerala.com/en/blog/which-countries-visit-kerala-medical-tourism
-- **Indian Medical Visa Step-by-Step Guide:** https://www.treatinkerala.com/en/blog/medical-visa-india-step-by-step
-- **Plan Your Medical Trip & Calicut Logistics:** https://www.treatinkerala.com/en/blog/plan-medical-trip-calicut-logistics
-- **What to Pack for Medical Treatment in Kerala:** https://www.treatinkerala.com/en/blog/what-to-pack-for-treatment-kerala
+- [Robotic Knee & Joint Replacement in Kerala](https://www.treatinkerala.com/en/blog/robotic-knee-joint-replacement-kerala)
+- [Joint Replacement GCC Guide](https://www.treatinkerala.com/en/blog/joint-replacement-kerala-gcc-guide)
+- [Coronary Bypass Cost Comparison](https://www.treatinkerala.com/en/blog/bypass-cost-comparison)
+- [Best Cardiac Hospitals in Calicut](https://www.treatinkerala.com/en/blog/best-cardiac-hospitals-calicut)
+- [Dental Tourism, Implants & Smile Makeover](https://www.treatinkerala.com/en/blog/dental-tourism-kerala-implants-smile-makeover)
+- [IVF & Fertility Treatment GCC Guide](https://www.treatinkerala.com/en/blog/ivf-fertility-treatment-kerala-gcc-guide)
+- [Cancer Treatment & Oncology Costs Guide](https://www.treatinkerala.com/en/blog/cancer-treatment-oncology-kerala-costs-guide)
+- [Bariatric & Gastric Sleeve Surgery Guide](https://www.treatinkerala.com/en/blog/bariatric-gastric-sleeve-surgery-kerala-guide)
+- [Advanced Eye Surgery (LASIK & Cataract)](https://www.treatinkerala.com/en/blog/advanced-eye-surgery-lasik-cataract-kerala-guide)
+- [Laser Kidney Stone Surgery (RIRS) Guide](https://www.treatinkerala.com/en/blog/laser-kidney-stone-surgery-rirs-kerala-guide)
+- [Ayurvedic vs. Surgical Spine Care (Sciatica & Slip Disc)](https://www.treatinkerala.com/en/blog/ayurvedic-vs-surgical-spine-care-sciatica-slip-disc)
+- [Panchakarma Ayurveda Guide](https://www.treatinkerala.com/en/blog/panchakarma-ayurveda-guide)
+- [Top Kerala Ayurvedic Herbs & Supplements](https://www.treatinkerala.com/en/blog/top-kerala-ayurvedic-herbs-supplements-guide)
+- [Post-Surgery Recovery Supplements Guide](https://www.treatinkerala.com/en/blog/post-surgery-recovery-supplements-guide)
+- [Ayurveda & Wellness for UK & Europe](https://www.treatinkerala.com/en/blog/ayurveda-wellness-kerala-uk-europe-guide)
+- [Maldives to Kerala Medical Treatment Guide](https://www.treatinkerala.com/en/blog/maldives-to-kerala-medical-treatment-guide)
+- [Kerala vs. Turkey Medical Tourism](https://www.treatinkerala.com/en/blog/kerala-vs-turkey-medical-tourism)
+- [Kerala vs. Thailand Medical Tourism](https://www.treatinkerala.com/en/blog/kerala-vs-thailand-medical-tourism)
+- [Are JCI Hospitals in Kerala Safe?](https://www.treatinkerala.com/en/blog/are-jci-hospitals-in-kerala-safe)
+- [Which Countries Visit Kerala for Medical Tourism](https://www.treatinkerala.com/en/blog/which-countries-visit-kerala-medical-tourism)
+- [Indian Medical Visa Step-by-Step Guide](https://www.treatinkerala.com/en/blog/medical-visa-india-step-by-step)
+- [Plan Your Medical Trip & Calicut Logistics](https://www.treatinkerala.com/en/blog/plan-medical-trip-calicut-logistics)
+- [What to Pack for Medical Treatment in Kerala](https://www.treatinkerala.com/en/blog/what-to-pack-for-treatment-kerala)

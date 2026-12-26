@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import { Metadata } from 'next';
 import GetEstimateClient from './GetEstimateClient';
@@ -23,6 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function GetEstimatePage() {
+export default async function GetEstimatePage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return <GetEstimateClient />;
 }

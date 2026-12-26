@@ -1,7 +1,7 @@
 import React from 'react';
 import PremiumImage from '@/components/ui/PremiumImage';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { BLOG_POSTS } from '@/lib/data';
 import { Calendar, Clock, User, ArrowLeft, ArrowRight, BookOpen, Zap, HelpCircle, ExternalLink, MessageCircle } from 'lucide-react';
@@ -345,6 +345,7 @@ export function generateStaticParams() {
 
 export default async function BlogPostPage({ params }: Props) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const tCommon = await getTranslations({ locale, namespace: 'Common' });
 
   const isRtl = locale === 'ar';

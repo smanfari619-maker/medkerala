@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import { Metadata } from 'next';
 import { getBreadcrumbSchema } from '@/lib/schemas';
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function WhyKeralaPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const isRtl = locale === 'ar';
 
   const breadcrumbSchema = getBreadcrumbSchema([

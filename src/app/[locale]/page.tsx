@@ -1,5 +1,5 @@
 import React from 'react';
-import { getTranslations } from 'next-intl/server';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import PremiumImage from '@/components/ui/PremiumImage';
 import { getFAQSchema } from '@/lib/schemas';
@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const tFAQ = await getTranslations({ locale, namespace: 'FAQ' });
 
   const isRtl = locale === 'ar';

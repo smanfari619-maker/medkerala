@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
@@ -59,6 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TourDetailPage({ params }: Props) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const tour = getTourBySlug(slug);
   if (!tour) notFound();
 

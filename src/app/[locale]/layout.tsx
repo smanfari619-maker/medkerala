@@ -1,7 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -19,14 +19,15 @@ const plexSans = IBM_Plex_Sans({
   display: 'swap',
   variable: '--font-plex-sans',
   weight: ['300', '400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+  style: ['normal'],
 });
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
   display: 'swap',
+  preload: false,
   variable: '--font-plex-arabic',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
 });
 
 type Props = {
@@ -116,8 +117,11 @@ export default async function LocaleLayout({ children, params }: Props) {
     notFound();
   }
 
+  // Enable static rendering for all routes under [locale]
+  setRequestLocale(locale);
+
   // Load messages
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
 
   const isRtl = locale === 'ar';
   const medicalSchema = getMedicalOrganizationSchema(locale);

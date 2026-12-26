@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import { Metadata } from 'next';
 import HospitalsClient from './HospitalsClient';
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HospitalsPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const isRtl = locale === 'ar';
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: isRtl ? 'الرئيسية' : 'Home', url: `https://www.treatinkerala.com/${locale}` },

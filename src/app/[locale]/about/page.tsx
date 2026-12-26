@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import ContactCta from '@/components/common/ContactCta';
 import { Metadata } from 'next';
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const isRtl = locale === 'ar';
 
   const values = [

@@ -1,5 +1,5 @@
 import React from 'react';
-import { getTranslations } from 'next-intl/server';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/seo';
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServicesPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const tServices = await getTranslations({ locale, namespace: 'Services' });
   const tCommon = await getTranslations({ locale, namespace: 'Common' });
   const isRtl = locale === 'ar';

@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import { BLOG_POSTS } from '@/lib/data';
 import { Metadata } from 'next';
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const isRtl = locale === 'ar';
 
   const breadcrumbSchema = getBreadcrumbSchema([

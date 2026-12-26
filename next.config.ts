@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   experimental: {
+    inlineCss: true,
     optimizePackageImports: ['lucide-react'],
     serverActions: {
       bodySizeLimit: '10mb',

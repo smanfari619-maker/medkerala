@@ -303,6 +303,8 @@ export default function Header() {
             <img
               src="/images/logo.svg"
               alt="TreatInKerala"
+              width={481}
+              height={58}
               className={`h-4 w-auto object-contain sm:h-[18px] ${onVideo ? 'brightness-0 invert' : ''}`}
             />
           </Link>
@@ -338,6 +340,8 @@ export default function Header() {
               <img
                 src="/images/logo.svg"
                 alt="TreatInKerala"
+                width={481}
+                height={58}
                 className="h-4 w-auto object-contain sm:h-[18px]"
               />
               <button
@@ -414,6 +418,8 @@ export default function Header() {
                     src="/images/caring_doctor_patient_hero.png"
                     alt=""
                     aria-hidden="true"
+                    width={1024}
+                    height={1024}
                     className="h-full w-full object-cover"
                   />
                 </div>

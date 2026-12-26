@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import { ShieldCheck, Lock, Eye, FileText, Globe } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/config';
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PrivacyPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const isRtl = locale === 'ar';
 
   const content = isRtl ? {

@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -55,6 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function RegionalHubPage({ params }: Props) {
   const { locale, city } = await params;
+  setRequestLocale(locale);
   const hub = getRegionalHub(city);
 
   if (!hub) {

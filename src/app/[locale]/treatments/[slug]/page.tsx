@@ -1,6 +1,6 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { TREATMENTS } from '@/lib/data';
 import { SITE_CONFIG } from '@/lib/config';
@@ -78,6 +78,7 @@ export function generateStaticParams() {
 
 export default async function TreatmentDetailPage({ params }: Props) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const tCommon = await getTranslations({ locale, namespace: 'Common' });
 
   const isRtl = locale === 'ar';

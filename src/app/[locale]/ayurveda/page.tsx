@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import { Link } from '@/i18n/routing';
 import type { Metadata } from 'next';
@@ -130,6 +131,7 @@ const conditions = [
 
 export default async function AyurvedaPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const isRtl = locale === 'ar';
 
   const breadcrumbSchema = getBreadcrumbSchema([

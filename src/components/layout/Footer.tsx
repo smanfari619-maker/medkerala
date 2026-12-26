@@ -58,6 +58,8 @@ export default function Footer() {
               <img
                 src="/images/logo.svg"
                 alt="TreatInKerala"
+                width={481}
+                height={58}
                 className="h-5 w-auto object-contain brightness-0 invert opacity-90"
               />
             </Link>
@@ -109,7 +111,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} TreatInKerala. {t('rights')}
           </p>

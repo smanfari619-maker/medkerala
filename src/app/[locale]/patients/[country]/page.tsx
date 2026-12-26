@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
@@ -53,6 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CountryPatientPage({ params }: Props) {
   const { locale, country } = await params;
+  setRequestLocale(locale);
   const countryData = COUNTRY_PAGES_DATA[country];
 
   if (!countryData) {

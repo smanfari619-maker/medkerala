@@ -1,5 +1,5 @@
 import React from 'react';
-import { getTranslations } from 'next-intl/server';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { TREATMENTS, TREATMENT_PACKAGES } from '@/lib/data';
 import TreatmentListClient from '@/components/treatments/TreatmentListClient';
@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function TreatmentsPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const tCommon = await getTranslations({ locale, namespace: 'Common' });
 
   const isRtl = locale === 'ar';
