@@ -200,8 +200,8 @@ export default function Header() {
       <header
         className={`inset-x-0 top-0 z-50 ${
           scrolled
-            ? 'fixed border-b border-[#1B4332]/8 bg-[#FAF7F2] py-3'
-            : 'absolute bg-transparent py-4 sm:py-5'
+            ? 'fixed border-b border-[#1B4332]/8 bg-[#FAF7F2] py-1.5 sm:py-3'
+            : 'absolute bg-transparent py-2 sm:py-5'
         }`}
       >
         <div className="container-site flex items-center justify-between gap-4">
@@ -212,7 +212,7 @@ export default function Header() {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-controls="site-menu"
-              className={`${labelClass} lg:hidden`}
+              className={`${labelClass} -ms-2 min-h-11 min-w-11 px-2 max-lg:text-[13px] lg:hidden`}
             >
               {isRtl ? 'القائمة' : 'Menu'}
             </button>
@@ -298,7 +298,7 @@ export default function Header() {
             href="/"
             aria-label={isRtl ? 'الصفحة الرئيسية لعلاج في كيرلا' : 'TreatInKerala homepage'}
             onClick={() => setOpenNav(null)}
-            className="absolute left-1/2 -translate-x-1/2"
+            className="absolute left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center"
           >
             <img
               src="/images/logo.svg"
@@ -311,14 +311,20 @@ export default function Header() {
 
           {/* LANGUAGE + ENQUIRE */}
           <div className="flex items-center justify-end gap-5 sm:gap-7">
-            <button type="button" onClick={toggleLocale} className={labelClass}>
+            <button
+              type="button"
+              onClick={toggleLocale}
+              className={`${labelClass} max-sm:-me-2 max-lg:min-h-11 max-lg:min-w-11 max-lg:px-2 ${
+                isRtl ? 'max-lg:text-[13px]' : 'max-lg:text-[15px]'
+              }`}
+            >
               {isRtl ? 'English' : 'العربية'}
             </button>
 
             <Link
               href="/contact"
               onClick={() => setOpenNav(null)}
-              className={`${labelClass} max-sm:hidden underline decoration-current/40 underline-offset-[6px] hover:decoration-current`}
+              className={`${labelClass} max-sm:hidden max-lg:-me-2 max-lg:min-h-11 max-lg:px-2 underline decoration-current/40 underline-offset-[6px] hover:decoration-current`}
             >
               {isRtl ? 'استفسر' : 'Enquire'}
             </Link>
